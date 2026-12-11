@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.app.page_title }}</title>
+<meta name="description" content="{{ t.app.description }}">
+{% if site.noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ url_for('static', path='mark.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ url_for('static', path='fonts/figtree-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v={{ version }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/?lang={{ locale }}" aria-label="{{ t.app.home_label }}">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="29" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 25V9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12.5 25h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>{{ t.app.name }}</span>
+  </a>
+  <nav class="lang" aria-label="{{ t.app.lang_label }}">
+    {% for code in site.locales %}
+    <a href="/?lang={{ code }}" hreflang="{{ code }}"{% if code == locale %} aria-current="true"{% endif %}>{{ t.locale_names[code] }}</a>
+    {% endfor %}
+  </nav>
+</header>
+
+<main class="plate">
+  <h1>{{ t.app.tagline }}</h1>
+  <p class="lead">{{ t.app.lead }}</p>
+
+  <figure class="gauge" aria-label="{{ t.app.figure_label }}">
+    <svg viewBox="0 0 640 120" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <rect class="zone-ok" x="20" y="44" width="380" height="28"/>
+      <rect class="zone-no" x="400" y="44" width="220" height="28"/>
+      <g class="ticks">
+        {% for i in range(0, 31) %}
+        <line x1="{{ 20 + i * 20 }}" x2="{{ 20 + i * 20 }}" y1="{{ 72 if i % 5 else 66 }}" y2="84"/>
+        {% endfor %}
+      </g>
+      <line class="limit" x1="400" x2="400" y1="30" y2="92"/>
+      <g class="needle">
+        <path d="M0 18 L8 34 L-8 34 Z"/>
+        <line x1="0" x2="0" y1="34" y2="86"/>
+      </g>
+    </svg>
+    <figcaption class="stamp stamp-impossible">{{ t.status.impossible }}</figcaption>
+  </figure>
+
+  <section class="verdicts" aria-label="{{ t.app.statuses_label }}">
+    <p class="verdicts-label">{{ t.app.statuses_label }}</p>
+    <ul>
+      {% for key, label in t.status.items() %}
+      <li class="stamp stamp-{{ key }}">{{ label }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>{{ t.app.wip }}</p>
+</footer>
+</body>
+</html>

@@ -92,28 +92,33 @@ CHECKS: dict[str, tuple[tuple[str, ...], Callable[[Values, dict[str, str] | None
 }
 
 
-async def _run(request: Request, kind: str) -> JSONResponse:
-    locale = pick_locale(request)
+async def evaluate(kind: str, body: Any, locale: str) -> dict[str, Any]:
+    """One check on a parsed body: the shared core of the HTTP routes and the MCP tools.
+
+    Raises InputError for bad values and sunlight.SunError for a site Nyata cannot place."""
     allowed, check = CHECKS[kind]
-    try:
-        body = await _body(request, locale)
-        site = body.pop("site", None) if kind == "kit" and isinstance(body, dict) else None
-        values = parse(body, allowed)
-    except InputError as exc:
-        status = 413 if exc.key == "too_large" else 422
-        return _error(locale, status, exc.key, **exc.details)
+    site = body.pop("site", None) if kind == "kit" and isinstance(body, dict) else None
+    values = parse(body, allowed)
     extra: dict[str, Any] = {}
     assumed: dict[str, str] = {}
     if site is not None:
-        try:
-            extra["sun"] = await run_in_threadpool(sunlight.apply, site, values)
-        except sunlight.SunError:
-            return _error(locale, 422, "bad_site")
+        extra["sun"] = await run_in_threadpool(sunlight.apply, site, values)
         assumed = sunlight.assumptions(extra["sun"])
     findings = check(values, assumed)
     if kind == "kit":
         extra["questions"] = questions.draft(findings)
-    return JSONResponse(result(values, findings, locale, check=kind, **extra))
+    return result(values, findings, locale, check=kind, **extra)
+
+
+async def _run(request: Request, kind: str) -> JSONResponse:
+    locale = pick_locale(request)
+    try:
+        return JSONResponse(await evaluate(kind, await _body(request, locale), locale))
+    except InputError as exc:
+        status = 413 if exc.key == "too_large" else 422
+        return _error(locale, status, exc.key, **exc.details)
+    except sunlight.SunError:
+        return _error(locale, 422, "bad_site")
 
 
 @router.post("/check/panel")

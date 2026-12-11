@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "looked_up": "2026-12-11 21:44 UTC"
+ },
+ "places": [
+  {
+   "name": "Bintulu",
+   "country": "MY",
+   "pvgis_horizontal": 4.64,
+   "nasa_horizontal": 5.09,
+   "difference_pct": 9.7,
+   "peak_sun_hours_tilted": 4.64
+  },
+  {
+   "name": "Ipoh",
+   "country": "MY",
+   "pvgis_horizontal": 4.76,
+   "nasa_horizontal": 4.89,
+   "difference_pct": 2.6,
+   "peak_sun_hours_tilted": 4.77
+  },
+  {
+   "name": "Johor Bahru",
+   "country": "MY",
+   "pvgis_horizontal": 4.96,
+   "nasa_horizontal": 4.59,
+   "difference_pct": -7.3,
+   "peak_sun_hours_tilted": 4.96
+  },
+  {
+   "name": "Kluang",
+   "country": "MY",
+   "pvgis_horizontal": 4.66,
+   "nasa_horizontal": 4.65,
+   "difference_pct": -0.3,
+   "peak_sun_hours_tilted": 4.66
+  },
+  {
+   "name": "Kota Bharu",
+   "country": "MY",
+   "pvgis_horizontal": 5.3,
+   "nasa_horizontal": 5.14,
+   "difference_pct": -3.1,
+   "peak_sun_hours_tilted": 5.31
+  },
+  {
+   "name": "Kota Kinabalu",
+   "country": "MY",
+   "pvgis_horizontal": 5.04,
+   "nasa_horizontal": 5.04,
+   "difference_pct": -0.1,
+   "peak_sun_hours_tilted": 5.05
+  },
+  {
+   "name": "Kota Kuala Muda",
+   "country": "MY",
+   "pvgis_horizontal": 4.94,
+   "nasa_horizontal": 5.06,
+   "difference_pct": 2.3,
+   "peak_sun_hours_tilted": 4.96
+  },
+  {
+   "name": "Kuala Krai",
+   "country": "MY",
+   "pvgis_horizontal": 4.81,
+   "nasa_horizontal": 4.84,
+   "difference_pct": 0.5,
+   "peak_sun_hours_tilted": 4.82
+  },
+  {
+   "name": "Kuala Lumpur",
+   "country": "MY",
+   "pvgis_horizontal": 5.04,
+   "nasa_horizontal": 4.8,
+   "difference_pct": -4.9,
+   "peak_sun_hours_tilted": 5.05
+  },
+  {
+   "name": "Kuala Terengganu",
+   "country": "MY",
+   "pvgis_horizontal": 5.21,
+   "nasa_horizontal": 5.04,
+   "difference_pct": -3.2,
+   "peak_sun_hours_tilted": 5.21
+  },
+  {
+   "name": "Kuantan",
+   "country": "MY",
+   "pvgis_horizontal": 5.25,
+   "nasa_horizontal": 4.87,
+   "difference_pct": -7.3,
+   "peak_sun_hours_tilted": 5.25
+  },
+  {
+   "name": "Kuching",
+   "country": "MY",
+   "pvgis_horizontal": 4.91,
+   "nasa_horizontal": 4.72,
+   "difference_pct": -3.8,
+   "peak_sun_hours_tilted": 4.91
+  },
+  {
+   "name": "Labuan",
+   "country": "MY",
+   "pvgis_horizontal": 5.54,
+   "nasa_horizontal": 5.3,
+   "difference_pct": -4.4,
+   "peak_sun_hours_tilted": 5.55
+  },
+  {
+   "name": "Lahad Datu",
+   "country": "MY",
+   "pvgis_horizontal": 5.0,
+   "nasa_horizontal": 5.01,
+   "difference_pct": 0.3,
+   "peak_sun_hours_tilted": 5.01
+  },
+  {
+   "name": "Malacca",
+   "country": "MY",
+   "pvgis_horizontal": 5.17,
+   "nasa_horizontal": 4.78,
+   "difference_pct": -7.6,
+   "peak_sun_hours_tilted": 5.17
+  },
+  {
+   "name": "Maran",
+   "country": "MY",
+   "pvgis_horizontal": 5.02,
+   "nasa_horizontal": 4.83,
+   "difference_pct": -3.7,
+   "peak_sun_hours_tilted": 5.02
+  },
+  {
+   "name": "Miri",
+   "country": "MY",
+   "pvgis_horizontal": 5.09,
+   "nasa_horizontal": 5.07,
+   "difference_pct": -0.3,
+   "peak_sun_hours_tilted": 5.09
+  },
+  {
+   "name": "Port Dickson",
+   "country": "MY",
+   "pvgis_horizontal": 5.09,
+   "nasa_horizontal": 4.91,
+   "difference_pct": -3.5,
+   "peak_sun_hours_tilted": 5.09
+  },
+  {
+   "name": "Sandakan",
+   "country": "MY",
+   "pvgis_horizontal": 5.18,
+   "nasa_horizontal": 5.01,
+   "difference_pct": -3.1,
+   "peak_sun_hours_tilted": 5.18
+  },
+  {
+   "name": "Sibu",
+   "country": "MY",
+   "pvgis_horizontal": 4.43,
+   "nasa_horizontal": 4.71,
+   "difference_pct": 6.4,
+   "peak_sun_hours_tilted": 4.43
+  },
+  {
+   "name": "Tawau",
+   "country": "MY",
+   "pvgis_horizontal": 5.18,
+   "nasa_horizontal": 4.94,
+   "difference_pct": -4.6,
+   "peak_sun_hours_tilted": 5.18
+  },
+  {
+   "name": "Teluk Intan",
+   "country": "MY",
+   "pvgis_horizontal": 4.96,
+   "nasa_horizontal": 4.89,
+   "difference_pct": -1.5,
+   "peak_sun_hours_tilted": 4.97
+  },
+  {
+   "name": "Singapore",
+   "country": "SG",
+   "pvgis_horizontal": 4.96,
+   "nasa_horizontal": 4.59,
+   "difference_pct": -7.3,
+   "peak_sun_hours_tilted": 4.96
+  },
+  {
+   "name": "Bandar Seri Begawan",
+   "country": "BN",
+   "pvgis_horizontal": 4.98,
+   "nasa_horizontal": 5.07,
+   "difference_pct": 1.9,
+   "peak_sun_hours_tilted": 4.98
+  }
+ ]
+}

@@ -17,9 +17,16 @@ def _load(p):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def test_sets_have_their_first_batch():
-    assert len(SEEDED) >= 5
-    assert len(CONTROLS) >= 10
+# PRD §5.4 minimums for the bench sets.
+SEEDED_MIN, KIND_MIN = 36, {"panel": 15, "battery": 8, "inverter": 4, "controller": 3}
+
+
+def test_sets_meet_the_prd_minimums():
+    assert len(SEEDED) >= SEEDED_MIN
+    kinds = [ControlProduct(**_load(p)).kind for p in CONTROLS]
+    assert len(kinds) >= sum(KIND_MIN.values())
+    for kind, n in KIND_MIN.items():
+        assert kinds.count(kind) >= n, kind
 
 
 @pytest.mark.parametrize("path", SEEDED, ids=lambda p: p.stem)

@@ -6,7 +6,7 @@ Every number in the README, deck and video comes from this file.
 ## H1 · Physics rules with unit tests
 
 - Rules implemented: **17** (distinct rule ids in `nyata/rules/`).
-- Tests collected without the browser suite: **732**
+- Tests collected without the browser suite: **742**
   (`pytest --collect-only -m 'not browser'`).
 
 ## H2 · Honest controls: real products from maker datasheets
@@ -52,6 +52,14 @@ Fields read wrong or missed:
 | seed-037 | text | panel.pmax_w | 200.0 | missing |
 | seed-038 | text | battery.chemistry | lead_acid | missing |
 
+## H5 · Public demo without sign-up
+
+Measured on the public URL (WebKit, iPhone 13 profile; Chromium at 320 px and 1440 px); copied from `bench/live_checks.json`.
+
+- Manual form to verdict: 0.10–0.38 s (target ≤ 3 s; v0.1.0).
+- Screenshot listing read to verdict: median **6.85 s** over 3 runs (target ≤ 25 s; v0.2.0; recreated listing, screenshot only, live model read).
+- Horizontal overflow at 320 px and on iPhone 13: 0 px.
+
 ## H6 · Two sun-hour sources compared
 
 Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWER`, looked up 2026-12-11 21:44 UTC. Places: **24**; median absolute difference **3.4%**, largest 9.7%.
@@ -83,8 +91,14 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 | Singapore | SG | 4.96 | 4.59 | -7.3 |
 | Bandar Seri Begawan | BN | 4.98 | 5.07 | 1.9 |
 
+## H7 · MCP tools callable by a plain MCP client
+
+- Tools at `/mcp`: **3** (`check_battery`, `check_kit`, `check_panel`); server `Nyata`, deterministic, no model call.
+- Recorded agent run: [`docs/mcp-run.md`](mcp-run.md), against `https://nyata.sasateguh.com/mcp` on 2026-12-11 22:10 UTC (exit code 0).
+- Agent recommendation: [B] TeraVolt 400W Panel Kit with 100Ah battery (recreated listing)
+
 ## H8 · Cost and latency
 
-- Rule engine per listing: p50 0.08 ms, p95 0.14 ms (this machine).
+- Rule engine per listing: p50 0.09 ms, p95 0.17 ms (this machine).
 - Model read per listing: mean **USD 0.0004**, max USD 0.0006 (41 reads, total USD 0.0152).
 - Model read latency: p50 2.4 s, p95 3.2 s.

@@ -7,6 +7,7 @@ A request names values by component and field, as listed in config/fields.json. 
 from __future__ import annotations
 
 import math
+from collections.abc import Mapping
 from typing import Any
 
 from pydantic import ValidationError
@@ -91,9 +92,19 @@ def parse(body: Any, allowed: tuple[str, ...]) -> Values:
     return {c: dict(sorted(out[c].items())) for c in sorted(out) if out[c]}
 
 
-def to_claims(values: Values) -> list[Claim]:
-    """Plain values as claims the engine reads, each marked as typed by the user."""
+def to_claims(values: Values, assumed: Mapping[str, str] | None = None) -> list[Claim]:
+    """Plain values as claims the engine reads, each marked as typed by the user.
+
+    `assumed` maps a claim id (e.g. 'kit.peak_sun_hours') to a note saying where Nyata
+    filled it from; those claims are labelled assumptions, not the user's own words."""
     cat = catalogue()
+    assumed = assumed or {}
+
+    def prov(cid: str) -> Provenance:
+        if cid in assumed:
+            return Provenance(kind="assumption", note=assumed[cid])
+        return Provenance(kind="user")
+
     return [
         Claim(
             id=f"{component}.{field}",
@@ -101,8 +112,8 @@ def to_claims(values: Values) -> list[Claim]:
             field=field,
             value=value,
             unit=cat[component][field]["unit"],
-            provenance=Provenance(kind="user"),
-            edited_by_user=True,
+            provenance=prov(f"{component}.{field}"),
+            edited_by_user=f"{component}.{field}" not in assumed,
         )
         for component, fields in values.items()
         for field, value in fields.items()

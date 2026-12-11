@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from nyata import config, questions
 from nyata.app import app
-from nyata.rules.findings import make, missing_input, no_sourced_limit
+from nyata.rules.findings import MISSING_INPUT, NO_SOURCED_LIMIT, make, missing_input, no_sourced_limit
 from nyata.schema import Status
 
 
@@ -33,6 +33,16 @@ def test_location_values_and_our_own_gaps_ask_nothing():
         make("PV-01", Status.POSSIBLE, "c", "f", "needs nothing"),
     ]
     assert questions.draft(fs) is None
+
+
+def test_only_missing_input_findings_ask_the_seller():
+    # Same 'needs <field with a question>' text, but the rule stopped for a missing
+    # sourced limit: the seller cannot supply that, so nothing is drafted.
+    stopped = make("IN-02", Status.UNVERIFIABLE, "c", "f", "needs peak_w", reason=NO_SOURCED_LIMIT)
+    assert questions.missing_fields(stopped) == []
+    assert questions.draft([stopped]) is None
+    asked = make("IN-02", Status.UNVERIFIABLE, "c", "f", "needs peak_w", reason=MISSING_INPUT)
+    assert questions.draft([asked])["asks"] == ["inverter_peak"]
 
 
 def test_every_question_has_text_in_every_language():

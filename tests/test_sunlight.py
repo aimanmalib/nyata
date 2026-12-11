@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from nyata import config, sunlight
 from nyata.app import app
+from nyata.inputs import to_claims
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "sun"
 RECORDED = {p.stem: json.loads(p.read_text()) for p in sorted(FIX.glob("*.json"))}
@@ -61,6 +62,21 @@ def test_lookup_reads_both_sources(name):
     assert cc["difference_pct"] == pytest.approx(
         (cc["nasa_horizontal"] - cc["pvgis_horizontal"]) / cc["pvgis_horizontal"] * 100, abs=0.2
     )
+
+
+# Read by hand from the recorded PVGIS answers (optimal tilt, mean of the 12 months).
+# Pinned so that reading the wrong PVGIS column (e.g. the horizontal plane) turns this red.
+READ_TILTED = {"bangkok": (5.26, 7, 4.35), "kota_kinabalu": (5.05, 1, 4.50), "kuala_lumpur": (5.05, 12, 4.39)}
+
+
+@pytest.mark.parametrize("name", sorted(READ_TILTED))
+def test_lookup_reads_the_tilted_plane(name):
+    rec = RECORDED[name]
+    sun = sunlight.lookup(rec["lat"], rec["lon"], recorded(name))
+    avg, month, worst = READ_TILTED[name]
+    assert sun["peak_sun_hours"] == pytest.approx(avg, abs=0.005)
+    assert sun["worst_month"] == {"month": month, "peak_sun_hours": pytest.approx(worst, abs=0.005)}
+    assert sun["peak_sun_hours"] > sun["cross_check"]["pvgis_horizontal"]
 
 
 def test_answers_are_cached_by_grid_cell():
@@ -174,3 +190,15 @@ def test_numbers_stay_on_the_line_with_their_units():
         for key, text in config.messages(locale)["site"].items():
             for unit in ("°C", "h", "j", "%"):
                 assert f"}} {unit}" not in text, (locale, key, unit)
+
+
+def test_filled_values_reach_the_engine_as_assumptions():
+    rec = RECORDED["kuala_lumpur"]
+    values = {"kit": {"min_ambient_c": 20}, "panel": {"pmax_w": 200}}
+    sun = sunlight.apply({"lat": rec["lat"], "lon": rec["lon"]}, values, recorded("kuala_lumpur"))
+    claims = {c.id: c for c in to_claims(values, sunlight.assumptions(sun))}
+    filled = claims["kit.peak_sun_hours"]
+    assert filled.provenance.kind == "assumption" and not filled.edited_by_user
+    assert sunlight.settings()["pvgis"]["name"] in filled.provenance.note
+    assert claims["kit.min_ambient_c"].provenance.kind == "user"
+    assert claims["panel.pmax_w"].provenance.kind == "user"

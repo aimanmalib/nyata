@@ -4,6 +4,7 @@
  "cache_days": 30,
  "timeout_s": 12,
  "db_file": "sunlight.sqlite3",
+ "assumption_note": "Not stated by the listing: filled from {source} for the chosen location.",
  "lat_range": [-90, 90],
  "lon_range": [-180, 180],
  "pvgis": {

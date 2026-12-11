@@ -202,3 +202,10 @@ def apply(site: Any, values: dict[str, dict[str, Any]], fetch: Fetch | None = No
             values.setdefault("kit", {})[field] = sun[key]
             filled.append(f"kit.{field}")
     return {**sun, "place": place, "filled": filled}
+
+
+def assumptions(sun: dict[str, Any]) -> dict[str, str]:
+    """Claim id -> note for every value `apply` filled, so the engine sees it as an assumption."""
+    src = (sun.get("source") or {}).get("name", "")
+    note = settings()["assumption_note"]
+    return {cid: note.format(source=src) for cid in sun.get("filled", [])}

@@ -73,19 +73,19 @@ def _facts(values: Values, component: str) -> Facts:
     return Facts.from_claims(to_claims(values), component)
 
 
-def _panel(values: Values) -> list[Finding]:
+def _panel(values: Values, assumed: dict[str, str] | None = None) -> list[Finding]:
     return check_panel(_facts(values, "panel"))
 
 
-def _battery(values: Values) -> list[Finding]:
+def _battery(values: Values, assumed: dict[str, str] | None = None) -> list[Finding]:
     return check_battery(_facts(values, "battery"), _facts(values, "inverter"))
 
 
-def _kit(values: Values) -> list[Finding]:
-    return engine.check_claims(to_claims(values))
+def _kit(values: Values, assumed: dict[str, str] | None = None) -> list[Finding]:
+    return engine.check_claims(to_claims(values, assumed))
 
 
-CHECKS: dict[str, tuple[tuple[str, ...], Callable[[Values], list[Finding]]]] = {
+CHECKS: dict[str, tuple[tuple[str, ...], Callable[[Values, dict[str, str] | None], list[Finding]]]] = {
     "panel": (("panel",), _panel),
     "battery": (("battery", "inverter"), _battery),
     "kit": (COMPONENTS, _kit),
@@ -103,12 +103,14 @@ async def _run(request: Request, kind: str) -> JSONResponse:
         status = 413 if exc.key == "too_large" else 422
         return _error(locale, status, exc.key, **exc.details)
     extra: dict[str, Any] = {}
+    assumed: dict[str, str] = {}
     if site is not None:
         try:
             extra["sun"] = await run_in_threadpool(sunlight.apply, site, values)
         except sunlight.SunError:
             return _error(locale, 422, "bad_site")
-    findings = check(values)
+        assumed = sunlight.assumptions(extra["sun"])
+    findings = check(values, assumed)
     if kind == "kit":
         extra["questions"] = questions.draft(findings)
     return JSONResponse(result(values, findings, locale, check=kind, **extra))

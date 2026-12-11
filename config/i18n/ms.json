@@ -320,5 +320,45 @@
       "replay": "Bacaan langsung dimatikan: {why}. Ini bacaan rakaman bagi iklan yang sama.",
       "unavailable": "Bacaan langsung dimatikan: {why}, dan iklan ini tiada rakaman. Taip nombornya dalam borang di bawah."
     }
+  },
+  "site": {
+    "label": "Di mana panel akan dipasang?",
+    "hint": "Jam matahari tempat ini mengisi semakan hasil, kecuali anda menaip nilai sendiri.",
+    "other": "Tempat lain (latitud, longitud)",
+    "lat": "Latitud",
+    "lon": "Longitud",
+    "heading": "Matahari di {place}",
+    "coords": "{lat}, {lon}",
+    "average": "{h} j matahari penuh sehari, purata tahunan pada panel condong.",
+    "average_flat": "{h} j matahari penuh sehari, purata tahunan pada tanah rata.",
+    "worst": "Bulan paling lemah: {month}, {h} j.",
+    "cold": "Suhu minimum bulanan paling sejuk: {c} °C.",
+    "source": "Sumber: {name} ({db}), {owner}.",
+    "source_flat": "Sumber: {name}, {owner}. Sumber utama tidak menjawab, jadi angka tanah rata yang lebih rendah ini dipakai.",
+    "cross": "Semakan silang, tanah rata: {name} {b} j berbanding {main} {a} j ({d} %).",
+    "assumed": "Ini andaian, bukan dakwaan dari iklan. Ubah dalam borang di bawah.",
+    "down": "Kedua-dua sumber cahaya matahari tidak menjawab untuk tempat ini, jadi semakan yang perlukan jam matahari berkata Tak dapat disahkan. Taip jam matahari dalam borang untuk menguji janji itu sendiri.",
+    "chart": "Jam matahari penuh sehari, ikut bulan",
+    "credit": "Senarai bandar: GeoNames, CC BY 4.0."
+  },
+  "ask": {
+    "heading": "Tanya penjual",
+    "hint": "Beberapa semakan terhenti kerana iklan tidak menyebut satu nombor. Salin soalan ini dan hantar sendiri. Nyata tidak menghubungi sesiapa.",
+    "language": "Bahasa soalan",
+    "copy": "Salin soalan",
+    "copied": "Disalin"
+  },
+  "country": {
+    "MY": "Malaysia",
+    "SG": "Singapura",
+    "BN": "Brunei",
+    "ID": "Indonesia",
+    "TH": "Thailand",
+    "PH": "Filipina",
+    "VN": "Vietnam",
+    "KH": "Kemboja",
+    "MM": "Myanmar",
+    "LA": "Laos",
+    "TL": "Timor-Leste"
   }
 }

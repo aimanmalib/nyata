@@ -10,6 +10,7 @@ const resultEl = $("#result");
 const shareEl = $("#share");
 const form = $("#manual-form");
 let lastValues = null;
+let lastFilled = [];
 
 function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
@@ -51,15 +52,17 @@ async function check(body, fromReading = false) {
   resultEl.replaceChildren(el("p", { class: "empty working" }, S.home.checking));
   shareEl.hidden = true;
   try {
+    const where = site();
     const r = await fetch(`/api/check/kit?lang=${CFG.locale}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify(where ? { ...body, site: where } : body),
     });
     const data = await r.json();
     if (!r.ok) return showError(data.message || S.home.network_error);
     lastValues = data.input;
-    fillForm(data.input);
+    lastFilled = data.sun ? data.sun.filled : [];
+    fillForm(data.input, lastFilled);
     draw(data);
     return data;
   } catch {
@@ -87,11 +90,16 @@ function draw(data) {
   const list = el("ol", { class: "findings" });
   const sorted = [...data.findings].sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status));
   for (const f of sorted) list.append(finding(f));
-  resultEl.replaceChildren(
+  const parts = [
     counts,
     el("p", { class: "hint" }, fmt(S.home.checked_count, { n: data.findings.length, v: values })),
+    data.sun ? sunPanel(data.sun) : null,
     list,
-  );
+    data.questions ? askPanel(data.questions) : null,
+  ];
+  resultEl.replaceChildren(...parts.filter(Boolean));
+  const ask = $(".ask-text", resultEl);
+  if (ask) fitText(ask);
   shareEl.hidden = false;
   $("#share-out").hidden = true;
   reveal();
@@ -137,7 +145,7 @@ function readForm() {
   const body = {};
   for (const input of $$("[name]", form)) {
     const raw = input.value.trim();
-    if (!raw) continue;
+    if (!raw || input.dataset.filled === raw) continue; // a value the location filled is looked up again
     const [comp, field] = input.name.split(".");
     const value = input.dataset.kind === "text" ? raw : Number(raw.replace(",", "."));
     (body[comp] ||= {})[field] = Number.isNaN(value) ? raw : value;
@@ -145,15 +153,21 @@ function readForm() {
   return body;
 }
 
-function fillForm(values) {
-  for (const input of $$("[name]", form)) input.value = "";
+function fillForm(values, filled = []) {
+  for (const input of $$("[name]", form)) {
+    input.value = "";
+    input.removeAttribute("data-filled");
+  }
   for (const [comp, fields] of Object.entries(values)) {
     for (const [field, v] of Object.entries(fields)) {
       const input = form.elements.namedItem(`${comp}.${field}`);
-      if (input) input.value = String(v);
+      if (!input) continue;
+      input.value = String(v);
+      if (filled.includes(`${comp}.${field}`)) input.dataset.filled = input.value;
     }
   }
 }
+form.addEventListener("input", (e) => e.target.removeAttribute("data-filled"));
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -403,6 +417,145 @@ async function confirmAndCheck(list) {
   }
 }
 
+// ---------- where the panels sit: sun hours from PVGIS, cross-checked with NASA (server side) ----------
+const placeSel = $("#site-place");
+const coordsBox = $("#site-coords");
+const coord = (id) => $(id).value.trim().replace(",", ".");
+
+function site() {
+  if (placeSel.value !== "coords") return { place: Number(placeSel.value) };
+  const lat = Number(coord("#site-lat"));
+  const lon = Number(coord("#site-lon"));
+  if (!coord("#site-lat") || !coord("#site-lon") || Number.isNaN(lat) || Number.isNaN(lon)) return null;
+  return { lat, lon };
+}
+
+// A new place looks the sun up again: values the last place filled are dropped, typed ones stay.
+function recheck() {
+  if (!lastValues) return;
+  const body = structuredClone(lastValues);
+  for (const id of lastFilled) {
+    const [comp, field] = id.split(".");
+    if (body[comp]) delete body[comp][field];
+  }
+  check(body, !trace.hidden);
+}
+
+placeSel.addEventListener("change", () => {
+  coordsBox.hidden = placeSel.value !== "coords";
+  if (coordsBox.hidden || site()) recheck();
+});
+for (const id of ["#site-lat", "#site-lon"]) $(id).addEventListener("change", () => site() && recheck());
+
+function monthName(m, style = "long") {
+  return new Intl.DateTimeFormat(CFG.locale, { month: style, timeZone: "UTC" }).format(Date.UTC(2026, m - 1, 1));
+}
+
+function svgEl(tag, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  return node;
+}
+
+// Twelve months of full-sun hours; the worst month in the accent, the yearly average as a dashed rule.
+function sunChart(sun) {
+  const W = 360;
+  const H = 120;
+  const base = 96;
+  const top = 12;
+  const gap = 6;
+  const bw = (W - gap * 11) / 12;
+  const most = Math.max(...sun.monthly) * 1.1;
+  const y = (h) => base - (h / most) * (base - top);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "sun-chart", role: "img", "aria-label": S.site.chart });
+  sun.monthly.forEach((h, i) => {
+    const cls = i + 1 === sun.worst_month.month ? " worst" : "";
+    const x = i * (bw + gap);
+    const bar = svgEl("rect", { x, y: y(h), width: bw, height: base - y(h), rx: 2, class: `bar${cls}` });
+    const tip = svgEl("title", {});
+    tip.textContent = `${monthName(i + 1)}: ${num(h)} h`;
+    bar.append(tip);
+    const tick = svgEl("text", { x: x + bw / 2, y: H - 6, class: `tick${cls}` });
+    tick.textContent = monthName(i + 1, "narrow");
+    svg.append(bar, tick);
+  });
+  const avg = y(sun.peak_sun_hours);
+  svg.append(svgEl("line", { x1: 0, x2: W, y1: avg, y2: avg, class: "avg" }));
+  svg.append(svgEl("line", { x1: 0, x2: W, y1: base, y2: base, class: "base" }));
+  return svg;
+}
+
+function sunPanel(sun) {
+  const where = sun.place ? sun.place.name : fmt(S.site.coords, { lat: sun.lat, lon: sun.lon });
+  const box = el("section", { class: "sun" }, el("h3", {}, fmt(S.site.heading, { place: where })));
+  if (sun.peak_sun_hours == null) {
+    box.append(el("p", { class: "sun-down" }, S.site.down));
+    return box;
+  }
+  const flat = sun.plane === "horizontal";
+  box.append(
+    el("p", { class: "sun-lead" }, fmt(flat ? S.site.average_flat : S.site.average, { h: num(sun.peak_sun_hours) })),
+    sunChart(sun),
+  );
+  const facts = el("ul", { class: "sun-facts" });
+  const worst = { month: monthName(sun.worst_month.month), h: num(sun.worst_month.peak_sun_hours) };
+  facts.append(el("li", {}, fmt(S.site.worst, worst)));
+  if (sun.min_ambient_c != null) facts.append(el("li", {}, fmt(S.site.cold, { c: num(sun.min_ambient_c) })));
+  const src = sun.source;
+  const said = fmt(flat ? S.site.source_flat : S.site.source, { name: src.name, db: src.database || "", owner: src.owner });
+  facts.append(el("li", {}, el("a", { href: src.url, rel: "noopener", target: "_blank" }, said)));
+  const cc = sun.cross_check;
+  if (cc) {
+    const d = (cc.difference_pct > 0 ? "+" : "") + num(cc.difference_pct);
+    const line = fmt(S.site.cross, { name: cc.name, main: src.name, a: num(cc.pvgis_horizontal), b: num(cc.nasa_horizontal), d });
+    facts.append(el("li", {}, el("a", { href: cc.url, rel: "noopener", target: "_blank" }, line)));
+  }
+  box.append(facts, el("p", { class: "hint" }, S.site.assumed));
+  return box;
+}
+
+// ---------- draft questions to the seller: the person sends them, never Nyata ----------
+// The draft box grows to its text so nothing hides behind a scrollbar.
+function fitText(area) {
+  area.style.height = "auto";
+  area.style.height = `${area.scrollHeight + 2}px`;
+}
+
+function askPanel(q) {
+  const langs = Object.keys(q.text);
+  let lang = langs.includes(CFG.locale) ? CFG.locale : langs[0];
+  const text = el("textarea", { class: "ask-text", readonly: "", rows: "3", "aria-label": S.ask.heading });
+  const pick = el("div", { class: "seg", role: "radiogroup", "aria-label": S.ask.language });
+  const show = () => {
+    text.value = q.text[lang];
+    if (text.isConnected) fitText(text);
+  };
+  for (const code of langs) {
+    const id = `ask-${code}`;
+    const radio = el("input", { type: "radio", name: "ask-lang", id, value: code });
+    radio.checked = code === lang;
+    radio.addEventListener("change", () => {
+      lang = code;
+      show();
+    });
+    pick.append(radio, el("label", { for: id, lang: code }, q.languages[code]));
+  }
+  show();
+  const copy = el("button", { type: "button", class: "btn btn-line" }, S.ask.copy);
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text.value);
+    } catch {
+      text.select();
+      document.execCommand("copy");
+    }
+    copy.textContent = S.ask.copied;
+    setTimeout(() => (copy.textContent = S.ask.copy), 2000);
+  });
+  const head = [el("h3", {}, S.ask.heading), el("p", { class: "hint" }, S.ask.hint)];
+  return el("section", { class: "ask" }, ...head, pick, text, el("div", { class: "ask-actions" }, copy));
+}
+
 // ---------- share links ----------
 $("#share-make").addEventListener("click", async () => {
   if (!lastValues) return;
@@ -442,6 +595,7 @@ if (notice && notice.dataset.found === "yes") {
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((data) => {
       lastValues = data.input;
+      lastFilled = [];
       fillForm(data.input);
       draw(data);
     })

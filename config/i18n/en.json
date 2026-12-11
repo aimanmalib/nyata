@@ -320,5 +320,45 @@
       "replay": "Live reading is off: {why}. This is a recorded reading of the same listing.",
       "unavailable": "Live reading is off: {why}, and this listing has no recording. Type its numbers in the form below."
     }
+  },
+  "site": {
+    "label": "Where will the panels sit?",
+    "hint": "Sun hours for this place fill in the yield checks unless you typed your own.",
+    "other": "Somewhere else (latitude, longitude)",
+    "lat": "Latitude",
+    "lon": "Longitude",
+    "heading": "Sun at {place}",
+    "coords": "{lat}, {lon}",
+    "average": "{h} h of full sun a day, yearly average on a tilted panel.",
+    "average_flat": "{h} h of full sun a day, yearly average on flat ground.",
+    "worst": "Worst month: {month}, {h} h.",
+    "cold": "Coldest monthly minimum: {c} °C.",
+    "source": "Source: {name} ({db}), {owner}.",
+    "source_flat": "Source: {name}, {owner}. The main source did not answer, so this lower flat-ground figure is used.",
+    "cross": "Cross-check, flat ground: {name} {b} h against {main} {a} h ({d} %).",
+    "assumed": "These are assumptions, not claims from the listing. Change them in the form below.",
+    "down": "Neither sunlight source answered for this place, so checks that need sun hours say Unverifiable. Type sun hours in the form to test the promise yourself.",
+    "chart": "Full-sun hours a day, month by month",
+    "credit": "Town list: GeoNames, CC BY 4.0."
+  },
+  "ask": {
+    "heading": "Ask the seller",
+    "hint": "Some checks stopped because the listing left a number out. Copy these questions and send them yourself. Nyata never contacts anyone.",
+    "language": "Language of the questions",
+    "copy": "Copy questions",
+    "copied": "Copied"
+  },
+  "country": {
+    "MY": "Malaysia",
+    "SG": "Singapore",
+    "BN": "Brunei",
+    "ID": "Indonesia",
+    "TH": "Thailand",
+    "PH": "Philippines",
+    "VN": "Vietnam",
+    "KH": "Cambodia",
+    "MM": "Myanmar",
+    "LA": "Laos",
+    "TL": "Timor-Leste"
   }
 }

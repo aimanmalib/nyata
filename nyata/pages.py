@@ -78,7 +78,7 @@ def form_fields() -> list[dict[str, Any]]:
     ]
 
 
-CLIENT_KEYS = ("home", "status", "share", "component", "field", "option", "read")
+CLIENT_KEYS = ("home", "status", "share", "component", "field", "option", "read", "site", "ask")
 
 
 def client_strings(t: dict[str, Any]) -> str:
@@ -91,6 +91,14 @@ def read_limits() -> dict[str, Any]:
     lim, chars = config.llm()["images"], config.llm()["reader"]["max_listing_chars"]
     mb = lim["max_bytes"] // (1024 * 1024)
     return {"max": lim["max_count"], "mb": mb, "accept": ",".join(lim["media_types"]), "chars": chars}
+
+
+def place_groups(t: dict[str, Any]) -> list[dict[str, Any]]:
+    """Towns for the location picker, grouped by country in the order config/places.json lists them."""
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for p in config.load("places")["places"]:
+        groups.setdefault(p["country"], []).append(p)
+    return [{"name": t["country"][c], "places": ps} for c, ps in groups.items()]
 
 
 def render(request: Request, share_id: str | None = None, share_found: bool = False) -> HTMLResponse:
@@ -109,6 +117,9 @@ def render(request: Request, share_id: str | None = None, share_found: bool = Fa
         "share_found": share_found,
         "share_path": config.load("api")["share"]["path"],
         "read_limits": read_limits(),
+        "place_groups": place_groups(t),
+        "default_place": config.load("places")["default_place"],
+        "places_credit_url": config.load("places")["attribution"]["url"],
     }
     status = 404 if share_id and not share_found else 200
     headers = page_headers()

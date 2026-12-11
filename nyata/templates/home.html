@@ -159,6 +159,28 @@
 
     <section class="readout" aria-labelledby="result-h">
       <h2 id="result-h">{{ t.home.result_heading }}</h2>
+      <div class="site" id="site">
+        <label class="field-name" for="site-place">{{ t.site.label }}</label>
+        <span class="site-row">
+          <svg class="site-pin" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.5a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="2" fill="currentColor"/></svg>
+          <select id="site-place">
+            {% for g in place_groups %}
+            <optgroup label="{{ g.name }}">
+              {% for p in g.places %}<option value="{{ p.id }}"{% if p.id == default_place %} selected{% endif %}>{{ p.name }}</option>{% endfor %}
+            </optgroup>
+            {% endfor %}
+            <option value="coords">{{ t.site.other }}</option>
+          </select>
+          <svg class="site-chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5l4.5 4.5L11.5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div class="site-coords" id="site-coords" hidden>
+          <label class="field"><span class="field-name">{{ t.site.lat }}</span>
+            <input id="site-lat" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span class="field-name">{{ t.site.lon }}</span>
+            <input id="site-lon" type="text" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <p class="hint">{{ t.site.hint }}</p>
+      </div>
       <ol class="trace" id="trace" aria-label="{{ t.read.trace_label }}" hidden>
         {% for key, stage in t.read.stage.items() %}
         <li class="step" data-stage="{{ key }}" data-state="waiting">
@@ -198,6 +220,7 @@
 
 <footer class="foot">
   <p>{{ t.home.made_during }}</p>
+  <p><a href="{{ places_credit_url }}" rel="noopener">{{ t.site.credit }}</a></p>
 </footer>
 <script type="application/json" id="strings">{{ strings | safe }}</script>
 <script type="application/json" id="config">{"locale": "{{ locale }}", "sharePath": "{{ share_path }}", "maxImages": {{ read_limits.max }}, "maxImageMb": {{ read_limits.mb }}}</script>

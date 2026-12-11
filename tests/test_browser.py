@@ -154,3 +154,64 @@ def test_pasted_listing_with_a_picture_falls_back_to_the_form(base_url, engine, 
         )
         assert overflow <= 0
         browser.close()
+
+
+@pytest.mark.parametrize("engine,device", [("chromium", None), ("webkit", "iPhone 13")])
+def test_location_sun_chart_and_seller_questions(base_url, engine, device, monkeypatch):
+    """Manual values + a picked town: the sun panel shows 12 months and its sources, the usage promise is
+    judged, and the missing battery voltage becomes a question the person can switch to Indonesian."""
+    import json
+    from pathlib import Path
+
+    from nyata import sunlight
+
+    rec = {
+        p.stem: json.loads(p.read_text())
+        for p in (Path(__file__).resolve().parent / "fixtures" / "sun").glob("*.json")
+    }
+
+    def fetch(url, params):
+        lat = params.get("lat", params.get("latitude"))
+        name = "bangkok" if lat > 10 else "kuala_lumpur"
+        return rec[name]["pvgis" if "jrc" in url else "nasa"]
+
+    monkeypatch.setattr(sunlight, "fetch_json", fetch)
+    with sync_api.sync_playwright() as p:
+        browser = _launch(p, engine)
+        ctx = (
+            browser.new_context(**p.devices[device])
+            if device
+            else browser.new_context(viewport={"width": 320, "height": 700})
+        )
+        page = ctx.new_page()
+        page.goto(f"{base_url}/?lang=en", wait_until="networkidle")
+        page.click("#manual summary")
+        for name, value in {
+            "panel.pmax_w": "200",
+            "kit.panel_count": "2",
+            "battery.capacity_ah": "100",
+            "usage.load_w": "320",
+            "usage.hours": "8",
+        }.items():
+            page.fill(f'[name="{name}"]', value)
+        page.click("#manual-form button[type=submit]")
+        page.wait_for_selector(".sun .sun-chart")
+        assert page.locator(".sun-chart .bar").count() == 12
+        assert page.locator(".sun-chart .bar.worst").count() == 1
+        assert "Kuala Lumpur" in page.inner_text(".sun h3")
+        assert page.input_value('[name="kit.peak_sun_hours"]')
+        assert page.locator(".finding").filter(has_text="KT-03").count() == 1
+        assert page.locator(".ask textarea").input_value().splitlines()[1].startswith("1. ")
+        page.click('label[for="ask-id"]')
+        assert page.locator(".ask textarea").input_value().startswith("Halo")
+        hidden = page.evaluate(
+            "(t => t.scrollHeight - t.clientHeight)(document.querySelector('.ask textarea'))"
+        )
+        assert hidden <= 2, "the whole draft shows without scrolling inside the box"
+        page.select_option("#site-place", label="Bangkok")
+        page.wait_for_function("document.querySelector('.sun h3')?.textContent.includes('Bangkok')")
+        overflow = page.evaluate(
+            "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+        )
+        assert overflow <= 0
+        browser.close()

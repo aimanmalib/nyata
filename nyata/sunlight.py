@@ -150,6 +150,7 @@ def lookup(lat: float, lon: float, fetch: Fetch | None = None) -> dict[str, Any]
     else:
         return out
     out["peak_sun_hours"] = round(_avg(monthly), 2)
+    out["monthly"] = [round(v, 2) for v in monthly]
     worst = min(range(12), key=lambda i: monthly[i])
     out["worst_month"] = {"month": worst + 1, "peak_sun_hours": round(monthly[worst], 2)}
     if na:

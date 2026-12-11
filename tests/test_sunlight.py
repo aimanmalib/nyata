@@ -167,3 +167,10 @@ def test_bad_site_is_refused_in_both_languages(client, site):
     for locale in config.site()["locales"]:
         r = client.post(f"/api/check/kit?lang={locale}", json={**SET, "site": site})
         assert r.status_code == 422 and r.json()["error"] == "bad_site" and r.json()["message"]
+
+
+def test_numbers_stay_on_the_line_with_their_units():
+    for locale in config.site()["locales"]:
+        for key, text in config.messages(locale)["site"].items():
+            for unit in ("°C", "h", "j", "%"):
+                assert f"}} {unit}" not in text, (locale, key, unit)

@@ -24,5 +24,11 @@
       "seed-005",
       "seed-003"
     ]
+  },
+  "og_image": {
+    "_note": "Share preview image, absolute on the public URL. A product capture until the event card replaces it (P10).",
+    "path": "/static/og.jpg",
+    "width": 1200,
+    "height": 630
   }
 }

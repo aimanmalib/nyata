@@ -80,3 +80,14 @@ def test_client_strings_cannot_close_the_script_tag():
     assert "</" not in pages.client_strings(
         {k: {"x": "</script>"} for k in ("home", "status", "share", "component", "field", "option")}
     )
+
+
+def test_share_preview_tags_point_at_an_absolute_image_that_exists():
+    site = config.site()
+    page = TestClient(app).get("/?lang=en").text
+    image = site["public_url"] + site["og_image"]["path"]
+    assert f'property="og:image" content="{image}"' in page
+    assert 'name="twitter:card" content="summary_large_image"' in page
+    assert 'property="og:title"' in page
+    r = TestClient(app).get(site["og_image"]["path"])
+    assert r.status_code == 200 and len(r.content) <= 300_000

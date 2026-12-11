@@ -1,0 +1,26 @@
+{
+  "id": "controller-victron-smartsolar-mppt-100-30",
+  "kind": "controller",
+  "manufacturer": "Victron Energy",
+  "model": "SmartSolar MPPT 100/30",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-SmartSolar-charge-controller-MPPT-100-30-%26-100-50-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "6c00f0c090771c9d9e7648723e976af7d421eac31188abadbde4a2e451cbc6f2",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "type": "mppt",
+    "rated_current_a": 30,
+    "max_pv_voc_v": 100,
+    "battery_v": [
+      12,
+      24
+    ],
+    "max_pv_power_w": {
+      "12": 440,
+      "24": 880
+    }
+  },
+  "notes": "Datasheet covers 100/30 and 100/50; 100/30 column. max_pv_power_w is 'Nominal PV power' (more PV may be connected; controller limits input). Max PV Isc 35 A; max efficiency 98%; PV must exceed Vbat+5 V to start."
+}

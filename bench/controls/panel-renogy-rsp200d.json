@@ -1,0 +1,28 @@
+{
+  "id": "panel-renogy-rsp200d",
+  "kind": "panel",
+  "manufacturer": "Renogy",
+  "model": "RSP200D 200W Monocrystalline Solar Panel (G3 datasheet)",
+  "source": {
+    "url": "https://uk.renogy.com/cdn/shop/files/RSP200D-G3_Datasheet.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "908ebc2adf0895f052edd160bb738aec5847d89d4728a4b363a6a9c9b52ad55e",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 200,
+    "vmp_v": 19.2,
+    "imp_a": 10.42,
+    "voc_v": 23.0,
+    "isc_a": 11.05,
+    "length_mm": 1491,
+    "width_mm": 699,
+    "thickness_mm": 35,
+    "mass_kg": 12,
+    "cells": 68,
+    "cell_type": "monocrystalline",
+    "efficiency_pct": 19.2,
+    "temp_coeff_voc_pct_per_c": -0.28
+  },
+  "notes": "Hosted on uk.renogy.com (Renogy UK store CDN). 68 cells (4x17) of 6.5x3.3 in, i.e. half-cut cells; 12 V-class panel. Cell type only 'Monocrystalline'."
+}

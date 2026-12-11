@@ -1,0 +1,27 @@
+{
+  "id": "panel-trina-tsm-510-neg18r28",
+  "kind": "panel",
+  "manufacturer": "Trina Solar",
+  "model": "Vertex S+ TSM-510NEG18R.28",
+  "source": {
+    "url": "https://www-cdn.trinasolar.com/wwwstorage/sites/3/NEG18R.28.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "6f5273e28250b52b31b2bafd647b40777bd658569f1002d2b9c3090372c22f64",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 510,
+    "vmp_v": 33.7,
+    "imp_a": 15.14,
+    "voc_v": 40.6,
+    "isc_a": 15.93,
+    "length_mm": 1961,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 23.5,
+    "cells": 108,
+    "cell_type": "n-type i-TOPCon",
+    "efficiency_pct": 22.9
+  },
+  "notes": "Datasheet version TSM_EN_2026_A covers 495-525 W; 510 W column used. Voc temperature coefficient not extractable (temperature-ratings table did not render as text); only Pmax coefficient -0.29%/C appears in body text, so temp_coeff_voc omitted. Efficiency 22.9 from plain-text row order, matches 510/(1.961x1.134)=22.93%. Monofacial dual-glass, 108 cells (210-format)."
+}

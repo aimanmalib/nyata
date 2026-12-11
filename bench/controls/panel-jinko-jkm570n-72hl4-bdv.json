@@ -1,0 +1,28 @@
+{
+  "id": "panel-jinko-jkm570n-72hl4-bdv",
+  "kind": "panel",
+  "manufacturer": "JinkoSolar",
+  "model": "Tiger Neo JKM570N-72HL4-BDV",
+  "source": {
+    "url": "https://www.jinkosolar.com/uploads/JKM560-580N-72HL4-BDV-F6-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "73e87f5b3fcaf90d57e700d3c16338cde3a18e5a9afd3ba6c55c604bec3e149a",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 570,
+    "vmp_v": 42.29,
+    "imp_a": 13.48,
+    "voc_v": 51.07,
+    "isc_a": 14.25,
+    "length_mm": 2278,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 32,
+    "cells": 144,
+    "cell_type": "n-type mono (Tiger Neo)",
+    "efficiency_pct": 22.07,
+    "temp_coeff_voc_pct_per_c": -0.25
+  },
+  "notes": "Datasheet covers 560-580 W; 570 W column used, STC values. Bifacial dual-glass; values are front-side STC. Cell type stated as 'N type Mono-crystalline' (TOPCon not named in extracted text). 144 (2x72) half-cells. First download attempt timed out at 60 s; retried with 180 s timeout."
+}

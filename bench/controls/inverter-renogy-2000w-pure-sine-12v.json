@@ -1,0 +1,18 @@
+{
+  "id": "inverter-renogy-2000w-pure-sine-12v",
+  "kind": "inverter",
+  "manufacturer": "Renogy",
+  "model": "12V 2000W Pure Sine Wave Inverter (INVT-P2 series)",
+  "source": {
+    "url": "https://www.renogy.com/cdn/shop/files/INVT-P2-Datasheet.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "7974573923603c0b2aba2ad614b7585665794f3a717b0232697dfd9936155d14",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "battery_v": 12,
+    "continuous_w": 2000,
+    "peak_w": 4000
+  },
+  "notes": "Multi-model sheet (700/1000/2000/3000 W); 2000w column. Continuous rating taken from model name '2000w' - no temperature stated. Efficiency stated only as '>90%' (lower bound, not a max) so efficiency_pct omitted. Output 115 VAC 60 Hz; no-load draw <2.0 A; 11.7 lb, 17.8x8.6x4 in."
+}

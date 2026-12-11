@@ -1,0 +1,28 @@
+{
+  "id": "panel-renogy-rsp100dc",
+  "kind": "panel",
+  "manufacturer": "Renogy",
+  "model": "RSP100DC 100W Monocrystalline Solar Panel",
+  "source": {
+    "url": "https://www.renogy.com/cdn/shop/files/RSP100DC-G1_20Datashhet.pdf?v=4267725923237733229",
+    "accessed": "2026-12-11",
+    "sha256": "612e249be73f17a5f73d696f84762df80588fa02f90dae3714ec088356770b87",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 100,
+    "vmp_v": 19.97,
+    "imp_a": 5.01,
+    "voc_v": 22.79,
+    "isc_a": 5.31,
+    "length_mm": 865,
+    "width_mm": 578,
+    "thickness_mm": 30,
+    "mass_kg": 5.9,
+    "cells": 33,
+    "cell_type": "monocrystalline",
+    "efficiency_pct": 20.0,
+    "temp_coeff_voc_pct_per_c": -0.26
+  },
+  "notes": "Datasheet labels Isc row 'Short Circuit Voltage (Isc)' (typo), value 5.31 A. 33 cells (3x11) of 7.2x2.9 in, i.e. cut cells. Efficiency 20.0% is consistent with 100 W / (0.865x0.578 m2) = 20.0%. Cell type only 'Monocrystalline' (no PERC/TOPCon stated)."
+}

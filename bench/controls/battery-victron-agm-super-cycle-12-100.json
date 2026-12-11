@@ -1,0 +1,22 @@
+{
+  "id": "battery-victron-agm-super-cycle-12-100",
+  "kind": "battery",
+  "manufacturer": "Victron Energy",
+  "model": "AGM Super Cycle 12V 100Ah (BAT412110081)",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-AGM-Super-Cycle-battery-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "425589358df707d6ad0a64c6f4fbdea4233b443754f4e56bfc13380fc98f7c09",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "chemistry": "lead_acid",
+    "nominal_v": 12,
+    "capacity_ah": 100,
+    "mass_kg": 26,
+    "length_mm": 260,
+    "width_mm": 168,
+    "height_mm": 215
+  },
+  "notes": "Multi-model table; row BAT412110081. capacity_ah is C20 to 10.8 V (C10=90 Ah, C5=82 Ah). AGM VRLA. No energy_wh or max continuous discharge current stated. CCA 500 @0F."
+}

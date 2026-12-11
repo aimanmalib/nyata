@@ -1,0 +1,28 @@
+{
+  "id": "panel-longi-lr7-72hvd-640m",
+  "kind": "panel",
+  "manufacturer": "LONGi",
+  "model": "Hi-MO X10 Explorer LR7-72HVD-640M",
+  "source": {
+    "url": "https://static.longi.com/LR_7_72_HVD_625_645_M_30_30_and_15_Explorer_V01_EN_6fa071867c.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "89b4e3f249e2111a9b96361bb6126ed4d570cbfb9b9ff169cfe7d2bb1b88d486",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 640,
+    "vmp_v": 44.46,
+    "imp_a": 14.4,
+    "voc_v": 53.6,
+    "isc_a": 15.09,
+    "length_mm": 2382,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 33.5,
+    "cells": 144,
+    "cell_type": "BC (back contact)",
+    "efficiency_pct": 23.7,
+    "temp_coeff_voc_pct_per_c": -0.2
+  },
+  "notes": "Datasheet covers 625-645M; 640M column used (STC front side). Bifacial dual-glass (bifaciality 70+/-5%), values are front-side STC. Cells: 144 (6x24) half-cells. Cell type stated only as 'BC technology'/'BC-CELL' with TaiRay wafer; n-type not explicitly stated. Efficiency row did not extract cleanly in layout mode; 23.7% taken from plain-text order (23.1/23.3/23.5/23.7/23.9) and matches 640/(2.382x1.134)=23.69%."
+}

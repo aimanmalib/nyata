@@ -1,0 +1,19 @@
+{
+  "id": "inverter-victron-phoenix-12-1200",
+  "kind": "inverter",
+  "manufacturer": "Victron Energy",
+  "model": "Phoenix Inverter 12/1200 VE.Direct",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-Inverter-VE.Direct-250VA-1600VA-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "916707267a946a21660d77ad29faf145f4b0879ef37b427b12f84191b3e41902",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "battery_v": 12,
+    "continuous_w": 1000,
+    "peak_w": 2200,
+    "efficiency_pct": 91
+  },
+  "notes": "Datasheet covers 250VA-1600VA; 12/1200 column. Rated 1200 VA at 25 C; real power 1000 W at 25 C / 850 W at 40 C. Max efficiency listed 91/91/92% for 12/24/48 V; 12 V value used. Note the older Phoenix 800/1200VA manual lists peak 2400 W - this datasheet says 2200 W."
+}

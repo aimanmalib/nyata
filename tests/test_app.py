@@ -44,3 +44,17 @@ def test_static_assets_served():
     client = TestClient(app)
     for path in ("/static/site.css", "/static/mark.svg", "/static/fonts/figtree-latin.woff2"):
         assert client.get(path).status_code == 200
+
+
+def test_asset_links_are_root_relative_behind_https_proxy():
+    """Behind traefik/Cloudflare the app sees plain http; absolute http:// asset
+    links would be blocked as mixed content on the https page."""
+    import re
+
+    client = TestClient(app, base_url="http://nyata.example")
+    html = client.get("/", headers={"x-forwarded-proto": "https"}).text
+    assert 'href="http://' not in html and 'src="http://' not in html
+    refs = re.findall(r'(?:href|src)="(/static/[^"]+)"', html)
+    assert any(r.startswith("/static/site.css") for r in refs)
+    for ref in refs:
+        assert client.get(ref.split("?")[0]).status_code == 200

@@ -57,6 +57,17 @@ class Facts:
             return None
         return v if v > 0 else None
 
+    def signed(self, field: str) -> float | None:
+        """A number that may be zero or negative (temperatures, temperature coefficients)."""
+        f = self._f.get(field)
+        if f is None or isinstance(f.value, bool):
+            return None
+        try:
+            v = float(f.value)
+        except (TypeError, ValueError):
+            return None
+        return v if v == v and abs(v) != float("inf") else None
+
     def text(self, field: str) -> str | None:
         f = self._f.get(field)
         return None if f is None else str(f.value).strip().lower()

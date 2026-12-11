@@ -39,6 +39,15 @@ BOUNDS = {
     "lifepo4_nominal_cell_v": _b(3.2, "V"),
     "lifepo4_continuous_c_rate": _b(1.0, "C", "typical"),
     "inverter_efficiency_dc": _b(0.9, "fraction", "assumption"),
+    "accessory_socket_max_a": _b(20, "A"),
+    "pv_isc_safety_factor": _b(1.25, "factor"),
+    "voc_temp_coeff_default": _b(-0.0035, "1/C", "assumption"),
+    "mppt_charge_v_factor": _b(1.225, "factor", "typical"),
+    "lifepo4_usable_dod": _b(0.9, "fraction", "assumption"),
+    "lead_acid_usable_dod": _b(0.5, "fraction", "assumption"),
+    "performance_ratio_mppt": _b(0.7, "fraction", "assumption"),
+    "performance_ratio_pwm": _b(0.57, "fraction", "assumption"),
+    "performance_ratio_unknown": _b(0.6, "fraction", "assumption"),
 }
 
 

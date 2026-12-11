@@ -1,0 +1,57 @@
+{
+  "_note": "Every value a listing can state, by component. The API, share links, the manual form and the MCP tools read this list. kind: number (must be above zero), signed (may be zero or negative) or text. Labels live in config/i18n under field.<component>.<name>.",
+  "components": {
+    "panel": {
+      "pmax_w": {"kind": "number", "unit": "W"},
+      "voc_v": {"kind": "number", "unit": "V"},
+      "isc_a": {"kind": "number", "unit": "A"},
+      "vmp_v": {"kind": "number", "unit": "V"},
+      "imp_a": {"kind": "number", "unit": "A"},
+      "length_mm": {"kind": "number", "unit": "mm"},
+      "width_mm": {"kind": "number", "unit": "mm"},
+      "mass_kg": {"kind": "number", "unit": "kg"},
+      "cells": {"kind": "number", "unit": ""},
+      "cell_length_mm": {"kind": "number", "unit": "mm"},
+      "cell_width_mm": {"kind": "number", "unit": "mm"},
+      "temp_coeff_voc_pct_per_c": {"kind": "signed", "unit": "%/°C"}
+    },
+    "battery": {
+      "chemistry": {"kind": "text", "unit": ""},
+      "nominal_v": {"kind": "number", "unit": "V"},
+      "capacity_ah": {"kind": "number", "unit": "Ah"},
+      "energy_wh": {"kind": "number", "unit": "Wh"},
+      "mass_kg": {"kind": "number", "unit": "kg"},
+      "length_mm": {"kind": "number", "unit": "mm"},
+      "width_mm": {"kind": "number", "unit": "mm"},
+      "height_mm": {"kind": "number", "unit": "mm"},
+      "max_continuous_discharge_a": {"kind": "number", "unit": "A"}
+    },
+    "inverter": {
+      "headline_w": {"kind": "number", "unit": "W"},
+      "continuous_w": {"kind": "number", "unit": "W"},
+      "peak_w": {"kind": "number", "unit": "W"},
+      "battery_v": {"kind": "number", "unit": "V"},
+      "connection": {"kind": "text", "unit": ""}
+    },
+    "controller": {
+      "type": {"kind": "text", "unit": ""},
+      "rated_current_a": {"kind": "number", "unit": "A"},
+      "battery_v": {"kind": "number", "unit": "V"},
+      "max_pv_voc_v": {"kind": "number", "unit": "V"}
+    },
+    "kit": {
+      "headline_w": {"kind": "number", "unit": "W"},
+      "panel_count": {"kind": "number", "unit": ""},
+      "series_count": {"kind": "number", "unit": ""},
+      "peak_sun_hours": {"kind": "number", "unit": "h/day"},
+      "min_ambient_c": {"kind": "signed", "unit": "°C"},
+      "daily_yield_wh": {"kind": "number", "unit": "Wh"}
+    },
+    "usage": {
+      "load": {"kind": "text", "unit": ""},
+      "load_w": {"kind": "number", "unit": "W"},
+      "hours": {"kind": "number", "unit": "h"},
+      "period": {"kind": "text", "unit": ""}
+    }
+  }
+}

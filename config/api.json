@@ -1,0 +1,37 @@
+{
+  "_note": "Limits for the HTTP API, share links and the MCP route. Code reads these; nothing here is a physics limit.",
+  "rate_limit": {
+    "requests": 30,
+    "window_s": 60,
+    "path_prefixes": ["/api/", "/mcp"],
+    "max_tracked_ips": 10000
+  },
+  "request": {
+    "max_body_bytes": 16384,
+    "max_values": 60,
+    "max_text_chars": 40,
+    "max_abs_number": 10000000
+  },
+  "share": {
+    "id_chars": 12,
+    "db_file": "shares.sqlite3",
+    "path": "/s/"
+  },
+  "client_ip": {
+    "_note": "The app sits behind Traefik on a private Docker network, which sits behind Cloudflare. cf-connecting-ip is believed only when the hop Traefik saw is a Cloudflare address (PRD K14).",
+    "trusted_proxies": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.0/8", "::1/128", "fc00::/7"],
+    "cloudflare": {
+      "source_url": "https://www.cloudflare.com/ips/",
+      "accessed": "2026-12-11",
+      "ipv4": [
+        "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22", "141.101.64.0/18",
+        "108.162.192.0/18", "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22", "198.41.128.0/17",
+        "162.158.0.0/15", "104.16.0.0/13", "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22"
+      ],
+      "ipv6": [
+        "2400:cb00::/32", "2606:4700::/32", "2803:f800::/32", "2405:b500::/32", "2405:8100::/32",
+        "2a06:98c0::/29", "2c0f:f248::/32"
+      ]
+    }
+  }
+}

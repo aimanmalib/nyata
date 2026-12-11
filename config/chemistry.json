@@ -1,0 +1,19 @@
+{
+  "_note": "Battery chemistry words a listing or the reader may use, mapped to the chemistry keys in bounds.json (<key>_wh_per_kg_typical, <key>_wh_per_kg_hard, <key>_continuous_c_rate, <key>_nominal_cell_v). Add a spelling here, never in code.",
+  "aliases": {
+    "lifepo4": "lifepo4",
+    "lfp": "lifepo4",
+    "lithium iron phosphate": "lifepo4",
+    "lead_acid": "lead_acid",
+    "lead-acid": "lead_acid",
+    "lead acid": "lead_acid",
+    "agm": "lead_acid",
+    "gel": "lead_acid",
+    "flooded": "lead_acid",
+    "sla": "lead_acid",
+    "asid plumbum": "lead_acid",
+    "nmc": "nmc",
+    "nca": "nmc",
+    "li-nmc": "nmc"
+  }
+}

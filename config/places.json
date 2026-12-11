@@ -1,5 +1,462 @@
 {
-  "_note": "Southeast Asian towns for the location picker. Source: GeoNames (https://www.geonames.org/), CC BY 4.0. Filled in with the sunlight checks.",
-  "attribution": {"name": "GeoNames", "url": "https://www.geonames.org/", "license": "CC BY 4.0"},
-  "places": []
+ "_note": "Southeast Asian towns for the location picker, rebuilt by scripts/places.py from GeoNames cities15000 (population order within each country, counts in build.quota). Users may also type latitude and longitude. Source: GeoNames, CC BY 4.0. default_place is the town the picker starts on.",
+ "attribution": {
+  "name": "GeoNames",
+  "url": "https://www.geonames.org/",
+  "license": "CC BY 4.0",
+  "accessed": "2026-12-11"
+ },
+ "places": [
+  {
+   "id": 1737486,
+   "name": "Bintulu",
+   "country": "MY",
+   "lat": 3.17,
+   "lon": 113.03
+  },
+  {
+   "id": 1734634,
+   "name": "Ipoh",
+   "country": "MY",
+   "lat": 4.58,
+   "lon": 101.08
+  },
+  {
+   "id": 1732752,
+   "name": "Johor Bahru",
+   "country": "MY",
+   "lat": 1.47,
+   "lon": 103.76
+  },
+  {
+   "id": 1732811,
+   "name": "Kluang",
+   "country": "MY",
+   "lat": 2.03,
+   "lon": 103.32
+  },
+  {
+   "id": 1736376,
+   "name": "Kota Bharu",
+   "country": "MY",
+   "lat": 6.12,
+   "lon": 102.24
+  },
+  {
+   "id": 1733432,
+   "name": "Kota Kinabalu",
+   "country": "MY",
+   "lat": 5.97,
+   "lon": 116.07
+  },
+  {
+   "id": 6847550,
+   "name": "Kota Kuala Muda",
+   "country": "MY",
+   "lat": 5.59,
+   "lon": 100.37
+  },
+  {
+   "id": 1735572,
+   "name": "Kuala Krai",
+   "country": "MY",
+   "lat": 5.53,
+   "lon": 102.2
+  },
+  {
+   "id": 1735161,
+   "name": "Kuala Lumpur",
+   "country": "MY",
+   "lat": 3.14,
+   "lon": 101.69
+  },
+  {
+   "id": 1734705,
+   "name": "Kuala Terengganu",
+   "country": "MY",
+   "lat": 5.33,
+   "lon": 103.14
+  },
+  {
+   "id": 1735227,
+   "name": "Kuantan",
+   "country": "MY",
+   "lat": 3.81,
+   "lon": 103.33
+  },
+  {
+   "id": 1735634,
+   "name": "Kuching",
+   "country": "MY",
+   "lat": 1.55,
+   "lon": 110.33
+  },
+  {
+   "id": 1733782,
+   "name": "Labuan",
+   "country": "MY",
+   "lat": 5.28,
+   "lon": 115.25
+  },
+  {
+   "id": 1733953,
+   "name": "Lahad Datu",
+   "country": "MY",
+   "lat": 5.02,
+   "lon": 118.33
+  },
+  {
+   "id": 1734759,
+   "name": "Malacca",
+   "country": "MY",
+   "lat": 2.2,
+   "lon": 102.24
+  },
+  {
+   "id": 1732637,
+   "name": "Maran",
+   "country": "MY",
+   "lat": 3.59,
+   "lon": 102.77
+  },
+  {
+   "id": 1738050,
+   "name": "Miri",
+   "country": "MY",
+   "lat": 4.4,
+   "lon": 113.99
+  },
+  {
+   "id": 1734815,
+   "name": "Port Dickson",
+   "country": "MY",
+   "lat": 2.52,
+   "lon": 101.8
+  },
+  {
+   "id": 1734052,
+   "name": "Sandakan",
+   "country": "MY",
+   "lat": 5.84,
+   "lon": 118.12
+  },
+  {
+   "id": 1735902,
+   "name": "Sibu",
+   "country": "MY",
+   "lat": 2.3,
+   "lon": 111.82
+  },
+  {
+   "id": 1734199,
+   "name": "Tawau",
+   "country": "MY",
+   "lat": 4.24,
+   "lon": 117.89
+  },
+  {
+   "id": 1735459,
+   "name": "Teluk Intan",
+   "country": "MY",
+   "lat": 4.02,
+   "lon": 101.02
+  },
+  {
+   "id": 1880252,
+   "name": "Singapore",
+   "country": "SG",
+   "lat": 1.29,
+   "lon": 103.85
+  },
+  {
+   "id": 1820906,
+   "name": "Bandar Seri Begawan",
+   "country": "BN",
+   "lat": 4.89,
+   "lon": 114.94
+  },
+  {
+   "id": 1624917,
+   "name": "Bandar Lampung",
+   "country": "ID",
+   "lat": -5.43,
+   "lon": 105.26
+  },
+  {
+   "id": 1650357,
+   "name": "Bandung",
+   "country": "ID",
+   "lat": -6.92,
+   "lon": 107.61
+  },
+  {
+   "id": 6295587,
+   "name": "Batam",
+   "country": "ID",
+   "lat": 1.15,
+   "lon": 104.02
+  },
+  {
+   "id": 1642911,
+   "name": "Jakarta",
+   "country": "ID",
+   "lat": -6.21,
+   "lon": 106.85
+  },
+  {
+   "id": 1622786,
+   "name": "Makassar",
+   "country": "ID",
+   "lat": -5.15,
+   "lon": 119.43
+  },
+  {
+   "id": 1636722,
+   "name": "Malang",
+   "country": "ID",
+   "lat": -7.98,
+   "lon": 112.63
+  },
+  {
+   "id": 1214520,
+   "name": "Medan",
+   "country": "ID",
+   "lat": 3.58,
+   "lon": 98.67
+  },
+  {
+   "id": 1633419,
+   "name": "Padang",
+   "country": "ID",
+   "lat": -0.95,
+   "lon": 100.35
+  },
+  {
+   "id": 1633070,
+   "name": "Palembang",
+   "country": "ID",
+   "lat": -2.92,
+   "lon": 104.75
+  },
+  {
+   "id": 1631761,
+   "name": "Pekanbaru",
+   "country": "ID",
+   "lat": 0.52,
+   "lon": 101.44
+  },
+  {
+   "id": 1627896,
+   "name": "Semarang",
+   "country": "ID",
+   "lat": -6.99,
+   "lon": 110.42
+  },
+  {
+   "id": 1625822,
+   "name": "Surabaya",
+   "country": "ID",
+   "lat": -7.25,
+   "lon": 112.75
+  },
+  {
+   "id": 1609350,
+   "name": "Bangkok",
+   "country": "TH",
+   "lat": 13.75,
+   "lon": 100.5
+  },
+  {
+   "id": 1611110,
+   "name": "Chon Buri",
+   "country": "TH",
+   "lat": 13.36,
+   "lon": 100.98
+  },
+  {
+   "id": 1610780,
+   "name": "Hat Yai",
+   "country": "TH",
+   "lat": 7.01,
+   "lon": 100.48
+  },
+  {
+   "id": 1610538,
+   "name": "Kabin Buri",
+   "country": "TH",
+   "lat": 13.95,
+   "lon": 101.72
+  },
+  {
+   "id": 1152473,
+   "name": "Lampang",
+   "country": "TH",
+   "lat": 18.29,
+   "lon": 99.49
+  },
+  {
+   "id": 1150515,
+   "name": "Surat Thani",
+   "country": "TH",
+   "lat": 9.14,
+   "lon": 99.33
+  },
+  {
+   "id": 1605239,
+   "name": "Udon Thani",
+   "country": "TH",
+   "lat": 17.42,
+   "lon": 102.79
+  },
+  {
+   "id": 1723510,
+   "name": "Budta",
+   "country": "PH",
+   "lat": 7.2,
+   "lon": 124.44
+  },
+  {
+   "id": 1721080,
+   "name": "Cagayan de Oro",
+   "country": "PH",
+   "lat": 8.48,
+   "lon": 124.65
+  },
+  {
+   "id": 1717512,
+   "name": "Cebu City",
+   "country": "PH",
+   "lat": 10.32,
+   "lon": 123.89
+  },
+  {
+   "id": 1715348,
+   "name": "Davao",
+   "country": "PH",
+   "lat": 7.07,
+   "lon": 125.61
+  },
+  {
+   "id": 1713022,
+   "name": "General Santos",
+   "country": "PH",
+   "lat": 6.11,
+   "lon": 125.17
+  },
+  {
+   "id": 1692192,
+   "name": "Quezon City",
+   "country": "PH",
+   "lat": 14.65,
+   "lon": 121.05
+  },
+  {
+   "id": 1679432,
+   "name": "Zamboanga",
+   "country": "PH",
+   "lat": 6.91,
+   "lon": 122.07
+  },
+  {
+   "id": 1586203,
+   "name": "Can Tho",
+   "country": "VN",
+   "lat": 10.04,
+   "lon": 105.79
+  },
+  {
+   "id": 1583992,
+   "name": "Da Nang",
+   "country": "VN",
+   "lat": 16.07,
+   "lon": 108.22
+  },
+  {
+   "id": 1581298,
+   "name": "Haiphong",
+   "country": "VN",
+   "lat": 20.86,
+   "lon": 106.68
+  },
+  {
+   "id": 1581130,
+   "name": "Hanoi",
+   "country": "VN",
+   "lat": 21.02,
+   "lon": 105.84
+  },
+  {
+   "id": 1566083,
+   "name": "Ho Chi Minh City",
+   "country": "VN",
+   "lat": 10.82,
+   "lon": 106.63
+  },
+  {
+   "id": 1580240,
+   "name": "Hue",
+   "country": "VN",
+   "lat": 16.46,
+   "lon": 107.6
+  },
+  {
+   "id": 1821306,
+   "name": "Phnom Penh",
+   "country": "KH",
+   "lat": 11.56,
+   "lon": 104.92
+  },
+  {
+   "id": 1821940,
+   "name": "Takeo",
+   "country": "KH",
+   "lat": 10.99,
+   "lon": 104.78
+  },
+  {
+   "id": 1311874,
+   "name": "Mandalay",
+   "country": "MM",
+   "lat": 21.97,
+   "lon": 96.08
+  },
+  {
+   "id": 1298824,
+   "name": "Yangon",
+   "country": "MM",
+   "lat": 16.81,
+   "lon": 96.16
+  },
+  {
+   "id": 1651944,
+   "name": "Vientiane",
+   "country": "LA",
+   "lat": 17.97,
+   "lon": 102.6
+  },
+  {
+   "id": 1645457,
+   "name": "Dili",
+   "country": "TL",
+   "lat": -8.56,
+   "lon": 125.57
+  }
+ ],
+ "build": {
+  "quota": {
+   "MY": 22,
+   "SG": 1,
+   "BN": 1,
+   "ID": 12,
+   "TH": 7,
+   "PH": 7,
+   "VN": 6,
+   "KH": 2,
+   "MM": 2,
+   "LA": 1,
+   "TL": 1
+  },
+  "min_km": 60
+ },
+ "default_place": 1735161
 }

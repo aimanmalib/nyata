@@ -35,6 +35,21 @@ def test_every_bound_has_source_and_access_date():
             assert field in b, f"{name} lacks {field}"
 
 
+def test_every_bound_source_is_an_https_link_with_a_number():
+    for name, b in config.bounds().items():
+        assert isinstance(b["source_url"], str) and b["source_url"].startswith("https://"), name
+        assert len(b["source_url"]) > len("https://"), name
+        assert isinstance(b["value"], int | float) and not isinstance(b["value"], bool), name
+        assert b["unit"] and b["kind"], name
+
+
+def test_every_live_bound_is_read_as_a_sourced_limit():
+    from nyata.rules.common import limit
+
+    for name in config.bounds():
+        assert limit(name) is not None, name
+
+
 def test_five_statuses_present():
     assert set(config.messages("en")["status"]) == {
         "possible", "impossible", "inconsistent", "unsupported", "unverifiable"}

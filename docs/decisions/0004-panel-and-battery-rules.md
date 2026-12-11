@@ -17,6 +17,8 @@ the same when the rules are read, tested or changed later.
 2. **Missing limit, Unverifiable.** When `config/bounds.json` has no entry for a limit a rule needs, the
    rule returns Unverifiable with reason `no-sourced-limit` and names the entry. Today that covers PV-04
    (panel mass per area), BT-03 (energy per litre) and BT-04 for lead-acid without a stated current.
+   An entry counts as missing unless it has a number, a unit, a kind and an `https://` source link, so a
+   limit with an empty or dropped source never decides a verdict.
 3. **Edges belong to the seller.** A value exactly on a limit passes that limit. Only a value above it
    moves to the next status. Tests check one floating-point step on each side.
 4. **Panel records depend on size.** PV-01 compares panels of 1.4 m2 and up with the large-module record

@@ -96,10 +96,30 @@ class Limit:
 
 
 def limit(name: str, bounds: Mapping[str, Any] | None = None) -> Limit | None:
+    """The sourced limit `name`, or None when it is missing or not sourced.
+
+    An entry only counts when it has a numeric value, a unit, a kind and an https:// source_url. Anything
+    less is treated as absent, so the rule answers Unverifiable (no-sourced-limit) instead of using it.
+    """
     b = (bounds if bounds is not None else config.bounds()).get(name)
-    if not b:
+    if not isinstance(b, Mapping):
         return None
-    return Limit(name, float(b["value"]), b["unit"], b["kind"], b["source_url"])
+    src, unit, kind, raw = b.get("source_url"), b.get("unit"), b.get("kind"), b.get("value")
+    if not (
+        isinstance(src, str) and src.strip().startswith("https://") and len(src.strip()) > len("https://")
+    ):
+        return None
+    if not (isinstance(unit, str) and unit.strip()) or not (isinstance(kind, str) and kind.strip()):
+        return None
+    if isinstance(raw, bool):
+        return None
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if value != value or value in (float("inf"), float("-inf")):
+        return None
+    return Limit(name, value, unit, kind, src.strip())
 
 
 def fmt(x: float, digits: int = 3) -> str:

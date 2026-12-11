@@ -51,3 +51,28 @@ def plus(**extra):
     for name, (value, unit, kind) in extra.items():
         out[name] = _b(value, unit, kind)
     return out
+
+
+def unsourced(name, how):
+    """BOUNDS with one entry's source taken away: the key dropped, emptied, or not an https:// link."""
+    out = {k: dict(v) for k, v in BOUNDS.items()}
+    if how == "dropped":
+        del out[name]["source_url"]
+    elif how == "empty":
+        out[name]["source_url"] = ""
+    elif how == "blank":
+        out[name]["source_url"] = "   "
+    elif how == "http":
+        out[name]["source_url"] = "http://example.org/source"
+    elif how == "no-value":
+        del out[name]["value"]
+    elif how == "bad-value":
+        out[name]["value"] = "about 0.3"
+    elif how == "no-unit":
+        out[name]["unit"] = ""
+    else:
+        raise ValueError(how)
+    return out
+
+
+UNSOURCED_WAYS = ("dropped", "empty", "blank", "http", "no-value", "bad-value", "no-unit")

@@ -5,7 +5,7 @@ import math
 import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
-from rule_bounds import BOUNDS, plus, without
+from rule_bounds import BOUNDS, UNSOURCED_WAYS, plus, unsourced, without
 
 from nyata.rules.battery import (
     bt01_energy,
@@ -167,6 +167,20 @@ def test_bt02_unknown_chemistry():
 def test_bt02_missing_inputs():
     assert bt02_gravimetric(facts(chemistry="lifepo4", energy_wh=1280), BOUNDS) is None
     assert bt02_gravimetric(facts(chemistry="lifepo4", mass_kg=10), BOUNDS).reason == "missing-input"
+
+
+@pytest.mark.parametrize("how", UNSOURCED_WAYS)
+def test_bt02_unsourced_limit_is_unverifiable_never_impossible(how):
+    x = bt02_gravimetric(
+        facts(chemistry="lifepo4", energy_wh=3840, mass_kg=9), unsourced("lifepo4_wh_per_kg_hard", how)
+    )
+    assert (x.status, x.reason) == (Status.UNVERIFIABLE, "no-sourced-limit")
+
+
+@pytest.mark.parametrize("how", UNSOURCED_WAYS)
+def test_bt01_unsourced_tolerance_is_unverifiable(how):
+    x = bt01_energy(lfp(energy_wh=1280), unsourced("battery_capacity_tolerance", how))
+    assert (x.status, x.reason) == (Status.UNVERIFIABLE, "no-sourced-limit")
 
 
 def test_bt02_missing_limit_is_unverifiable():

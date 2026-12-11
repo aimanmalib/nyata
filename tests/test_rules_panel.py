@@ -5,7 +5,7 @@ import math
 import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
-from rule_bounds import BOUNDS, plus, without
+from rule_bounds import BOUNDS, UNSOURCED_WAYS, plus, unsourced, without
 
 from nyata.rules.common import Facts
 from nyata.rules.panel import check_panel, pv01_efficiency, pv02_electrical, pv03_cells, pv04_mass
@@ -91,6 +91,13 @@ def test_pv01_skips_when_no_power_is_stated():
 def test_pv01_missing_limit_says_unverifiable_not_a_guess():
     x = pv01_efficiency(square(600), without("eta_certified_max"))
     assert x.status == Status.UNVERIFIABLE and x.reason == "no-sourced-limit"
+    assert "eta_certified_max" in x.substitution
+
+
+@pytest.mark.parametrize("how", UNSOURCED_WAYS)
+def test_pv01_unsourced_limit_is_unverifiable_never_impossible(how):
+    x = pv01_efficiency(square(600), unsourced("eta_certified_max", how))
+    assert (x.status, x.reason) == (Status.UNVERIFIABLE, "no-sourced-limit")
     assert "eta_certified_max" in x.substitution
 
 

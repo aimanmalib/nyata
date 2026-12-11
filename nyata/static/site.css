@@ -148,7 +148,7 @@ h1 {
 .needle path { fill: var(--impossible); }
 .needle line { stroke: var(--impossible); stroke-width: 2.5; }
 .needle { transform: translateX(510px); }
-.gauge .stamp { position: absolute; right: 0; top: 100%; margin-top: var(--unit); }
+.gauge .stamp { position: absolute; right: 0; top: 100%; margin-top: var(--unit); transform-origin: 100% 100%; }
 
 @media (prefers-reduced-motion: no-preference) {
   .needle { animation: needle 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }

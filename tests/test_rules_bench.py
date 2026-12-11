@@ -7,12 +7,10 @@ from pathlib import Path
 import pytest
 
 from nyata import config
+from nyata.bench import control_findings
 from nyata.rules import check_claims
 from nyata.rules.battery import check_battery
 from nyata.rules.common import Facts
-from nyata.rules.controller import check_controller
-from nyata.rules.inverter import check_inverter
-from nyata.rules.panel import check_panel
 from nyata.schema import ControlProduct, SeededListing, Status
 
 BENCH = Path(__file__).resolve().parent.parent / "bench"
@@ -43,27 +41,7 @@ def test_seeded_answer_key(listing, expected):
         assert x.reason == expected.reason
 
 
-# A real panel to pair with a real controller: its own nominal PV power at 12 V, on a tropical morning.
-PAIR_PANEL = "panel-renogy-rsp100dc.json"
-
-
-def _controller_case(c: ControlProduct):
-    panel = ControlProduct(**_load(BENCH / "controls" / PAIR_PANEL)).values
-    n = int(c.values["max_pv_power_w"]["12"] // panel["pmax_w"])
-    kit = Facts.from_values({"panel_count": n, "min_ambient_c": 20})
-    ctl = Facts.from_values(
-        {k: v for k, v in c.values.items() if not isinstance(v, (list, dict))} | {"battery_v": 12}
-    )
-    return check_controller(ctl, Facts.from_values(panel), kit, Facts())
-
-
-def _control_findings(c: ControlProduct):
-    f = Facts.from_values(c.values)
-    if c.kind == "controller":
-        return _controller_case(c)
-    if c.kind == "inverter":
-        return check_inverter(f)
-    return check_panel(f) if c.kind == "panel" else check_battery(f)
+_control_findings = control_findings
 
 
 @pytest.mark.parametrize("path", CONTROLS, ids=lambda p: p.stem)

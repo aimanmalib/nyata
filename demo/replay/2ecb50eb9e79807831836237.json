@@ -1,0 +1,78 @@
+{
+  "id": "2ecb50eb9e79807831836237",
+  "kind": "explain",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:43Z",
+  "request": {
+    "findings": [
+      {
+        "claim": "headline watts are the continuous rating",
+        "inputs": [
+          {
+            "name": "headline_w",
+            "unit": "W",
+            "value": 3000.0
+          },
+          {
+            "name": "continuous_w",
+            "unit": "W",
+            "value": 1500.0
+          },
+          {
+            "name": "peak_w",
+            "unit": "W",
+            "value": 3000.0
+          }
+        ],
+        "limit": null,
+        "margin": 2.0,
+        "message": "Watt pada tajuk ialah angka lonjakan singkat (puncak). Untuk kegunaan lama, penyongsang hanya menjalankan kadar berterusannya yang lebih rendah.",
+        "rule_id": "IN-01",
+        "status": "inconsistent",
+        "working": "headline 3000 W; continuous 1500 W; headline = peak 3000 W"
+      },
+      {
+        "claim": "battery current at full continuous load",
+        "inputs": [
+          {
+            "name": "continuous_w",
+            "unit": "W",
+            "value": 1500.0
+          },
+          {
+            "name": "battery_v",
+            "unit": "V",
+            "value": 12.0
+          }
+        ],
+        "limit": {
+          "name": "accessory_socket_max_a",
+          "unit": "A",
+          "value": 20.0
+        },
+        "margin": 6.9444,
+        "message": "Soket pemetik api kereta tidak boleh membawa arus ini. Penyongsang tidak boleh berjalan pada kadarnya dari palam itu.",
+        "rule_id": "IN-02",
+        "status": "impossible",
+        "working": "1500 W / (12 V x 0.9) = 138.9 A > socket 20 A"
+      }
+    ],
+    "locale": "ms"
+  },
+  "raw": {
+    "sentences": [
+      {
+        "rule_id": "IN-01",
+        "text": "Angka watt pada tajuk iklan ialah kadar lonjakan singkat, bukan kadar berterusan yang sebenar, jadi ia tidak konsisten dengan spesifikasi."
+      },
+      {
+        "rule_id": "IN-02",
+        "text": "Pada beban penuh berterusan, arus bateri yang diperlukan melebihi had soket pemetik api kereta, jadi penyongsang ini mustahil dijalankan dari situ."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 202
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "21a2c1a26cfe822f671f496b",
+  "kind": "explain",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:32Z",
+  "request": {
+    "findings": [
+      {
+        "claim": "rated power for this panel size",
+        "inputs": [
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 100.0
+          }
+        ],
+        "limit": null,
+        "margin": null,
+        "message": "The listing does not give every number this check needs. Add it to run the check.",
+        "rule_id": "PV-01",
+        "status": "unverifiable",
+        "working": "needs length_mm, width_mm"
+      },
+      {
+        "claim": "daily energy from the panels",
+        "inputs": [
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 100.0
+          },
+          {
+            "name": "panel_count",
+            "unit": "",
+            "value": 2.0
+          }
+        ],
+        "limit": null,
+        "margin": null,
+        "message": "The listing does not give every number this check needs. Add it to run the check.",
+        "rule_id": "KT-01",
+        "status": "unverifiable",
+        "working": "needs peak_sun_hours"
+      },
+      {
+        "claim": "the set runs the promised load for the promised hours",
+        "inputs": [
+          {
+            "name": "hours",
+            "unit": "h",
+            "value": 8.0
+          },
+          {
+            "name": "nominal_v",
+            "unit": "V",
+            "value": 12.0
+          },
+          {
+            "name": "capacity_ah",
+            "unit": "Ah",
+            "value": 100.0
+          }
+        ],
+        "limit": null,
+        "margin": 4.2667,
+        "message": "The set cannot run this load for the promised hours. Even on the kindest reading it falls short.",
+        "rule_id": "KT-03",
+        "status": "unsupported",
+        "working": "need aircond_1hp: 320 W x 1 x 8 h = 2560 Wh; battery 12 V x 100 Ah x 0.5 (lead_acid_usable_dod) = 600 Wh; supply (night: battery) = 600 Wh; short x4.3"
+      },
+      {
+        "claim": "headline watts are the panel watts",
+        "inputs": [
+          {
+            "name": "headline_w",
+            "unit": "W",
+            "value": 2000.0
+          },
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 100.0
+          },
+          {
+            "name": "panel_count",
+            "unit": "",
+            "value": 2.0
+          }
+        ],
+        "limit": {
+          "name": "pv_power_tolerance",
+          "unit": "fraction",
+          "value": 0.05
+        },
+        "margin": 10.0,
+        "message": "The headline watts are more than the panels give, and match no other part.",
+        "rule_id": "KT-05",
+        "status": "unverifiable",
+        "working": "headline 2000 W; panels 100 W x 2 = 200 W (10%)"
+      }
+    ],
+    "locale": "en"
+  },
+  "raw": {
+    "sentences": [
+      {
+        "rule_id": "PV-01",
+        "text": "The listing lacks some panel dimensions, so the rated power for this panel size could not be checked."
+      },
+      {
+        "rule_id": "KT-01",
+        "text": "The listing lacks a sun-hours figure, so the daily energy from the panels could not be checked."
+      },
+      {
+        "rule_id": "KT-03",
+        "text": "The set cannot run the promised load for the promised hours, even on the most generous reading of the battery."
+      },
+      {
+        "rule_id": "KT-05",
+        "text": "The headline wattage is much higher than the panels can give and matches no other part, so it could not be confirmed."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1493,
+    "output_tokens": 234
+  }
+}

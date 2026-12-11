@@ -1,0 +1,78 @@
+{
+  "id": "12e8386c1a96198443cf3659",
+  "kind": "explain",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:39Z",
+  "request": {
+    "findings": [
+      {
+        "claim": "headline watts are the continuous rating",
+        "inputs": [
+          {
+            "name": "headline_w",
+            "unit": "W",
+            "value": 3000.0
+          },
+          {
+            "name": "continuous_w",
+            "unit": "W",
+            "value": 1500.0
+          },
+          {
+            "name": "peak_w",
+            "unit": "W",
+            "value": 3000.0
+          }
+        ],
+        "limit": null,
+        "margin": 2.0,
+        "message": "The headline watts are the short surge (peak) figure. For long use the inverter runs only its lower continuous rating.",
+        "rule_id": "IN-01",
+        "status": "inconsistent",
+        "working": "headline 3000 W; continuous 1500 W; headline = peak 3000 W"
+      },
+      {
+        "claim": "battery current at full continuous load",
+        "inputs": [
+          {
+            "name": "continuous_w",
+            "unit": "W",
+            "value": 1500.0
+          },
+          {
+            "name": "battery_v",
+            "unit": "V",
+            "value": 12.0
+          }
+        ],
+        "limit": {
+          "name": "accessory_socket_max_a",
+          "unit": "A",
+          "value": 20.0
+        },
+        "margin": 6.9444,
+        "message": "A car accessory socket cannot carry this current. The inverter cannot run at its rating from that plug.",
+        "rule_id": "IN-02",
+        "status": "impossible",
+        "working": "1500 W / (12 V x 0.9) = 138.9 A > socket 20 A"
+      }
+    ],
+    "locale": "en"
+  },
+  "raw": {
+    "sentences": [
+      {
+        "rule_id": "IN-01",
+        "text": "The headline watts are the short surge figure, not the rating you can run for long periods."
+      },
+      {
+        "rule_id": "IN-02",
+        "text": "A car accessory socket cannot supply the current this inverter would need at its full continuous rating, so it cannot run at that rating from that plug."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1144,
+    "output_tokens": 141
+  }
+}

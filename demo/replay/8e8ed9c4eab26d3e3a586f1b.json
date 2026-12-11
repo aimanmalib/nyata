@@ -1,0 +1,58 @@
+{
+  "id": "8e8ed9c4eab26d3e3a586f1b",
+  "kind": "read",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:37Z",
+  "request": {
+    "text": "Inverter Daya Prima 3000W Gelombang Sinus Murni 12V ke 220V. Daya kontinu 1500W, puncak 3000W. Cukup colok ke pemantik rokok mobil, langsung jalan untuk kulkas dan rice cooker.",
+    "image_sha256": []
+  },
+  "raw": {
+    "claims": [
+      {
+        "field": "inverter.headline_w",
+        "value_number": 3000,
+        "value_text": null,
+        "quote": "Inverter Daya Prima 3000W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "inverter.continuous_w",
+        "value_number": 1500,
+        "value_text": null,
+        "quote": "Daya kontinu 1500W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "inverter.peak_w",
+        "value_number": 3000,
+        "value_text": null,
+        "quote": "puncak 3000W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "inverter.battery_v",
+        "value_number": 12,
+        "value_text": null,
+        "quote": "12V ke 220V",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "inverter.connection",
+        "value_number": null,
+        "value_text": "accessory_socket",
+        "quote": "Cukup colok ke pemantik rokok mobil",
+        "image_index": null,
+        "box_px": null
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1670,
+    "output_tokens": 328
+  }
+}

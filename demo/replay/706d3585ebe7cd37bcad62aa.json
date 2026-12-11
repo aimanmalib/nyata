@@ -1,0 +1,127 @@
+{
+  "id": "706d3585ebe7cd37bcad62aa",
+  "kind": "explain",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:27Z",
+  "request": {
+    "findings": [
+      {
+        "claim": "rated power for this panel size",
+        "inputs": [
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 300.0
+          },
+          {
+            "name": "length_mm",
+            "unit": "mm",
+            "value": 1000.0
+          },
+          {
+            "name": "width_mm",
+            "unit": "mm",
+            "value": 500.0
+          }
+        ],
+        "limit": {
+          "name": "eta_certified_max",
+          "unit": "fraction",
+          "value": 0.344
+        },
+        "margin": 1.7442,
+        "message": "Panel ini lebih cekap daripada setiap modul bersijil yang direkod, dan melepasi had fizik sel satu simpang.",
+        "rule_id": "PV-01",
+        "status": "impossible",
+        "working": "300 / (1 x 0.5 x 1000) = 0.6 > 0.344"
+      },
+      {
+        "claim": "electrical label values agree",
+        "inputs": [
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 300.0
+          },
+          {
+            "name": "voc_v",
+            "unit": "V",
+            "value": 21.6
+          },
+          {
+            "name": "isc_a",
+            "unit": "A",
+            "value": 17.5
+          },
+          {
+            "name": "vmp_v",
+            "unit": "V",
+            "value": 18.0
+          },
+          {
+            "name": "imp_a",
+            "unit": "A",
+            "value": 16.67
+          }
+        ],
+        "limit": {
+          "name": "ff_max_silicon_module",
+          "unit": "fraction",
+          "value": 0.86
+        },
+        "margin": 0.9228,
+        "message": "Nilai elektrik pada label sepadan antara satu sama lain.",
+        "rule_id": "PV-02",
+        "status": "possible",
+        "working": "FF = 300 / (21.6 x 17.5 = 378) = 0.7937; Vmp x Imp = 18 x 16.67 = 300.06 W"
+      },
+      {
+        "claim": "panel weight for its size",
+        "inputs": [
+          {
+            "name": "mass_kg",
+            "unit": "kg",
+            "value": 6.5
+          },
+          {
+            "name": "length_mm",
+            "unit": "mm",
+            "value": 1000.0
+          },
+          {
+            "name": "width_mm",
+            "unit": "mm",
+            "value": 500.0
+          }
+        ],
+        "limit": null,
+        "margin": null,
+        "message": "Kami belum ada had bersumber untuk semakan ini, jadi ia tidak dapat dinilai.",
+        "rule_id": "PV-04",
+        "status": "unverifiable",
+        "working": "6.5 / 0.5 = 13 kg/m2; no sourced limit yet: panel_kg_per_m2_min, panel_kg_per_m2_max"
+      }
+    ],
+    "locale": "ms"
+  },
+  "raw": {
+    "sentences": [
+      {
+        "rule_id": "PV-01",
+        "text": "Kuasa 300 W bagi saiz panel ini tidak mungkin dicapai, kerana kecekapannya melepasi had fizik dan setiap modul bersijil yang direkod."
+      },
+      {
+        "rule_id": "PV-02",
+        "text": "Nilai elektrik pada label panel ini sepadan antara satu sama lain, jadi ia kelihatan konsisten."
+      },
+      {
+        "rule_id": "PV-04",
+        "text": "Berat panel ini tidak dapat dinilai kerana belum ada had rujukan yang sahih untuk semakan saiz ini."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1527,
+    "output_tokens": 245
+  }
+}

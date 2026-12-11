@@ -1,0 +1,128 @@
+{
+  "id": "5eb8c011b0d8bdf98903d390",
+  "kind": "explain",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:35Z",
+  "request": {
+    "findings": [
+      {
+        "claim": "rated power for this panel size",
+        "inputs": [
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 100.0
+          }
+        ],
+        "limit": null,
+        "margin": null,
+        "message": "Iklan tidak memberi semua nombor yang semakan ini perlukan. Tambah nombor itu untuk menjalankan semakan.",
+        "rule_id": "PV-01",
+        "status": "unverifiable",
+        "working": "needs length_mm, width_mm"
+      },
+      {
+        "claim": "daily energy from the panels",
+        "inputs": [
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 100.0
+          },
+          {
+            "name": "panel_count",
+            "unit": "",
+            "value": 2.0
+          }
+        ],
+        "limit": null,
+        "margin": null,
+        "message": "Iklan tidak memberi semua nombor yang semakan ini perlukan. Tambah nombor itu untuk menjalankan semakan.",
+        "rule_id": "KT-01",
+        "status": "unverifiable",
+        "working": "needs peak_sun_hours"
+      },
+      {
+        "claim": "the set runs the promised load for the promised hours",
+        "inputs": [
+          {
+            "name": "hours",
+            "unit": "h",
+            "value": 8.0
+          },
+          {
+            "name": "nominal_v",
+            "unit": "V",
+            "value": 12.0
+          },
+          {
+            "name": "capacity_ah",
+            "unit": "Ah",
+            "value": 100.0
+          }
+        ],
+        "limit": null,
+        "margin": 4.2667,
+        "message": "Set ini tidak boleh menjalankan beban ini untuk jam yang dijanjikan. Walaupun dengan bacaan paling murah hati, ia tidak cukup.",
+        "rule_id": "KT-03",
+        "status": "unsupported",
+        "working": "need aircond_1hp: 320 W x 1 x 8 h = 2560 Wh; battery 12 V x 100 Ah x 0.5 (lead_acid_usable_dod) = 600 Wh; supply (night: battery) = 600 Wh; short x4.3"
+      },
+      {
+        "claim": "headline watts are the panel watts",
+        "inputs": [
+          {
+            "name": "headline_w",
+            "unit": "W",
+            "value": 2000.0
+          },
+          {
+            "name": "pmax_w",
+            "unit": "W",
+            "value": 100.0
+          },
+          {
+            "name": "panel_count",
+            "unit": "",
+            "value": 2.0
+          }
+        ],
+        "limit": {
+          "name": "pv_power_tolerance",
+          "unit": "fraction",
+          "value": 0.05
+        },
+        "margin": 10.0,
+        "message": "Watt pada tajuk lebih tinggi daripada yang panel beri, dan tidak sepadan dengan komponen lain.",
+        "rule_id": "KT-05",
+        "status": "unverifiable",
+        "working": "headline 2000 W; panels 100 W x 2 = 200 W (10%)"
+      }
+    ],
+    "locale": "ms"
+  },
+  "raw": {
+    "sentences": [
+      {
+        "rule_id": "PV-01",
+        "text": "Kuasa tertera untuk saiz panel ini tidak dapat disahkan kerana iklan tidak memberi dimensi panel."
+      },
+      {
+        "rule_id": "KT-01",
+        "text": "Tenaga harian daripada panel tidak dapat disahkan kerana data jam matahari puncak tidak diberi dalam iklan."
+      },
+      {
+        "rule_id": "KT-03",
+        "text": "Set ini tidak boleh menjalankan beban yang dijanjikan untuk tempoh yang dinyatakan, walaupun dengan anggapan yang paling baik, jadi dakwaan ini tidak disokong."
+      },
+      {
+        "rule_id": "KT-05",
+        "text": "Watt pada tajuk iklan tidak dapat disahkan kerana ia jauh lebih tinggi daripada kuasa panel dan tidak sepadan dengan komponen lain."
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1616,
+    "output_tokens": 337
+  }
+}

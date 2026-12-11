@@ -1,0 +1,82 @@
+{
+  "id": "fa531fcde0e169f5d58ee1ce",
+  "kind": "read",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:21Z",
+  "request": {
+    "text": "SunPeak Lite 300W Mono Solar Panel 18V. High efficiency monocrystalline cells. Size: 1000 x 500 x 25 mm. Weight 6.5 kg. Vmp 18V, Imp 16.67A, Voc 21.6V, Isc 17.5A. Perfect for RV, boat and camping.",
+    "image_sha256": []
+  },
+  "raw": {
+    "claims": [
+      {
+        "field": "panel.pmax_w",
+        "value_number": 300,
+        "value_text": null,
+        "quote": "SunPeak Lite 300W Mono Solar Panel",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.voc_v",
+        "value_number": 21.6,
+        "value_text": null,
+        "quote": "Voc 21.6V",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.isc_a",
+        "value_number": 17.5,
+        "value_text": null,
+        "quote": "Isc 17.5A",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.vmp_v",
+        "value_number": 18,
+        "value_text": null,
+        "quote": "Vmp 18V",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.imp_a",
+        "value_number": 16.67,
+        "value_text": null,
+        "quote": "Imp 16.67A",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.length_mm",
+        "value_number": 1000,
+        "value_text": null,
+        "quote": "Size: 1000 x 500 x 25 mm",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.width_mm",
+        "value_number": 500,
+        "value_text": null,
+        "quote": "Size: 1000 x 500 x 25 mm",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.mass_kg",
+        "value_number": 6.5,
+        "value_text": null,
+        "quote": "Weight 6.5 kg",
+        "image_index": null,
+        "box_px": null
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1691,
+    "output_tokens": 501
+  }
+}

@@ -14,6 +14,7 @@ RUN uv sync --frozen --no-dev --no-install-project && rm -rf /root/.cache
 COPY nyata ./nyata
 COPY config ./config
 COPY bench/seeded ./bench/seeded
+COPY demo/replay ./demo/replay
 
 RUN useradd --system --uid 10001 --home /app nyata && mkdir -p /app/state && chown nyata /app/state
 USER nyata

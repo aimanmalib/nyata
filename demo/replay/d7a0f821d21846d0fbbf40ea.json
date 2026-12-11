@@ -1,0 +1,106 @@
+{
+  "id": "d7a0f821d21846d0fbbf40ea",
+  "kind": "read",
+  "model": "claude-haiku-5-5",
+  "recorded_at": "2026-12-11T19:23:30Z",
+  "request": {
+    "text": "Set Solar Lengkap 2000W Mentari Jaya! Termasuk 2 panel 100W, inverter 2000W, bateri asid plumbum 12V 100Ah dan pengawal. Boleh jalan aircond 1HP 8 jam setiap malam. Pasang sendiri, jimat bil elektrik.",
+    "image_sha256": []
+  },
+  "raw": {
+    "claims": [
+      {
+        "field": "kit.headline_w",
+        "value_number": 2000,
+        "value_text": null,
+        "quote": "Set Solar Lengkap 2000W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "kit.panel_count",
+        "value_number": 2,
+        "value_text": null,
+        "quote": "Termasuk 2 panel 100W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "panel.pmax_w",
+        "value_number": 100,
+        "value_text": null,
+        "quote": "2 panel 100W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "inverter.headline_w",
+        "value_number": 2000,
+        "value_text": null,
+        "quote": "inverter 2000W",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "battery.chemistry",
+        "value_number": null,
+        "value_text": "lead_acid",
+        "quote": "bateri asid plumbum 12V 100Ah",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "battery.nominal_v",
+        "value_number": 12,
+        "value_text": null,
+        "quote": "bateri asid plumbum 12V 100Ah",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "battery.capacity_ah",
+        "value_number": 100,
+        "value_text": null,
+        "quote": "bateri asid plumbum 12V 100Ah",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "controller.type",
+        "value_number": null,
+        "value_text": null,
+        "quote": "dan pengawal",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "usage.load",
+        "value_number": null,
+        "value_text": "aircond_1hp",
+        "quote": "Boleh jalan aircond 1HP 8 jam setiap malam",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "usage.hours",
+        "value_number": 8,
+        "value_text": null,
+        "quote": "aircond 1HP 8 jam setiap malam",
+        "image_index": null,
+        "box_px": null
+      },
+      {
+        "field": "usage.period",
+        "value_number": null,
+        "value_text": "night",
+        "quote": "8 jam setiap malam",
+        "image_index": null,
+        "box_px": null
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 1688,
+    "output_tokens": 683
+  }
+}

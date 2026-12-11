@@ -1,0 +1,17 @@
+{
+  "_note": "Words a listing or the reader may use for how an inverter is plugged in, mapped to a connection key. 'accessory_socket' is checked against accessory_socket_max_a in bounds.json. Add a spelling here, never in code.",
+  "aliases": {
+    "accessory_socket": "accessory_socket",
+    "cigarette lighter": "accessory_socket",
+    "cigarette lighter socket": "accessory_socket",
+    "car socket": "accessory_socket",
+    "12v socket": "accessory_socket",
+    "pemantik rokok": "accessory_socket",
+    "pemetik api": "accessory_socket",
+    "soket pemetik api": "accessory_socket",
+    "battery_clamps": "battery_terminals",
+    "battery terminals": "battery_terminals",
+    "battery_terminals": "battery_terminals",
+    "klip bateri": "battery_terminals"
+  }
+}

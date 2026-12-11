@@ -73,6 +73,47 @@
       "above_bms": "At full load the inverter draws more current than the battery's protection circuit allows.",
       "above_typical_c_rate": "At full load the inverter draws more current than this battery type normally gives. Ask for the battery's maximum continuous current.",
       "unknown_chemistry": "The battery type and maximum current are not stated, so the load cannot be checked."
+    },
+    "in01": {
+      "possible": "The headline watts are the continuous rating.",
+      "peak_as_rated": "The headline watts are the short surge (peak) figure. For long use the inverter runs only its lower continuous rating.",
+      "headline_above_continuous": "The headline watts are more than the inverter can run continuously."
+    },
+    "in02": {
+      "possible": "The battery current at full load fits the stated connection.",
+      "cable_and_fuse": "At full load the inverter draws this current from the battery. Use cable and a fuse rated for it.",
+      "above_socket": "A car accessory socket cannot carry this current. The inverter cannot run at its rating from that plug."
+    },
+    "cc01": {
+      "possible": "The controller can take the current from these panels.",
+      "unknown_type": "The controller type (PWM or MPPT) is not stated, so its limit cannot be checked.",
+      "pwm_undersized": "The panels can push more current than this PWM controller is rated for.",
+      "harvest_capped": "The controller limits what reaches the battery. The panels give more than it can pass on, so harvest is capped."
+    },
+    "cc02": {
+      "possible": "The panel voltage stays under the controller's maximum, even on a cold morning.",
+      "voc_above_max": "The panel voltage is above the controller's maximum. This can damage the controller.",
+      "cold_voc_above_max": "On a cold morning the panel voltage rises above the controller's maximum. This can damage the controller."
+    },
+    "kt01": {
+      "possible": "The stated daily energy fits what these panels can make here.",
+      "yield_above_estimate": "The stated daily energy is more than these panels can make here, even on the kindest reading."
+    },
+    "kt02": {
+      "unknown_load": "We do not have a sourced power figure for this appliance yet. Enter its watts to run the check."
+    },
+    "kt03": {
+      "possible": "The set can run this load for the promised hours.",
+      "shortfall": "The set cannot run this load for the promised hours. Even on the kindest reading it falls short."
+    },
+    "kt04": {
+      "possible": "The inverter can start this load.",
+      "surge_above_peak": "Starting this load needs more power than the inverter's peak rating."
+    },
+    "kt05": {
+      "possible": "The headline watts match the panels.",
+      "headline_ambiguity": "The headline watts are another part's number, not the panels'. The panels are much smaller.",
+      "headline_unexplained": "The headline watts are more than the panels give, and match no other part."
     }
   }
 }

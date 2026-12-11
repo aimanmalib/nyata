@@ -1,4 +1,23 @@
 {
-  "_note": "Typical appliance loads (watts, duty cycle, surge factor, source link). Filled in with the sunlight and usage checks.",
-  "loads": {}
+  "_note": "Appliance loads a listing may promise to run. Each entry: watts (the LOWEST running input among the sourced units, so the check is generous to the seller), duty_cycle (share of the hours the load draws that power), surge_factor (start-up power / running power; null = no sourced value, the surge check says Unverifiable), source_url, accessed, note. Load words a listing may use map to keys in 'aliases'. Edit values here, never in code.",
+  "loads": {
+    "aircond_1hp": {
+      "watts": 320,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://www.carrier.com/commercial/en/my/media/Residential%20Catalog_tcm177-176268.pdf",
+      "accessed": "2026-12-11",
+      "note": "1 HP (9,000 Btu/h) split air conditioner. Carrier Malaysia catalogue (Feb 2023): inverter 42KHA009N8VS rated input 745 W, range 320-885 W; non-inverter 42KHA009N8FSA 765 W. LG HS-C096W4A2 900 W, Hisense AN09CBG 830 W. The inverter unit's minimum, 320 W, is used so the shortfall is never overstated. Inverter compressors soft-start; no sourced surge factor yet."
+    }
+  },
+  "aliases": {
+    "aircond_1hp": "aircond_1hp",
+    "aircond 1hp": "aircond_1hp",
+    "air conditioner 1hp": "aircond_1hp",
+    "air conditioner 1 hp": "aircond_1hp",
+    "aircond 1 hp": "aircond_1hp",
+    "penghawa dingin 1hp": "aircond_1hp",
+    "ac 1pk": "aircond_1hp",
+    "ac 1 pk": "aircond_1hp"
+  }
 }

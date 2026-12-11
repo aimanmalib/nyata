@@ -73,6 +73,47 @@
       "above_bms": "Pada beban penuh penyongsang menarik arus lebih tinggi daripada had litar pelindung bateri.",
       "above_typical_c_rate": "Pada beban penuh penyongsang menarik arus lebih tinggi daripada biasa bagi jenis bateri ini. Minta arus berterusan maksimum bateri.",
       "unknown_chemistry": "Jenis bateri dan arus maksimumnya tidak dinyatakan, jadi beban tidak dapat disemak."
+    },
+    "in01": {
+      "possible": "Watt pada tajuk ialah kadar berterusan.",
+      "peak_as_rated": "Watt pada tajuk ialah angka lonjakan singkat (puncak). Untuk kegunaan lama, penyongsang hanya menjalankan kadar berterusannya yang lebih rendah.",
+      "headline_above_continuous": "Watt pada tajuk lebih tinggi daripada yang penyongsang boleh jalankan secara berterusan."
+    },
+    "in02": {
+      "possible": "Arus bateri pada beban penuh muat dengan sambungan yang dinyatakan.",
+      "cable_and_fuse": "Pada beban penuh, penyongsang menarik arus ini dari bateri. Guna kabel dan fius yang sepadan.",
+      "above_socket": "Soket pemetik api kereta tidak boleh membawa arus ini. Penyongsang tidak boleh berjalan pada kadarnya dari palam itu."
+    },
+    "cc01": {
+      "possible": "Pengawal boleh menerima arus dari panel ini.",
+      "unknown_type": "Jenis pengawal (PWM atau MPPT) tidak dinyatakan, jadi hadnya tidak dapat disemak.",
+      "pwm_undersized": "Panel boleh menolak arus lebih tinggi daripada kadar pengawal PWM ini.",
+      "harvest_capped": "Pengawal mengehadkan tenaga yang sampai ke bateri. Panel memberi lebih daripada yang boleh dilalukan, jadi tuaian terhad."
+    },
+    "cc02": {
+      "possible": "Voltan panel kekal di bawah had pengawal, walaupun pada pagi yang sejuk.",
+      "voc_above_max": "Voltan panel melebihi had pengawal. Ini boleh merosakkan pengawal.",
+      "cold_voc_above_max": "Pada pagi yang sejuk, voltan panel naik melebihi had pengawal. Ini boleh merosakkan pengawal."
+    },
+    "kt01": {
+      "possible": "Tenaga harian yang didakwa muat dengan apa yang panel ini boleh hasilkan di sini.",
+      "yield_above_estimate": "Tenaga harian yang didakwa melebihi apa yang panel ini boleh hasilkan di sini, walaupun dengan bacaan paling murah hati."
+    },
+    "kt02": {
+      "unknown_load": "Kami belum ada angka kuasa bersumber untuk peralatan ini. Masukkan wattnya untuk menjalankan semakan."
+    },
+    "kt03": {
+      "possible": "Set ini boleh menjalankan beban ini untuk jam yang dijanjikan.",
+      "shortfall": "Set ini tidak boleh menjalankan beban ini untuk jam yang dijanjikan. Walaupun dengan bacaan paling murah hati, ia tidak cukup."
+    },
+    "kt04": {
+      "possible": "Penyongsang boleh menghidupkan beban ini.",
+      "surge_above_peak": "Menghidupkan beban ini perlukan kuasa lebih tinggi daripada kadar puncak penyongsang."
+    },
+    "kt05": {
+      "possible": "Watt pada tajuk sepadan dengan panel.",
+      "headline_ambiguity": "Watt pada tajuk ialah angka komponen lain, bukan panel. Panelnya jauh lebih kecil.",
+      "headline_unexplained": "Watt pada tajuk lebih tinggi daripada yang panel beri, dan tidak sepadan dengan komponen lain."
     }
   }
 }

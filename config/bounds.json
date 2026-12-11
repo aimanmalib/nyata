@@ -224,6 +224,14 @@
       "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf",
       "accessed": "2026-12-11",
       "note": "Labelled, user-editable. Controller type not stated: between the PWM (0.57) and MPPT (0.70) values above."
+    },
+    "mppt_charge_v_factor": {
+      "kind": "typical",
+      "value": 1.225,
+      "unit": "factor",
+      "source_url": "https://www.victronenergy.com/upload/documents/Datasheet-SmartSolar-charge-controller-MPPT-100-30-%26-100-50-EN.pdf",
+      "accessed": "2026-12-11",
+      "note": "An MPPT controller pushes its rated current into the battery at charging voltage, not nominal voltage. Victron rates the 100/30 at 440 W nominal PV into a 12 V battery: 440 W / 30 A = 14.67 V = 1.222 x 12 V. Rounded up to 1.225 so the harvest cap never understates a real controller."
     }
   }
 }

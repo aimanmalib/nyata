@@ -135,7 +135,8 @@
       "image_too_large": "Setiap imej mesti {max_mb} MB atau lebih kecil.",
       "image_type": "Nyata membaca jenis imej ini: {allowed}.",
       "empty_listing": "Tampal teks iklan atau tambah sekurang-kurangnya satu tangkapan skrin.",
-      "listing_too_long": "Teks iklan melebihi {max} aksara. Tampal tajuk dan bahagian spesifikasi sahaja."
+      "listing_too_long": "Teks iklan melebihi {max} aksara. Tampal tajuk dan bahagian spesifikasi sahaja.",
+      "bad_site": "Lokasi mesti id tempat dari senarai, atau latitud (-90 hingga 90) dan longitud (-180 hingga 180) sebagai nombor."
     }
   },
   "share": {

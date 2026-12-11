@@ -135,7 +135,8 @@
       "image_too_large": "Each image must be {max_mb} MB or smaller.",
       "image_type": "Nyata reads these image types: {allowed}.",
       "empty_listing": "Paste the listing text or add at least one screenshot.",
-      "listing_too_long": "The listing text is longer than {max} characters. Paste the title and the specification part."
+      "listing_too_long": "The listing text is longer than {max} characters. Paste the title and the specification part.",
+      "bad_site": "The site must be a place id from the list, or a latitude (-90 to 90) and longitude (-180 to 180) as numbers."
     }
   },
   "share": {

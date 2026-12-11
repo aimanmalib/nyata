@@ -11,8 +11,9 @@ from typing import Any
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
-from nyata import __version__, config, engine, shares
+from nyata import __version__, config, engine, questions, shares, sunlight
 from nyata.engine import COMPONENTS
 from nyata.inputs import InputError, Values, parse, to_claims
 from nyata.locale import pick_locale, text
@@ -95,11 +96,22 @@ async def _run(request: Request, kind: str) -> JSONResponse:
     locale = pick_locale(request)
     allowed, check = CHECKS[kind]
     try:
-        values = parse(await _body(request, locale), allowed)
+        body = await _body(request, locale)
+        site = body.pop("site", None) if kind == "kit" and isinstance(body, dict) else None
+        values = parse(body, allowed)
     except InputError as exc:
         status = 413 if exc.key == "too_large" else 422
         return _error(locale, status, exc.key, **exc.details)
-    return JSONResponse(result(values, check(values), locale, check=kind))
+    extra: dict[str, Any] = {}
+    if site is not None:
+        try:
+            extra["sun"] = await run_in_threadpool(sunlight.apply, site, values)
+        except sunlight.SunError:
+            return _error(locale, 422, "bad_site")
+    findings = check(values)
+    if kind == "kit":
+        extra["questions"] = questions.draft(findings)
+    return JSONResponse(result(values, findings, locale, check=kind, **extra))
 
 
 @router.post("/check/panel")
@@ -137,4 +149,7 @@ def share_read(sid: str, request: Request) -> JSONResponse:
     values = shares.load(sid)
     if values is None:
         return _error(locale, 404, "share_not_found")
-    return JSONResponse(result(values, _kit(values), locale, check="kit", share_id=sid))
+    findings = _kit(values)
+    return JSONResponse(
+        result(values, findings, locale, check="kit", share_id=sid, questions=questions.draft(findings))
+    )

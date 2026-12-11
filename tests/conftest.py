@@ -17,3 +17,14 @@ def _fresh_rate_limit():
     limiter.reset()
     yield
     limiter.reset()
+
+
+@pytest.fixture(autouse=True)
+def _offline_sun(monkeypatch):
+    """No test reaches PVGIS or NASA; tests that need sunlight pass recorded answers (tests/fixtures/sun)."""
+    import httpx
+
+    def offline(url, params):
+        raise httpx.ConnectError("sunlight sources are offline in tests")
+
+    monkeypatch.setattr("nyata.sunlight.fetch_json", offline)

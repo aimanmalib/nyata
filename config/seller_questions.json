@@ -1,0 +1,51 @@
+{
+ "_note": "Draft questions to a seller for values a check needed but the listing did not give (PRD scope item 8). Nyata never sends them; the person copies and sends them. 'fields' maps a missing value to a question id; several values can share one question. Values with no entry (sun hours, coldest morning) come from the location, not the seller.",
+ "languages": {"en": "English", "ms": "Bahasa Melayu", "id": "Bahasa Indonesia"},
+ "default_language": {"en": "en", "ms": "ms"},
+ "fields": {
+  "pmax_w": "panel_power",
+  "length_mm": "panel_size",
+  "width_mm": "panel_size",
+  "isc_a": "panel_current",
+  "nominal_v": "battery_voltage",
+  "capacity_ah": "battery_capacity",
+  "energy_wh": "battery_capacity",
+  "peak_w": "inverter_peak",
+  "battery_v": "system_voltage"
+ },
+ "text": {
+  "en": {
+   "intro": "Hello, before I buy this set, could you tell me:",
+   "outro": "A photo of the label on each part would help too. Thank you.",
+   "panel_power": "the rated power (Pmax, in W) of each solar panel",
+   "panel_size": "the length and width of each panel, in mm",
+   "panel_current": "the short-circuit current (Isc, in A) from the panel label",
+   "battery_voltage": "the nominal voltage of the battery",
+   "battery_capacity": "the battery capacity in Ah (or Wh)",
+   "inverter_peak": "the inverter's peak (surge) power in W, and for how long it holds",
+   "system_voltage": "the battery voltage the inverter and controller are made for (12, 24 or 48 V)"
+  },
+  "ms": {
+   "intro": "Salam, sebelum saya beli set ini, boleh beritahu:",
+   "outro": "Gambar label pada setiap bahagian pun sangat membantu. Terima kasih.",
+   "panel_power": "kuasa terkadar (Pmax, dalam W) setiap panel solar",
+   "panel_size": "panjang dan lebar setiap panel, dalam mm",
+   "panel_current": "arus litar pintas (Isc, dalam A) pada label panel",
+   "battery_voltage": "voltan nominal bateri",
+   "battery_capacity": "kapasiti bateri dalam Ah (atau Wh)",
+   "inverter_peak": "kuasa puncak (lonjakan) penyongsang dalam W, dan berapa lama ia bertahan",
+   "system_voltage": "voltan bateri yang penyongsang dan pengawal itu dibuat untuknya (12, 24 atau 48 V)"
+  },
+  "id": {
+   "intro": "Halo, sebelum saya membeli paket ini, boleh dijelaskan:",
+   "outro": "Foto label pada setiap komponen juga sangat membantu. Terima kasih.",
+   "panel_power": "daya terukur (Pmax, dalam W) setiap panel surya",
+   "panel_size": "panjang dan lebar setiap panel, dalam mm",
+   "panel_current": "arus hubung singkat (Isc, dalam A) pada label panel",
+   "battery_voltage": "tegangan nominal baterai",
+   "battery_capacity": "kapasitas baterai dalam Ah (atau Wh)",
+   "inverter_peak": "daya puncak (lonjakan) inverter dalam W, dan berapa lama bertahan",
+   "system_voltage": "tegangan baterai yang dirancang untuk inverter dan controller (12, 24 atau 48 V)"
+  }
+ }
+}

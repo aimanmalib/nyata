@@ -1,0 +1,28 @@
+{
+ "_note": "Where the sun hours for a location come from (PRD K11). PVGIS is the main source: average irradiation on the optimally tilted plane, per month, over every year it holds. NASA POWER climatology is the cross-check (horizontal plane) and gives the coldest monthly minimum temperature. Results are cached by latitude and longitude rounded to grid_deg for cache_days. When both sources fail the sun hours stay unknown and the yield checks say Unverifiable; nothing is guessed.",
+ "grid_deg": 0.1,
+ "cache_days": 30,
+ "timeout_s": 12,
+ "db_file": "sunlight.sqlite3",
+ "lat_range": [-90, 90],
+ "lon_range": [-180, 180],
+ "pvgis": {
+  "name": "PVGIS 5.3",
+  "owner": "European Commission, Joint Research Centre",
+  "url": "https://re.jrc.ec.europa.eu/api/v5_3/MRcalc",
+  "about_url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/getting-started-pvgis/api-non-interactive-service_en",
+  "params": {"horirrad": 1, "optrad": 1, "outputformat": "json"},
+  "tilted": "H(i_opt)_m",
+  "horizontal": "H(h)_m"
+ },
+ "nasa": {
+  "name": "NASA POWER climatology",
+  "owner": "NASA Langley Research Center",
+  "url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+  "about_url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+  "params": {"parameters": "ALLSKY_SFC_SW_DWN,T2M_MIN", "community": "RE", "format": "JSON"},
+  "horizontal": "ALLSKY_SFC_SW_DWN",
+  "min_temp": "T2M_MIN",
+  "fill_value": -999
+ }
+}

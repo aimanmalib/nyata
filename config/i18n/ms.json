@@ -115,5 +115,89 @@
       "headline_ambiguity": "Watt pada tajuk ialah angka komponen lain, bukan panel. Panelnya jauh lebih kecil.",
       "headline_unexplained": "Watt pada tajuk lebih tinggi daripada yang panel beri, dan tidak sepadan dengan komponen lain."
     }
+  },
+  "api": {
+    "errors": {
+      "bad_json": "Badan permintaan mesti objek JSON berisi komponen dan nilainya.",
+      "bad_claim": "Salah satu dakwaan tidak ikut format dakwaan.",
+      "too_large": "Permintaan ini lebih besar daripada {max} bait.",
+      "too_many_values": "Satu semakan menerima paling banyak {max} nilai.",
+      "unknown_component": "Semakan ini tidak membaca {component}. Ia membaca: {allowed}.",
+      "unknown_field": "{field} bukan nilai yang Nyata baca.",
+      "bad_number": "{field} perlukan nombor biasa dalam julat. Saiz dan kadar mesti lebih daripada sifar.",
+      "bad_text": "{field} perlukan perkataan pendek, sehingga {max} aksara.",
+      "empty": "Belum ada nilai untuk dikongsi.",
+      "share_not_found": "Tiada semakan dikongsi dengan pautan ini. Mungkin pautan tersalah taip.",
+      "rate_limited": "Terlalu banyak semakan dari alamat anda dalam seminit tadi. Tunggu sebentar dan cuba lagi."
+    }
+  },
+  "share": {
+    "label": "Kongsi semakan ini",
+    "copy": "Salin pautan",
+    "copied": "Pautan disalin",
+    "privacy": "Pautan kongsi menyimpan nombor yang anda semak sahaja. Teks iklan dan gambar tidak pernah disimpan.",
+    "opened": "Ini semakan yang dikongsi. Ubah mana-mana nombor untuk menyemak semula."
+  },
+  "component": {
+    "panel": "Panel solar",
+    "battery": "Bateri",
+    "inverter": "Penyongsang",
+    "controller": "Pengawal cas",
+    "kit": "Set lengkap",
+    "usage": "Apa yang anda mahu hidupkan"
+  },
+  "field": {
+    "panel": {
+      "pmax_w": "Kuasa kadaran (Pmax)",
+      "voc_v": "Voltan litar terbuka (Voc)",
+      "isc_a": "Arus litar pintas (Isc)",
+      "vmp_v": "Voltan kerja (Vmp)",
+      "imp_a": "Arus kerja (Imp)",
+      "length_mm": "Panjang",
+      "width_mm": "Lebar",
+      "mass_kg": "Berat",
+      "cells": "Bilangan sel",
+      "cell_length_mm": "Panjang sel",
+      "cell_width_mm": "Lebar sel",
+      "temp_coeff_voc_pct_per_c": "Pekali suhu Voc"
+    },
+    "battery": {
+      "chemistry": "Kimia",
+      "nominal_v": "Voltan nominal",
+      "capacity_ah": "Kapasiti",
+      "energy_wh": "Tenaga tersimpan",
+      "mass_kg": "Berat",
+      "length_mm": "Panjang",
+      "width_mm": "Lebar",
+      "height_mm": "Tinggi",
+      "max_continuous_discharge_a": "Arus nyahcas berterusan tertinggi"
+    },
+    "inverter": {
+      "headline_w": "Kuasa pada tajuk",
+      "continuous_w": "Kuasa berterusan",
+      "peak_w": "Kuasa puncak (lonjakan)",
+      "battery_v": "Voltan bateri",
+      "connection": "Sambungan keluaran"
+    },
+    "controller": {
+      "type": "Jenis (MPPT atau PWM)",
+      "rated_current_a": "Arus cas kadaran",
+      "battery_v": "Voltan bateri",
+      "max_pv_voc_v": "Voltan masuk panel tertinggi"
+    },
+    "kit": {
+      "headline_w": "Kuasa pada tajuk",
+      "panel_count": "Bilangan panel",
+      "series_count": "Panel bersiri",
+      "peak_sun_hours": "Jam matahari puncak",
+      "min_ambient_c": "Pagi paling sejuk",
+      "daily_yield_wh": "Tenaga sehari yang didakwa"
+    },
+    "usage": {
+      "load": "Perkakas",
+      "load_w": "Kuasa perkakas",
+      "hours": "Jam digunakan",
+      "period": "Siang atau malam"
+    }
   }
 }

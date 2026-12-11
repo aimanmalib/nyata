@@ -115,5 +115,89 @@
       "headline_ambiguity": "The headline watts are another part's number, not the panels'. The panels are much smaller.",
       "headline_unexplained": "The headline watts are more than the panels give, and match no other part."
     }
+  },
+  "api": {
+    "errors": {
+      "bad_json": "The request body must be a JSON object of components and their values.",
+      "bad_claim": "One of the claims does not match the claim format.",
+      "too_large": "The request is larger than {max} bytes.",
+      "too_many_values": "A check takes at most {max} values.",
+      "unknown_component": "This check does not read {component}. It reads: {allowed}.",
+      "unknown_field": "{field} is not a value Nyata reads.",
+      "bad_number": "{field} needs a plain number within range. Sizes and ratings must be above zero.",
+      "bad_text": "{field} needs a short word, up to {max} characters.",
+      "empty": "There are no values to share yet.",
+      "share_not_found": "No shared check has this link. It may have been typed wrongly.",
+      "rate_limited": "Too many checks from your address in the last minute. Wait a moment and try again."
+    }
+  },
+  "share": {
+    "label": "Share this check",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "privacy": "A shared link keeps only the numbers you checked. Listing text and images are never stored.",
+    "opened": "You are looking at a shared check. Change any number to run it again."
+  },
+  "component": {
+    "panel": "Solar panel",
+    "battery": "Battery",
+    "inverter": "Inverter",
+    "controller": "Charge controller",
+    "kit": "Whole kit",
+    "usage": "What you want to run"
+  },
+  "field": {
+    "panel": {
+      "pmax_w": "Rated power (Pmax)",
+      "voc_v": "Open-circuit voltage (Voc)",
+      "isc_a": "Short-circuit current (Isc)",
+      "vmp_v": "Working voltage (Vmp)",
+      "imp_a": "Working current (Imp)",
+      "length_mm": "Length",
+      "width_mm": "Width",
+      "mass_kg": "Weight",
+      "cells": "Number of cells",
+      "cell_length_mm": "Cell length",
+      "cell_width_mm": "Cell width",
+      "temp_coeff_voc_pct_per_c": "Voc temperature coefficient"
+    },
+    "battery": {
+      "chemistry": "Chemistry",
+      "nominal_v": "Nominal voltage",
+      "capacity_ah": "Capacity",
+      "energy_wh": "Stored energy",
+      "mass_kg": "Weight",
+      "length_mm": "Length",
+      "width_mm": "Width",
+      "height_mm": "Height",
+      "max_continuous_discharge_a": "Most continuous discharge current"
+    },
+    "inverter": {
+      "headline_w": "Power in the title",
+      "continuous_w": "Continuous power",
+      "peak_w": "Peak (surge) power",
+      "battery_v": "Battery voltage",
+      "connection": "Output connection"
+    },
+    "controller": {
+      "type": "Type (MPPT or PWM)",
+      "rated_current_a": "Rated charge current",
+      "battery_v": "Battery voltage",
+      "max_pv_voc_v": "Highest panel input voltage"
+    },
+    "kit": {
+      "headline_w": "Power in the title",
+      "panel_count": "Number of panels",
+      "series_count": "Panels in series",
+      "peak_sun_hours": "Peak sun hours",
+      "min_ambient_c": "Coldest morning",
+      "daily_yield_wh": "Energy per day claimed"
+    },
+    "usage": {
+      "load": "Appliance",
+      "load_w": "Appliance power",
+      "hours": "Hours of use",
+      "period": "Day or night"
+    }
   }
 }

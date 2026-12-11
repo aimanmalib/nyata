@@ -5,31 +5,38 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from nyata import __version__, config
+from nyata import __version__, config, netguard
+from nyata.api import router as api_router
+from nyata.locale import pick_locale, text
 
 HERE = Path(__file__).resolve().parent
 
 app = FastAPI(title="Nyata", version=__version__, docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
+app.include_router(api_router)
+limiter = netguard.from_config()
 
 
-def pick_locale(request: Request) -> str:
-    """?lang= wins, then the first supported Accept-Language tag, then the site default."""
-    site = config.site()
-    supported = site["locales"]
-    asked = request.query_params.get("lang", "")
-    if asked in supported:
-        return asked
-    for part in request.headers.get("accept-language", "").split(","):
-        tag = part.split(";")[0].strip().lower()[:2]
-        if tag in supported:
-            return tag
-    return site["default_locale"]
+@app.middleware("http")
+async def rate_limit(request: Request, call_next):
+    """30 requests a minute per visitor on the API and MCP routes (PRD K13, K14); pages are not limited."""
+    if netguard.limited_path(request.url.path):
+        wait = limiter.hit(netguard.client_ip(request))
+        if wait:
+            locale = pick_locale(request)
+            seconds = max(1, round(wait))
+            body = {
+                "error": "rate_limited",
+                "message": text(locale, "api.errors.rate_limited"),
+                "retry_after_s": seconds,
+            }
+            return JSONResponse(body, status_code=429, headers={"Retry-After": str(seconds)})
+    return await call_next(request)
 
 
 def page_headers() -> dict[str, str]:

@@ -132,7 +132,8 @@
     {
       "rule_id": "KT-03",
       "status": "unsupported",
-      "working": "daily yield = 200 W x 4.8 h x 0.60 (controller type not stated) = 576 Wh; usable battery = 12 V x 100 Ah x 0.5 = 600 Wh; a 1 HP air conditioner draws hundreds of watts (load figure sourced in config/loads.json at P5), so 8 h needs several thousand Wh: at 500 W it is 4000 Wh, more than 6x the 600 Wh usable"
+      "working": "need = 1 HP air conditioner at its lowest running input 320 W (config/loads.json) x 8 h = 2560 Wh; daily yield = 200 W x 4.8 h x 0.60 (controller type not stated) = 576 Wh; usable battery = 12 V x 100 Ah x 0.5 = 600 Wh; even with a full battery and a full day of sun, 576 + 600 = 1176 Wh, so the promise is short by more than 2x",
+      "reason": "shortfall"
     }
   ],
   "label": "recreated listing"

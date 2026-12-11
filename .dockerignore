@@ -13,6 +13,7 @@ state/
 *.env
 tests/
 bench/
+!bench/seeded/
 docs/
 video/
 deck/

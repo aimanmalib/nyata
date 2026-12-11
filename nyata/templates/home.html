@@ -10,6 +10,7 @@
 <link rel="icon" href="{{ url_for('static', path='mark.svg').path }}" type="image/svg+xml">
 <link rel="preload" href="{{ url_for('static', path='fonts/figtree-latin.woff2').path }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}?v={{ version }}">
+<script type="module" src="{{ url_for('static', path='app.js').path }}?v={{ version }}"></script>
 </head>
 <body>
 <header class="top">
@@ -24,34 +25,129 @@
   </a>
   <nav class="lang" aria-label="{{ t.app.lang_label }}">
     {% for code in site.locales %}
-    <a href="/?lang={{ code }}" hreflang="{{ code }}"{% if code == locale %} aria-current="true"{% endif %}>{{ t.locale_names[code] }}</a>
+    <a href="?lang={{ code }}" hreflang="{{ code }}"{% if code == locale %} aria-current="true"{% endif %}>{{ t.locale_names[code] }}</a>
     {% endfor %}
   </nav>
 </header>
 
-<main class="plate">
-  <h1>{{ t.app.tagline }}</h1>
-  <p class="lead">{{ t.app.lead }}</p>
+<main>
+  <section class="plate hero">
+    <div class="hero-text">
+      <h1>{{ t.app.tagline }}</h1>
+      <p class="lead">{{ t.app.lead }}</p>
+    </div>
+    <figure class="gauge" aria-label="{{ t.app.figure_label }}">
+      <svg viewBox="0 0 640 120" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <rect class="zone-ok" x="20" y="44" width="380" height="28"/>
+        <rect class="zone-no" x="400" y="44" width="220" height="28"/>
+        <g class="ticks">
+          {% for i in range(0, 31) %}
+          <line x1="{{ 20 + i * 20 }}" x2="{{ 20 + i * 20 }}" y1="{{ 72 if i % 5 else 66 }}" y2="84"/>
+          {% endfor %}
+        </g>
+        <line class="limit" x1="400" x2="400" y1="30" y2="92"/>
+        <g class="needle">
+          <path d="M0 18 L8 34 L-8 34 Z"/>
+          <line x1="0" x2="0" y1="34" y2="86"/>
+        </g>
+      </svg>
+      <figcaption class="stamp stamp-impossible">{{ t.status.impossible }}</figcaption>
+    </figure>
+  </section>
 
-  <figure class="gauge" aria-label="{{ t.app.figure_label }}">
-    <svg viewBox="0 0 640 120" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-      <rect class="zone-ok" x="20" y="44" width="380" height="28"/>
-      <rect class="zone-no" x="400" y="44" width="220" height="28"/>
-      <g class="ticks">
-        {% for i in range(0, 31) %}
-        <line x1="{{ 20 + i * 20 }}" x2="{{ 20 + i * 20 }}" y1="{{ 72 if i % 5 else 66 }}" y2="84"/>
+  <section class="plate bench" id="check" aria-labelledby="check-h">
+    <div class="bench-in">
+      <h2 id="check-h">{{ t.home.check_heading }}</h2>
+      {% if share_id %}
+      <p class="notice" id="share-notice" data-share-id="{{ share_id }}" data-found="{{ 'yes' if share_found else 'no' }}">
+        {% if share_found %}{{ t.share.opened }} {{ t.share.privacy }}{% else %}{{ t.home.shared_missing }}{% endif %}
+      </p>
+      {% endif %}
+
+      <div class="examples" role="tablist" aria-label="{{ t.home.examples_label }}">
+        {% for ex in examples %}
+        <button type="button" role="tab" id="tab-{{ ex.id }}" aria-controls="sheet-{{ ex.id }}"
+          aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">
+          <span class="tab-brand">{{ ex.brand }}</span><span class="tab-lang">{{ ex.language }}</span>
+        </button>
         {% endfor %}
-      </g>
-      <line class="limit" x1="400" x2="400" y1="30" y2="92"/>
-      <g class="needle">
-        <path d="M0 18 L8 34 L-8 34 Z"/>
-        <line x1="0" x2="0" y1="34" y2="86"/>
-      </g>
-    </svg>
-    <figcaption class="stamp stamp-impossible">{{ t.status.impossible }}</figcaption>
-  </figure>
+      </div>
+      {% for ex in examples %}
+      <article class="sheet" role="tabpanel" id="sheet-{{ ex.id }}" aria-labelledby="tab-{{ ex.id }}"{% if not loop.first %} hidden{% endif %}>
+        <p class="sheet-label">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2z M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          {{ t.home.recreated }}
+        </p>
+        <h3 lang="{{ ex.language }}">{{ ex.title }}</h3>
+        <p class="sheet-text" lang="{{ ex.language }}">{{ ex.text }}</p>
+        <p class="hint">{{ t.home.quote_hint }}</p>
+        <button type="button" class="btn btn-main run-example" data-claims="{{ ex.claims_json }}">{{ t.home.run_example }}</button>
+      </article>
+      {% endfor %}
 
-  <section class="verdicts" aria-label="{{ t.app.statuses_label }}">
+      <details class="manual" id="manual"{% if share_found %} open{% endif %}>
+        <summary>{{ t.home.manual_heading }}</summary>
+        <form id="manual-form" novalidate>
+          <p class="hint">{{ t.home.manual_hint }}</p>
+          {% for group in form %}
+          <fieldset>
+            <legend>{{ t.component[group.component] }}</legend>
+            <div class="fields">
+            {% for f in group.fields %}
+              {% set fid = 'f-' ~ group.component ~ '-' ~ f.name %}
+              <label class="field" for="{{ fid }}">
+                <span class="field-name">{{ t.field[group.component][f.name] }}</span>
+                {% if f.kind == 'text' %}
+                <select id="{{ fid }}" name="{{ group.component }}.{{ f.name }}" data-kind="text">
+                  <option value="">{{ t.option.none }}</option>
+                  {% for o in f.options %}<option value="{{ o }}">{{ t.option[o] }}</option>{% endfor %}
+                </select>
+                {% else %}
+                <span class="input-unit">
+                  <input id="{{ fid }}" name="{{ group.component }}.{{ f.name }}" data-kind="{{ f.kind }}"
+                    type="text" inputmode="decimal" autocomplete="off" spellcheck="false">
+                  {% if f.unit %}<span class="unit">{{ f.unit }}</span>{% endif %}
+                </span>
+                {% endif %}
+              </label>
+            {% endfor %}
+            </div>
+          </fieldset>
+          {% endfor %}
+          <div class="form-actions">
+            <button type="submit" class="btn btn-main">{{ t.home.run_manual }}</button>
+            <button type="reset" class="btn btn-line">{{ t.home.clear }}</button>
+          </div>
+        </form>
+      </details>
+
+      <aside class="judges" aria-labelledby="judges-h">
+        <h2 id="judges-h">{{ t.home.judges_heading }}</h2>
+        <ol>{% for step in t.home.judges_steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        <p class="hint">{{ t.home.api_note }}</p>
+      </aside>
+    </div>
+
+    <section class="readout" aria-labelledby="result-h">
+      <h2 id="result-h">{{ t.home.result_heading }}</h2>
+      <div id="result" aria-live="polite" aria-busy="false">
+        <p class="empty">{{ t.home.result_empty }}</p>
+      </div>
+      <div class="share" id="share" hidden>
+        <button type="button" class="btn btn-line" id="share-make">{{ t.home.share_button }}</button>
+        <div class="share-out" id="share-out" hidden>
+          <label class="field-name" for="share-url">{{ t.share.label }}</label>
+          <span class="share-row">
+            <input id="share-url" type="text" readonly>
+            <button type="button" class="btn btn-line" id="share-copy">{{ t.share.copy }}</button>
+          </span>
+          <p class="hint">{{ t.share.privacy }}</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="plate verdicts" aria-label="{{ t.app.statuses_label }}">
     <p class="verdicts-label">{{ t.app.statuses_label }}</p>
     <ul>
       {% for key, label in t.status.items() %}
@@ -62,7 +158,9 @@
 </main>
 
 <footer class="foot">
-  <p>{{ t.app.wip }}</p>
+  <p>{{ t.home.made_during }}</p>
 </footer>
+<script type="application/json" id="strings">{{ strings | safe }}</script>
+<script type="application/json" id="config">{"locale": "{{ locale }}", "sharePath": "{{ share_path }}"}</script>
 </body>
 </html>

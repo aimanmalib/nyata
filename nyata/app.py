@@ -5,11 +5,11 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from nyata import __version__, config, netguard
+from nyata import __version__, config, netguard, pages
 from nyata.api import router as api_router
 from nyata.locale import pick_locale, text
 
@@ -17,8 +17,9 @@ HERE = Path(__file__).resolve().parent
 
 app = FastAPI(title="Nyata", version=__version__, docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
-templates = Jinja2Templates(directory=HERE / "templates")
+pages.templates = Jinja2Templates(directory=HERE / "templates")
 app.include_router(api_router)
+app.include_router(pages.router)
 limiter = netguard.from_config()
 
 
@@ -39,20 +40,6 @@ async def rate_limit(request: Request, call_next):
     return await call_next(request)
 
 
-def page_headers() -> dict[str, str]:
-    headers = {"Cache-Control": "no-cache, no-transform"}
-    if config.site().get("noindex"):
-        headers["X-Robots-Tag"] = "noindex"
-    return headers
-
-
 @app.get("/healthz")
 def healthz() -> dict[str, str]:
     return {"status": "ok", "name": config.site()["name"], "version": __version__}
-
-
-@app.get("/", response_class=HTMLResponse)
-def home(request: Request) -> HTMLResponse:
-    locale = pick_locale(request)
-    context = {"site": config.site(), "t": config.messages(locale), "locale": locale, "version": __version__}
-    return templates.TemplateResponse(request, "home.html", context, headers=page_headers())

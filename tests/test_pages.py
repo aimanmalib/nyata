@@ -1,0 +1,82 @@
+"""Home page parts: example listings, manual form from config, share pages."""
+
+from fastapi.testclient import TestClient
+
+from nyata import config, pages
+from nyata.app import app
+from nyata.inputs import catalogue
+
+
+def test_examples_are_recreated_listings_named_in_config():
+    ids = config.site()["examples"]["ids"]
+    shown = pages.examples()
+    assert [e["id"] for e in shown] == ids
+    page = TestClient(app).get("/?lang=en").text
+    for ex in shown:
+        assert f'id="sheet-{ex["id"]}"' in page
+    assert page.count('class="sheet-label"') == len(ids)
+    assert config.messages("en")["home"]["recreated"] in page
+
+
+def test_example_claims_run_through_the_api():
+    client = TestClient(app)
+    for ex in pages.examples():
+        import json
+
+        r = client.post("/api/check/kit", json=json.loads(ex["claims_json"]))
+        assert r.status_code == 200, r.text
+        assert r.json()["findings"]
+
+
+def test_manual_form_lists_every_field_with_a_label_in_each_locale():
+    client = TestClient(app)
+    for code in config.site()["locales"]:
+        page = client.get(f"/?lang={code}").text
+        t = config.messages(code)
+        for comp, fields in catalogue().items():
+            for name, spec in fields.items():
+                assert f'name="{comp}.{name}"' in page
+                assert t["field"][comp][name] in page
+                for opt in spec.get("options", []):
+                    assert opt in t["option"]
+
+
+def test_text_field_options_are_words_the_rules_read():
+    cat = catalogue()
+    reads = {
+        ("battery", "chemistry"): set(config.load("chemistry")["aliases"].values()),
+        ("inverter", "connection"): set(config.load("connections")["aliases"].values()),
+        ("usage", "load"): set(config.load("loads")["loads"]),
+    }
+    for (comp, field), words in reads.items():
+        assert set(cat[comp][field]["options"]) <= words
+    for comp, fields in cat.items():
+        for name, spec in fields.items():
+            if spec["kind"] == "text":
+                assert spec.get("options"), f"{comp}.{name}"
+
+
+def test_marked_escapes_listing_text_and_marks_quotes():
+    out = str(pages.marked("<b>300W</b> panel 300W", ["300W", "missing"]))
+    assert "<b>" not in out
+    assert out.count("<mark>300W</mark>") == 2
+
+
+def test_share_page_found_and_missing():
+    client = TestClient(app)
+    link = client.post(
+        "/api/share", json={"panel": {"pmax_w": 300, "length_mm": 1000, "width_mm": 500}}
+    ).json()
+    r = client.get(link["path"] + "?lang=ms")
+    assert r.status_code == 200
+    assert config.messages("ms")["share"]["privacy"] in r.text
+    assert f'data-share-id="{link["id"]}"' in r.text
+    missing = client.get("/s/doesnotexist")
+    assert missing.status_code == 404
+    assert config.messages("en")["home"]["shared_missing"] in missing.text
+
+
+def test_client_strings_cannot_close_the_script_tag():
+    assert "</" not in pages.client_strings(
+        {k: {"x": "</script>"} for k in ("home", "status", "share", "component", "field", "option")}
+    )

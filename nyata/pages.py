@@ -1,0 +1,115 @@
+"""HTML pages: the home page with example listings, manual form and verdict card; shared checks at /s/<id>.
+
+Pages hold no physics. The browser posts to the same /api/check routes the MCP tools and scripts use.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from functools import cache
+from typing import Any
+
+from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+from markupsafe import Markup, escape
+
+from nyata import __version__, config, shares
+from nyata.inputs import catalogue
+from nyata.locale import pick_locale
+from nyata.schema import SeededListing
+
+router = APIRouter()
+templates: Jinja2Templates | None = None
+
+
+def page_headers() -> dict[str, str]:
+    headers = {"Cache-Control": "no-cache, no-transform"}
+    if config.site().get("noindex"):
+        headers["X-Robots-Tag"] = "noindex"
+    return headers
+
+
+def marked(text: str, quotes: list[str]) -> Markup:
+    """Listing text with every quoted value wrapped in <mark>, longest quote first, escaped throughout."""
+    wanted = sorted({q for q in quotes if q and q in text}, key=len, reverse=True)
+    if not wanted:
+        return escape(text)
+    pattern = re.compile("|".join(re.escape(q) for q in wanted))
+    out, last = [], 0
+    for m in pattern.finditer(text):
+        out.append(str(escape(text[last : m.start()])))
+        out.append(f"<mark>{escape(m.group(0))}</mark>")
+        last = m.end()
+    out.append(str(escape(text[last:])))
+    return Markup("".join(out))
+
+
+@cache
+def examples() -> list[dict[str, Any]]:
+    """The recreated listings named in config/site.json, with their claims as API values."""
+    spec = config.site()["examples"]
+    folder = config.ROOT / spec["dir"]
+    out = []
+    for sid in spec["ids"]:
+        listing = SeededListing.model_validate_json((folder / f"{sid}.json").read_text(encoding="utf-8"))
+        quotes = [c.provenance.quote or "" for c in listing.claims if c.provenance.kind == "quote"]
+        claims = [c.model_dump(mode="json") for c in listing.claims]
+        out.append(
+            {
+                "id": listing.id,
+                "language": listing.language,
+                "brand": listing.brand,
+                "title": listing.title,
+                "text": marked(listing.text, quotes),
+                "claims_json": json.dumps({"claims": claims}, ensure_ascii=False),
+            }
+        )
+    return out
+
+
+def form_fields() -> list[dict[str, Any]]:
+    """Components and their fields for the manual form, in config order."""
+    return [
+        {"component": comp, "fields": [{"name": n, **spec} for n, spec in fields.items()]}
+        for comp, fields in catalogue().items()
+    ]
+
+
+def client_strings(t: dict[str, Any]) -> str:
+    """The strings the page script needs, so no UI text is written in JavaScript."""
+    keys = ("home", "status", "share", "component", "field", "option")
+    return json.dumps({k: t[k] for k in keys}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def render(request: Request, share_id: str | None = None, share_found: bool = False) -> HTMLResponse:
+    assert templates is not None
+    locale = pick_locale(request)
+    t = config.messages(locale)
+    context = {
+        "site": config.site(),
+        "t": t,
+        "locale": locale,
+        "version": __version__,
+        "examples": examples(),
+        "form": form_fields(),
+        "strings": client_strings(t),
+        "share_id": share_id,
+        "share_found": share_found,
+        "share_path": config.load("api")["share"]["path"],
+    }
+    status = 404 if share_id and not share_found else 200
+    headers = page_headers()
+    return templates.TemplateResponse(request, "home.html", context, status_code=status, headers=headers)
+
+
+@router.get("/", response_class=HTMLResponse)
+def home(request: Request) -> HTMLResponse:
+    return render(request)
+
+
+@router.get("/s/{sid}", response_class=HTMLResponse)
+def shared(sid: str, request: Request) -> HTMLResponse:
+    """A shared check: the page loads its values from /api/share/<id> and runs them again."""
+    return render(request, share_id=sid, share_found=shares.load(sid) is not None)

@@ -1,0 +1,4 @@
+{
+  "_note": "Typical appliance loads (watts, duty cycle, surge factor, source link). Filled in with the sunlight and usage checks.",
+  "loads": {}
+}

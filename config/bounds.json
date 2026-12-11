@@ -1,0 +1,4 @@
+{
+  "_note": "Physical limits used by the rules. Every entry: value, unit, source_url, accessed, note. A limit without a verified source makes its rule return Unverifiable. Filled in from primary sources in P1.",
+  "bounds": {}
+}

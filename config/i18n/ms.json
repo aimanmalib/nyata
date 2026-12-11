@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "Nyata",
+    "tagline": "Watt sebenar sahaja.",
+    "wip": "Sedang dibina. Dibina semasa Agent Stack 48."
+  },
+  "status": {
+    "possible": "Mungkin",
+    "impossible": "Mustahil",
+    "inconsistent": "Bercanggah",
+    "unsupported": "Tidak disokong",
+    "unverifiable": "Tak dapat disahkan"
+  }
+}

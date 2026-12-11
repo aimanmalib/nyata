@@ -1,0 +1,22 @@
+{
+  "_note": "Model and spend guard for the listing reader. The model only reads listings; rules decide.",
+  "model": "claude-haiku-5-5",
+  "key_env": "ANTHROPIC_API_KEY",
+  "key_file": "~/.config/nyata/llm.env",
+  "max_tokens": 4096,
+  "effort": "low",
+  "price_usd_per_mtok": {
+    "input": 0.10,
+    "output": 0.50,
+    "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "accessed": "2026-12-11",
+    "note": "Prompts up to 100K tokens."
+  },
+  "budget": {
+    "usd_per_day": 5.0,
+    "usd_total": 15.0,
+    "reads_per_hour_per_ip": 6
+  },
+  "ledger_path": "state/llm_ledger.sqlite3",
+  "images": {"max_count": 6, "max_bytes": 5242880}
+}

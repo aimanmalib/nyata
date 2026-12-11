@@ -1,0 +1,13 @@
+{
+  "name": "Nyata",
+  "tagline": {"en": "Real watts only.", "ms": "Watt sebenar sahaja."},
+  "public_url": "https://nyata.sasateguh.com",
+  "locales": ["en", "ms"],
+  "default_locale": "en",
+  "noindex": true,
+  "event": {
+    "name": "Agent Stack 48",
+    "host": "lablab.build",
+    "url": "https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon"
+  }
+}

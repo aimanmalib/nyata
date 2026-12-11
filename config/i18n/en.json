@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "Nyata",
+    "tagline": "Real watts only.",
+    "wip": "Work in progress. Built during Agent Stack 48."
+  },
+  "status": {
+    "possible": "Possible",
+    "impossible": "Impossible",
+    "inconsistent": "Inconsistent",
+    "unsupported": "Unsupported",
+    "unverifiable": "Unverifiable"
+  }
+}

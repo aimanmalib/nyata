@@ -29,6 +29,7 @@ against a primary or maker source before the engine may use it.
 | `eta_certified_max` | 0.264 | 0.344 | The plan asked for the best certified module of any technology. Version 68 of the efficiency tables (Green et al., 2026) lists a 34.4% triple-junction module. 26.4% is the best silicon module. |
 | `eta_certified_max_large` | (none) | 0.294 | For full-size panels (14,000 cm2 and up) the record is a 29.4% perovskite/silicon tandem. Using the small-module record for a 2 m2 panel would let too much through. |
 | `lifepo4_wh_per_kg_hard` | 210 | 240 | A maker announced 240 Wh/kg LFP cells (Farasis, 2025). A pack cannot beat its bare cells, so this is the honest ceiling. |
+| `lead_acid_wh_per_kg_typical` / `_hard` | 40 / 50 | 50 / 170 | A real 12 V 100 Ah AGM battery from the control set reaches 46 Wh/kg, so 40 would flag a real product. 50 is the top of the practical range; 170 Wh/kg is the theoretical energy of the reaction itself (Wiley-VCH handbook), which no finished battery can exceed. |
 | `nmc_wh_per_kg_hard` | 300 | 360 | A 356 Wh/kg lithium cell was shown at CES 2026 (ProLogium). The ceiling sits above it. |
 | `accessory_socket_max_a` | 10-15 | 20 | Vehicle manuals rate the socket at 15 A or 20 A. We take the higher figure, in the seller's favour. |
 | `ff_max_silicon_module` | 0.86 | 0.86 | Confirmed: the best silicon module fill factor in Version 68 is 86.0%. |

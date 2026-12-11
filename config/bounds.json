@@ -2,158 +2,251 @@
   "_note": "Physical limits, tolerances and labelled assumptions used by the rules. Every entry: value, unit, source_url, accessed, note (+ kind: limit | typical | tolerance | assumption). value null = no source strong enough yet; the rule that needs it returns Unverifiable instead of guessing. Edit values here, never in code (ADR 0002).",
   "bounds": {
     "stc_irradiance": {
-      "kind": "limit", "value": 1000, "unit": "W/m2",
-      "source_url": "https://doi.org/10.1016/j.joule.2026.102494", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 1000,
+      "unit": "W/m2",
+      "source_url": "https://doi.org/10.1016/j.joule.2026.102494",
+      "accessed": "2026-12-11",
       "note": "Standard test conditions used for every rated module power: global AM1.5 spectrum at 1,000 W/m2, 25 C (IEC 60904-3), as stated in the table captions of Green et al., Solar cell efficiency tables Version 68."
     },
     "eta_commercial_max": {
-      "kind": "typical", "value": 0.25, "unit": "fraction",
-      "source_url": "https://taiyangnews.info/topmodules/monthly-top-modules-update/top-solar-modules-listing-november-2026", "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": 0.25,
+      "unit": "fraction",
+      "source_url": "https://taiyangnews.info/topmodules/monthly-top-modules-update/top-solar-modules-listing-november-2026",
+      "accessed": "2026-12-11",
       "note": "Highest efficiency among 38 commercially available modules with a full datasheet and proof of sale (AIKO and LONGi back-contact modules, 25%), TaiyangNews TOP SOLAR MODULES, November 2026. Above this a module is record-class: possible only with a model number and datasheet."
     },
     "eta_certified_max_large": {
-      "kind": "limit", "value": 0.294, "unit": "fraction",
-      "source_url": "https://doi.org/10.1016/j.joule.2026.102494", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 0.294,
+      "unit": "fraction",
+      "source_url": "https://doi.org/10.1016/j.joule.2026.102494",
+      "accessed": "2026-12-11",
       "note": "Highest independently confirmed efficiency of any full-size module (perovskite/silicon tandem, LONGi, 16,766 cm2, FhG-ISE 11/25), Green et al. Version 68 Table 5. Applies to panels with area at or above eta_large_module_min_area. The best single-junction silicon module is 26.4% (LONGi HBC, 19,132 cm2) in the same table."
     },
     "eta_large_module_min_area": {
-      "kind": "limit", "value": 1.4, "unit": "m2",
-      "source_url": "https://www.nrel.gov/pv/module-efficiency.html", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 1.4,
+      "unit": "m2",
+      "source_url": "https://www.nrel.gov/pv/module-efficiency.html",
+      "accessed": "2026-12-11",
       "note": "NREL champion module chart groups modules above 14,000 cm2 as large modules. Smaller panels are compared with eta_certified_max instead."
     },
     "eta_certified_max": {
-      "kind": "limit", "value": 0.344, "unit": "fraction",
-      "source_url": "https://doi.org/10.1016/j.joule.2026.102494", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 0.344,
+      "unit": "fraction",
+      "source_url": "https://doi.org/10.1016/j.joule.2026.102494",
+      "accessed": "2026-12-11",
       "note": "Outright record for any one-sun module of any technology and size: 34.4% (GaInP/GaInAs/Ge triple junction, 805 cm2, FhG-ISE 2/26), Green et al. Version 68 Table 5. A claimed efficiency above this is above every certified module on record."
     },
     "eta_single_junction_limit": {
-      "kind": "limit", "value": 0.337, "unit": "fraction",
-      "source_url": "https://doi.org/10.1016/j.solener.2016.02.015", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 0.337,
+      "unit": "fraction",
+      "source_url": "https://doi.org/10.1016/j.solener.2016.02.015",
+      "accessed": "2026-12-11",
       "note": "Shockley-Queisser detailed-balance limit for one junction under AM1.5G, 33.7% at a 1.34 eV band gap (Ruhle, Solar Energy 130, 2016). Added to the message when a silicon panel claim exceeds it."
     },
     "pv_power_tolerance": {
-      "kind": "tolerance", "value": 0.05, "unit": "fraction",
-      "source_url": "https://www.pveducation.org/pvcdrom/modules-and-arrays/module-measurement", "accessed": "2026-12-11",
+      "kind": "tolerance",
+      "value": 0.05,
+      "unit": "fraction",
+      "source_url": "https://www.pveducation.org/pvcdrom/modules-and-arrays/module-measurement",
+      "accessed": "2026-12-11",
       "note": "Allowed gap between Vmp x Imp and the stated Pmax. Labels round Vmp and Imp and carry a power tolerance of a few percent (PVEducation, module label example: +3%); 5% leaves room for rounding."
     },
     "ff_max_silicon_module": {
-      "kind": "limit", "value": 0.86, "unit": "fraction",
-      "source_url": "https://doi.org/10.1016/j.joule.2026.102494", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 0.86,
+      "unit": "fraction",
+      "source_url": "https://doi.org/10.1016/j.joule.2026.102494",
+      "accessed": "2026-12-11",
       "note": "Highest fill factor of any silicon module in Green et al. Version 68 Table 5 (Trina HJT, 86.0%). A stated Pmax / (Voc x Isc) above this is inconsistent."
     },
     "ff_typical_min": {
-      "kind": "typical", "value": 0.7, "unit": "fraction",
-      "source_url": "https://www.pveducation.org/pvcdrom/modules-and-arrays/module-measurement", "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": 0.7,
+      "unit": "fraction",
+      "source_url": "https://www.pveducation.org/pvcdrom/modules-and-arrays/module-measurement",
+      "accessed": "2026-12-11",
       "note": "'Most modules will have a fill factor from 0.7 to 0.8' (PVEducation). A lower value is noted, not judged."
     },
     "ff_label_is_voc_isc": {
-      "kind": "tolerance", "value": 0.97, "unit": "fraction",
-      "source_url": "https://www.pveducation.org/pvcdrom/solar-cell-operation/fill-factor", "accessed": "2026-12-11",
+      "kind": "tolerance",
+      "value": 0.97,
+      "unit": "fraction",
+      "source_url": "https://www.pveducation.org/pvcdrom/solar-cell-operation/fill-factor",
+      "accessed": "2026-12-11",
       "note": "Power at Voc or at Isc is zero (PVEducation, fill factor), so Pmax can never reach Voc x Isc. A ratio at or above this value means the label multiplied Voc by Isc (reason voc-isc-label)."
     },
     "voc_temp_coeff_default": {
-      "kind": "assumption", "value": -0.0035, "unit": "1/C",
-      "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": -0.0035,
+      "unit": "1/C",
+      "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf",
+      "accessed": "2026-12-11",
       "note": "Voc temperature coefficient of an average 36-cell monocrystalline panel (-0.35 %/C, Victron white paper, 2020). Used for cold Voc only when the listing gives no coefficient; shown as a labelled assumption."
     },
     "pv_isc_safety_factor": {
-      "kind": "limit", "value": 1.25, "unit": "factor",
-      "source_url": "https://www.extension.umd.edu/resource/working-solar-wiring-and-fusing-eb-2023-0676", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 1.25,
+      "unit": "factor",
+      "source_url": "https://www.extension.umd.edu/resource/working-solar-wiring-and-fusing-eb-2023-0676",
+      "accessed": "2026-12-11",
       "note": "PV circuit maximum current = Isc x 1.25 for irradiance above STC, NEC 690.8(A)(1) (University of Maryland Extension EB-2023-0676). A PWM controller rated below this current is undersized."
     },
     "lead_acid_wh_per_kg_typical": {
-      "kind": "typical", "value": 40, "unit": "Wh/kg",
-      "source_url": "https://www.batteryuniversity.com/article/bu-214-summary-table-of-lead-based-batteries", "accessed": "2026-12-11",
-      "note": "Middle of the 30-50 Wh/kg specific-energy range for starter, deep-cycle, AGM and gel lead-acid (Battery University BU-214). Between typical and hard: unverifiable, ask for a datasheet or a scale photo."
+      "kind": "typical",
+      "value": 50,
+      "unit": "Wh/kg",
+      "source_url": "https://www.batteryuniversity.com/article/bu-214-summary-table-of-lead-based-batteries",
+      "accessed": "2026-12-11",
+      "note": "Top of the 30-50 Wh/kg specific-energy range for starter, deep-cycle, AGM and gel lead-acid (Battery University BU-214). A real 12 V 100 Ah AGM in the control set reaches 46 Wh/kg, so the top of the range, not its middle, marks normal. Above it: unverifiable, ask for a datasheet or a scale photo."
     },
     "lead_acid_wh_per_kg_hard": {
-      "kind": "limit", "value": 50, "unit": "Wh/kg",
-      "source_url": "https://www.batteryuniversity.com/article/bu-214-summary-table-of-lead-based-batteries", "accessed": "2026-12-11",
-      "note": "Top of the lead-acid specific-energy range, Battery University BU-214."
+      "kind": "limit",
+      "value": 170,
+      "unit": "Wh/kg",
+      "source_url": "https://application.wiley-vch.de/books/sample/3527326952_c01.pdf",
+      "accessed": "2026-12-11",
+      "note": "Theoretical specific energy of the lead-acid reaction counting only the reacting lead, lead dioxide and acid: 170 Wh/kg (Handbook of Battery Materials, 2nd ed., Wiley-VCH 2011, Table 1.3). A battery with plates, water and a case cannot exceed its own reactants."
     },
     "lifepo4_wh_per_kg_typical": {
-      "kind": "typical", "value": 160, "unit": "Wh/kg",
-      "source_url": "https://www.electrive.com/2022/04/01/gotion-high-tech-begins-serial-production-of-210-wh-kg-lfp-batteries/", "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": 160,
+      "unit": "Wh/kg",
+      "source_url": "https://www.electrive.com/2022/04/01/gotion-high-tech-begins-serial-production-of-210-wh-kg-lfp-batteries/",
+      "accessed": "2026-12-11",
       "note": "Pack-level LFP energy density with CATL cell-to-pack generation 3 (160 Wh/kg), reported by electrive.com. Retail 12 V LFP batteries carry a case and BMS and sit below this."
     },
     "lifepo4_wh_per_kg_hard": {
-      "kind": "limit", "value": 240, "unit": "Wh/kg",
-      "source_url": "https://www.farasis-energy.com/en/innovative-development-of-high-energy-density-pouch-batteries-farasis-energy-material-breakthroughs-powering-diverse-applications/", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 240,
+      "unit": "Wh/kg",
+      "source_url": "https://www.farasis-energy.com/en/innovative-development-of-high-energy-density-pouch-batteries-farasis-energy-material-breakthroughs-powering-diverse-applications/",
+      "accessed": "2026-12-11",
       "note": "Highest LFP cell energy density announced by a maker (Farasis second-generation LFP pouch cell, 240 Wh/kg, CIBF 2025). A pack with case and BMS cannot beat its bare cells. Raised from the 210 Wh/kg starting value in the plan (ADR 0002)."
     },
     "nmc_wh_per_kg_typical": {
-      "kind": "typical", "value": 260, "unit": "Wh/kg",
-      "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries", "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": 260,
+      "unit": "Wh/kg",
+      "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
+      "accessed": "2026-12-11",
       "note": "Top of the nickel-based lithium range (NCA 200-260 Wh/kg, NMC 150-220 Wh/kg), Battery University BU-216."
     },
     "nmc_wh_per_kg_hard": {
-      "kind": "limit", "value": 360, "unit": "Wh/kg",
-      "source_url": "https://prologium.com/wp-content/uploads/2026/01/2026-CES-ProLogiums-Advanced-Cell-Solutions-Powering-Diverse-Applications-1.pdf", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 360,
+      "unit": "Wh/kg",
+      "source_url": "https://prologium.com/wp-content/uploads/2026/01/2026-CES-ProLogiums-Advanced-Cell-Solutions-Powering-Diverse-Applications-1.pdf",
+      "accessed": "2026-12-11",
       "note": "Above the highest lithium cell figure shown by a maker in 2026 (ProLogium, 356.3 Wh/kg, TUV tested, CES 2026). No lithium-ion pack sold for solar storage reaches it."
     },
     "battery_capacity_tolerance": {
-      "kind": "tolerance", "value": 0.05, "unit": "fraction",
-      "source_url": "https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/technical-data.html", "accessed": "2026-12-11",
+      "kind": "tolerance",
+      "value": 0.05,
+      "unit": "fraction",
+      "source_url": "https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/technical-data.html",
+      "accessed": "2026-12-11",
       "note": "Allowed gap between nominal V x Ah and the stated Wh. Maker tables match V x Ah exactly (Victron LFP-Smart 12.8 V x 100 Ah = 1280 Wh); 5% leaves room for rounding the nominal voltage (12 V vs 12.8 V is 6.25%, so 12 V lithium labels are checked against 12.8 V)."
     },
     "lifepo4_nominal_cell_v": {
-      "kind": "limit", "value": 3.2, "unit": "V",
-      "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 3.2,
+      "unit": "V",
+      "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
+      "accessed": "2026-12-11",
       "note": "LFP nominal cell voltage 3.20-3.30 V (Battery University BU-216); a 12 V class pack has 4 cells in series (12.8 V)."
     },
     "lifepo4_usable_dod": {
-      "kind": "assumption", "value": 0.9, "unit": "fraction",
-      "source_url": "https://www.victronenergy.com/knowledge-articles/2015/3/30/batteries-lithium-ion-vs-agm", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": 0.9,
+      "unit": "fraction",
+      "source_url": "https://www.victronenergy.com/knowledge-articles/2015/3/30/batteries-lithium-ion-vs-agm",
+      "accessed": "2026-12-11",
       "note": "Usable share of LFP capacity: 80-100%, safe limit 98%, 80% preferred (Victron). 0.9 is the middle; shown to the user as an editable assumption."
     },
     "lead_acid_usable_dod": {
-      "kind": "assumption", "value": 0.5, "unit": "fraction",
-      "source_url": "https://www.victronenergy.com/knowledge-articles/2015/3/30/batteries-lithium-ion-vs-agm", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": 0.5,
+      "unit": "fraction",
+      "source_url": "https://www.victronenergy.com/knowledge-articles/2015/3/30/batteries-lithium-ion-vs-agm",
+      "accessed": "2026-12-11",
       "note": "Lead-acid deep-cycle use limited to 50% of capacity to avoid sulphation (Victron)."
     },
     "lifepo4_continuous_c_rate": {
-      "kind": "typical", "value": 1.0, "unit": "C",
-      "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries", "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": 1.0,
+      "unit": "C",
+      "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
+      "accessed": "2026-12-11",
       "note": "LFP discharge rate 1C (Battery University BU-216). Used only when the listing gives no BMS current; a stated BMS current wins."
     },
     "lead_acid_continuous_c_rate": {
-      "kind": "typical", "value": null, "unit": "C",
-      "source_url": null, "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": null,
+      "unit": "C",
+      "source_url": null,
+      "accessed": "2026-12-11",
       "note": "No primary source found yet for a general lead-acid continuous discharge rate (plan starting value 0.2C). Until one is added, BT-04 on lead-acid without a stated current returns Unverifiable."
     },
     "battery_wh_per_litre_hard": {
-      "kind": "limit", "value": null, "unit": "Wh/L",
-      "source_url": null, "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": null,
+      "unit": "Wh/L",
+      "source_url": null,
+      "accessed": "2026-12-11",
       "note": "BT-03 volumetric density: no limit with a strong enough source yet. The rule returns Unverifiable; it is first in line to be cut (plan section 7)."
     },
     "panel_kg_per_m2_min": {
-      "kind": "typical", "value": null, "unit": "kg/m2",
-      "source_url": null, "accessed": "2026-12-11",
+      "kind": "typical",
+      "value": null,
+      "unit": "kg/m2",
+      "source_url": null,
+      "accessed": "2026-12-11",
       "note": "PV-04 rigid glass module mass per area: measured from the control set (bench/controls) minus 20% once 15 panels are in; until then PV-04 returns Unverifiable."
     },
     "inverter_efficiency_dc": {
-      "kind": "assumption", "value": 0.9, "unit": "fraction",
-      "source_url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": 0.9,
+      "unit": "fraction",
+      "source_url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php",
+      "accessed": "2026-12-11",
       "note": "DC current drawn by an inverter = P / (V x efficiency). 0.9 sits below the 96% PVWatts grid-inverter default and below off-grid inverter peaks, so the battery current is not understated."
     },
     "accessory_socket_max_a": {
-      "kind": "limit", "value": 20, "unit": "A",
-      "source_url": "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G558258&Uid=G913976&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=1112", "accessed": "2026-12-11",
+      "kind": "limit",
+      "value": 20,
+      "unit": "A",
+      "source_url": "https://www.fordservicecontent.com/Ford_Content/vdirsnet/OwnerManual/Home/Content?ProcUid=G558258&Uid=G913976&buildtype=web&countryCode=USA&div=f&languageCode=en&userMarket=USA&vFilteringEnabled=False&variantid=1112",
+      "accessed": "2026-12-11",
       "note": "12 V cigarette-lighter / accessory sockets (SAE J563 form) are rated 15 A or 20 A in vehicle manuals (Ford: 15 A on some models, 20 A on others); add-on sockets max 16-20 A (Pro-Car catalogue). The most generous value, 20 A, is used for the hard limit."
     },
     "performance_ratio_mppt": {
-      "kind": "assumption", "value": 0.7, "unit": "fraction",
-      "source_url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": 0.7,
+      "unit": "fraction",
+      "source_url": "https://pvwatts.nlr.gov/docs/help_system_sysloss.php",
+      "accessed": "2026-12-11",
       "note": "Labelled, user-editable. 0.86 (PVWatts default 14% system loss) x 0.92 (LFP round trip, Victron LFP-Smart table) x 0.89 (hot-panel loss in the tropics, Victron PWM/MPPT white paper: 77 W per 100 W at 75 C) = 0.70."
     },
     "performance_ratio_pwm": {
-      "kind": "assumption", "value": 0.57, "unit": "fraction",
-      "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": 0.57,
+      "unit": "fraction",
+      "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf",
+      "accessed": "2026-12-11",
       "note": "Labelled, user-editable. MPPT ratio 0.70 x 0.81: a PWM controller harvests 19% less than MPPT on a 36-cell panel at 25 C (Victron white paper). In hot sun the gap shrinks, so this errs towards the buyer."
     },
     "performance_ratio_unknown": {
-      "kind": "assumption", "value": 0.6, "unit": "fraction",
-      "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf", "accessed": "2026-12-11",
+      "kind": "assumption",
+      "value": 0.6,
+      "unit": "fraction",
+      "source_url": "https://www.victronenergy.com/upload/documents/Technical-Information-Which-solar-charge-controller-PWM-or-MPPT.pdf",
+      "accessed": "2026-12-11",
       "note": "Labelled, user-editable. Controller type not stated: between the PWM (0.57) and MPPT (0.70) values above."
     }
   }

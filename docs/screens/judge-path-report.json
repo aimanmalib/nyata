@@ -1,0 +1,47 @@
+[
+  {
+    "face": "iphone13-light",
+    "click-example": "ok",
+    "first_status": "Impossible",
+    "math-open": "ok",
+    "overflow_px": 0,
+    "manual_form_s": 0.286,
+    "overflow_form_px": 0
+  },
+  {
+    "face": "iphone13-dark",
+    "click-example": "ok",
+    "first_status": "Impossible",
+    "math-open": "ok",
+    "overflow_px": 0,
+    "manual_form_s": 0.381,
+    "overflow_form_px": 0
+  },
+  {
+    "face": "desktop-light",
+    "click-example": "ok",
+    "first_status": "Impossible",
+    "math-open": "ok",
+    "overflow_px": 0,
+    "manual_form_s": 0.159,
+    "overflow_form_px": 0
+  },
+  {
+    "face": "desktop-dark",
+    "click-example": "ok",
+    "first_status": "Impossible",
+    "math-open": "ok",
+    "overflow_px": 0,
+    "manual_form_s": 0.104,
+    "overflow_form_px": 0
+  },
+  {
+    "face": "w320-light",
+    "click-example": "ok",
+    "first_status": "Impossible",
+    "math-open": "ok",
+    "overflow_px": 0,
+    "manual_form_s": 0.101,
+    "overflow_form_px": 0
+  }
+]

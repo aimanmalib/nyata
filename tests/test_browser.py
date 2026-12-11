@@ -88,14 +88,21 @@ def test_home_styled_and_no_sideways_scroll(base_url, engine, device):
 
 @pytest.mark.parametrize("engine,device", [("chromium", None), ("webkit", "iPhone 13")])
 def test_judge_path_example_math_and_share(base_url, engine, device):
-    """Press the first example, open the math, make a share link and open it: the same verdicts come back."""
+    """Read the first example, confirm its values, open the math, make a share link and open it: the same
+    verdicts come back. Without a model key the reading is the recorded one, under an honest banner."""
     with sync_api.sync_playwright() as p:
         browser = _launch(p, engine)
         ctx = browser.new_context(**p.devices[device]) if device else browser.new_context()
         page = ctx.new_page()
         page.goto(f"{base_url}/?lang=en", wait_until="networkidle")
         page.click(".sheet:not([hidden]) .run-example")
-        page.wait_for_selector(".finding")
+        page.wait_for_selector("#confirm-run")
+        assert page.locator(".claim .evidence q").count() == page.locator(".claim").count() > 0
+        assert page.locator('#read-banner[data-kind="replay"]').is_visible()
+        page.click("#confirm-run")
+        page.wait_for_selector('.step[data-stage="prove"][data-state="done"]')
+        assert page.locator('.step[data-state="done"]').count() == 4
+        assert page.locator(".plain p").count() >= 2
         first = page.locator(".finding").first
         first.locator("summary").click()
         assert first.locator(".math dd").count() >= 2
@@ -113,4 +120,37 @@ def test_judge_path_example_math_and_share(base_url, engine, device):
         assert (
             page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
         )
+        browser.close()
+
+
+@pytest.mark.parametrize("engine,device", [("chromium", None), ("webkit", "iPhone 13")])
+def test_pasted_listing_with_a_picture_falls_back_to_the_form(base_url, engine, device, tmp_path):
+    """A listing nobody recorded, with no model key: the trace says nothing was read and the form opens."""
+    picture = tmp_path / "listing.png"
+    picture.write_bytes(
+        bytes.fromhex(
+            "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
+            "1f15c4890000000d49444154789c6360f8ffff3f0005fe02fea7d6a4a20000000049454e44ae426082"
+        )
+    )
+    with sync_api.sync_playwright() as p:
+        browser = _launch(p, engine)
+        ctx = (
+            browser.new_context(**p.devices[device])
+            if device
+            else browser.new_context(viewport={"width": 320, "height": 700})
+        )
+        page = ctx.new_page()
+        page.goto(f"{base_url}/?lang=ms", wait_until="networkidle")
+        page.fill("#listing-text", "Panel 999W mono baru, murah")
+        page.set_input_files("#listing-images", str(picture))
+        assert page.locator("#thumbs li").count() == 1
+        page.click("#reader button[type=submit]")
+        page.wait_for_selector('.step[data-stage="reason"][data-state="empty"]')
+        assert page.locator('#read-banner[data-kind="unavailable"]').is_visible()
+        assert page.locator("#manual").get_attribute("open") is not None
+        overflow = page.evaluate(
+            "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+        )
+        assert overflow <= 0
         browser.close()

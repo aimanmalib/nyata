@@ -63,6 +63,7 @@ def examples() -> list[dict[str, Any]]:
                 "brand": listing.brand,
                 "title": listing.title,
                 "text": marked(listing.text, quotes),
+                "raw_text": listing.text,
                 "claims_json": json.dumps({"claims": claims}, ensure_ascii=False),
             }
         )
@@ -77,10 +78,19 @@ def form_fields() -> list[dict[str, Any]]:
     ]
 
 
+CLIENT_KEYS = ("home", "status", "share", "component", "field", "option", "read")
+
+
 def client_strings(t: dict[str, Any]) -> str:
     """The strings the page script needs, so no UI text is written in JavaScript."""
-    keys = ("home", "status", "share", "component", "field", "option")
-    return json.dumps({k: t[k] for k in keys}, ensure_ascii=False).replace("</", "<\\/")
+    return json.dumps({k: t[k] for k in CLIENT_KEYS}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def read_limits() -> dict[str, Any]:
+    """Upload limits for the listing reader, from config/llm.json."""
+    lim, chars = config.llm()["images"], config.llm()["reader"]["max_listing_chars"]
+    mb = lim["max_bytes"] // (1024 * 1024)
+    return {"max": lim["max_count"], "mb": mb, "accept": ",".join(lim["media_types"]), "chars": chars}
 
 
 def render(request: Request, share_id: str | None = None, share_found: bool = False) -> HTMLResponse:
@@ -98,6 +108,7 @@ def render(request: Request, share_id: str | None = None, share_found: bool = Fa
         "share_id": share_id,
         "share_found": share_found,
         "share_path": config.load("api")["share"]["path"],
+        "read_limits": read_limits(),
     }
     status = 404 if share_id and not share_found else 200
     headers = page_headers()

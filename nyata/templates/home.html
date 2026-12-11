@@ -76,6 +76,23 @@
       </p>
       {% endif %}
 
+      <form class="reader" id="reader" novalidate>
+        <h3>{{ t.read.paste_heading }}</h3>
+        <label class="field-name" for="listing-text">{{ t.read.paste_label }}</label>
+        <textarea id="listing-text" name="text" rows="4" maxlength="{{ read_limits.chars }}" spellcheck="false"
+          placeholder="{{ t.read.paste_placeholder }}"></textarea>
+        <ul class="thumbs" id="thumbs" hidden></ul>
+        <div class="reader-row">
+          <label class="btn btn-line file-btn">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.5-2h5l1.5 2h3v9H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="11" r="2.75" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>{{ t.read.images_button }}</span>
+            <input type="file" id="listing-images" accept="{{ read_limits.accept }}" multiple>
+          </label>
+          <button type="submit" class="btn btn-main">{{ t.read.run }}</button>
+        </div>
+        <p class="hint">{{ t.read.images_hint | replace('{max}', read_limits.max) | replace('{mb}', read_limits.mb) }}</p>
+      </form>
+
       <div class="examples" role="tablist" aria-label="{{ t.home.examples_label }}">
         {% for ex in examples %}
         <button type="button" role="tab" id="tab-{{ ex.id }}" aria-controls="sheet-{{ ex.id }}"
@@ -93,7 +110,7 @@
         <h3 lang="{{ ex.language }}">{{ ex.title }}</h3>
         <p class="sheet-text" lang="{{ ex.language }}">{{ ex.text }}</p>
         <p class="hint">{{ t.home.quote_hint }}</p>
-        <button type="button" class="btn btn-main run-example" data-claims="{{ ex.claims_json }}">{{ t.home.run_example }}</button>
+        <button type="button" class="btn btn-main run-example" data-text="{{ ex.raw_text }}">{{ t.read.run }}</button>
       </article>
       {% endfor %}
 
@@ -142,6 +159,16 @@
 
     <section class="readout" aria-labelledby="result-h">
       <h2 id="result-h">{{ t.home.result_heading }}</h2>
+      <ol class="trace" id="trace" aria-label="{{ t.read.trace_label }}" hidden>
+        {% for key, stage in t.read.stage.items() %}
+        <li class="step" data-stage="{{ key }}" data-state="waiting">
+          <span class="step-dot" aria-hidden="true"></span>
+          <span class="step-name">{{ stage.name }}</span>
+          <span class="step-note">{{ stage.waiting }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="banner" id="read-banner" role="status" hidden></p>
       <div id="result" aria-live="polite" aria-busy="false">
         <p class="empty">{{ t.home.result_empty }}</p>
       </div>
@@ -173,6 +200,6 @@
   <p>{{ t.home.made_during }}</p>
 </footer>
 <script type="application/json" id="strings">{{ strings | safe }}</script>
-<script type="application/json" id="config">{"locale": "{{ locale }}", "sharePath": "{{ share_path }}"}</script>
+<script type="application/json" id="config">{"locale": "{{ locale }}", "sharePath": "{{ share_path }}", "maxImages": {{ read_limits.max }}, "maxImageMb": {{ read_limits.mb }}}</script>
 </body>
 </html>

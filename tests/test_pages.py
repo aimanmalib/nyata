@@ -78,7 +78,7 @@ def test_share_page_found_and_missing():
 
 def test_client_strings_cannot_close_the_script_tag():
     assert "</" not in pages.client_strings(
-        {k: {"x": "</script>"} for k in ("home", "status", "share", "component", "field", "option")}
+        {k: {"x": "</script>"} for k in pages.CLIENT_KEYS}
     )
 
 

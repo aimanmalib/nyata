@@ -1,6 +1,6 @@
 [project]
 name = "nyata"
-version = "0.1.1"
+version = "0.2.0"
 description = "Physics checks for off-grid solar kit listings. Real watts only."
 readme = "README.md"
 license = "MIT"
@@ -13,6 +13,7 @@ dependencies = [
   "jinja2>=3.1",
   "mcp>=1.2",
   "anthropic>=0.40",
+  "python-multipart>=0.0.34",
 ]
 
 [dependency-groups]

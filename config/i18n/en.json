@@ -128,7 +128,14 @@
       "bad_text": "{field} needs a short word, up to {max} characters.",
       "empty": "There are no values to share yet.",
       "share_not_found": "No shared check has this link. It may have been typed wrongly.",
-      "rate_limited": "Too many checks from your address in the last minute. Wait a moment and try again."
+      "rate_limited": "Too many checks from your address in the last minute. Wait a moment and try again.",
+      "length_required": "The upload must say its size. Send it from a browser form or with a Content-Length header.",
+      "bad_form": "The upload could not be read. Send the listing text as text and the pictures as image files.",
+      "too_many_images": "A reading takes at most {max} images.",
+      "image_too_large": "Each image must be {max_mb} MB or smaller.",
+      "image_type": "Nyata reads these image types: {allowed}.",
+      "empty_listing": "Paste the listing text or add at least one screenshot.",
+      "listing_too_long": "The listing text is longer than {max} characters. Paste the title and the specification part."
     }
   },
   "share": {
@@ -227,7 +234,7 @@
     "shared_missing": "This shared check does not exist. Start a new one below.",
     "judges_heading": "Judge's path",
     "judges_steps": [
-      "Press Check this listing on the first example.",
+      "Press Read this listing on the first example, look at what was read, then press Check these values.",
       "Open Show the math on the Impossible verdict: formula, numbers, limit and its source.",
       "Change one number in the form and check again, or make a share link."
     ],
@@ -246,5 +253,71 @@
     "day": "Daytime",
     "night": "Night-time",
     "none": "Not stated"
+  },
+  "read": {
+    "paste_heading": "Read your own listing",
+    "paste_label": "Listing text",
+    "paste_placeholder": "Paste the title and description from the shop page",
+    "images_button": "Add screenshots",
+    "images_hint": "Up to {max} images, {mb} MB each. They are read once and not kept.",
+    "remove_image": "Remove {name}",
+    "run": "Read this listing",
+    "trace_label": "What Nyata did",
+    "stage": {
+      "reason": {
+        "name": "Reason",
+        "waiting": "Waits for a listing",
+        "running": "Reading the listing into claims",
+        "done": "Read {n} values, each tied to the words or picture it came from",
+        "empty": "Found no values it could check"
+      },
+      "connect": {
+        "name": "Connect",
+        "waiting": "Waits for you to confirm the values",
+        "running": "Matching the values to sourced limits",
+        "done": "Matched against {n} limits, each with its source"
+      },
+      "act": {
+        "name": "Act",
+        "waiting": "Runs once the values are confirmed",
+        "running": "Running the physics rules",
+        "done": "{n} rules ran. Code decides, not the model"
+      },
+      "prove": {
+        "name": "Prove",
+        "waiting": "Shows the working and its sources",
+        "running": "Wording the verdict",
+        "model": "Wording checked: every number traces to a rule",
+        "template": "Fixed wording, built from the rules"
+      }
+    },
+    "confirm_heading": "Check what was read",
+    "confirm_hint": "Correct any value the listing does not state, or remove it. The rules only see what you confirm.",
+    "evidence_quote": "Listing says",
+    "evidence_image": "From picture {n}",
+    "evidence_assumption": "Assumed",
+    "remove_claim": "Remove {label}",
+    "confirm_run": "Check these values",
+    "none_found": "Nothing Nyata can check was found. Type the numbers in the form below instead.",
+    "dropped": "{n} more values were left out because the listing does not show them.",
+    "plain_heading": "In plain words",
+    "plain_model": "Written by the model. Every number was checked against the rules.",
+    "plain_template": "Fixed sentences built from the rules.",
+    "reasons": {
+      "no_key": "no model key is set on this server",
+      "budget_daily": "today's spending cap for the demo is reached",
+      "budget_total": "the demo's total spending cap is reached",
+      "rate_limited": "your address has used this hour's readings",
+      "key_rejected": "the model provider refused the key",
+      "provider_busy": "the model provider is busy",
+      "provider_error": "the model provider returned an error",
+      "provider_unreachable": "the model provider could not be reached",
+      "refused": "the model declined to read this listing",
+      "no_tool_call": "the model returned no reading"
+    },
+    "banner": {
+      "replay": "Live reading is off: {why}. This is a recorded reading of the same listing.",
+      "unavailable": "Live reading is off: {why}, and this listing has no recording. Type its numbers in the form below."
+    }
   }
 }

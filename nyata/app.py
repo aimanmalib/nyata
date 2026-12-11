@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from nyata import __version__, config, netguard, pages
+from nyata import __version__, config, netguard, pages, reading
 from nyata.api import router as api_router
 from nyata.locale import pick_locale, text
 
@@ -19,6 +19,7 @@ app = FastAPI(title="Nyata", version=__version__, docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 pages.templates = Jinja2Templates(directory=HERE / "templates")
 app.include_router(api_router)
+app.include_router(reading.router)
 app.include_router(pages.router)
 limiter = netguard.from_config()
 

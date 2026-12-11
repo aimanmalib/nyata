@@ -128,7 +128,14 @@
       "bad_text": "{field} perlukan perkataan pendek, sehingga {max} aksara.",
       "empty": "Belum ada nilai untuk dikongsi.",
       "share_not_found": "Tiada semakan dikongsi dengan pautan ini. Mungkin pautan tersalah taip.",
-      "rate_limited": "Terlalu banyak semakan dari alamat anda dalam seminit tadi. Tunggu sebentar dan cuba lagi."
+      "rate_limited": "Terlalu banyak semakan dari alamat anda dalam seminit tadi. Tunggu sebentar dan cuba lagi.",
+      "length_required": "Muat naik mesti menyatakan saiznya. Hantar dari borang pelayar atau dengan pengepala Content-Length.",
+      "bad_form": "Muat naik tidak dapat dibaca. Hantar teks iklan sebagai teks dan gambar sebagai fail imej.",
+      "too_many_images": "Satu bacaan menerima paling banyak {max} imej.",
+      "image_too_large": "Setiap imej mesti {max_mb} MB atau lebih kecil.",
+      "image_type": "Nyata membaca jenis imej ini: {allowed}.",
+      "empty_listing": "Tampal teks iklan atau tambah sekurang-kurangnya satu tangkapan skrin.",
+      "listing_too_long": "Teks iklan melebihi {max} aksara. Tampal tajuk dan bahagian spesifikasi sahaja."
     }
   },
   "share": {
@@ -227,7 +234,7 @@
     "shared_missing": "Semakan kongsi ini tidak wujud. Mulakan yang baharu di bawah.",
     "judges_heading": "Laluan juri",
     "judges_steps": [
-      "Tekan Semak iklan ini pada contoh pertama.",
+      "Tekan Baca iklan ini pada contoh pertama, lihat apa yang dibaca, kemudian tekan Semak nilai ini.",
       "Buka Tunjuk kiraan pada keputusan Mustahil: formula, nombor, had dan sumbernya.",
       "Ubah satu nombor dalam borang dan semak semula, atau buat pautan kongsi."
     ],
@@ -246,5 +253,71 @@
     "day": "Siang",
     "night": "Malam",
     "none": "Tidak dinyatakan"
+  },
+  "read": {
+    "paste_heading": "Baca iklan anda sendiri",
+    "paste_label": "Teks iklan",
+    "paste_placeholder": "Tampal tajuk dan keterangan dari halaman kedai",
+    "images_button": "Tambah tangkapan skrin",
+    "images_hint": "Sehingga {max} imej, {mb} MB setiap satu. Dibaca sekali dan tidak disimpan.",
+    "remove_image": "Buang {name}",
+    "run": "Baca iklan ini",
+    "trace_label": "Apa yang Nyata buat",
+    "stage": {
+      "reason": {
+        "name": "Reason",
+        "waiting": "Menunggu iklan",
+        "running": "Membaca iklan menjadi dakwaan",
+        "done": "{n} nilai dibaca, setiap satu terikat pada perkataan atau gambar asalnya",
+        "empty": "Tiada nilai yang boleh disemak ditemui"
+      },
+      "connect": {
+        "name": "Connect",
+        "waiting": "Menunggu anda mengesahkan nilai",
+        "running": "Memadankan nilai dengan had bersumber",
+        "done": "Dipadan dengan {n} had, setiap satu dengan sumbernya"
+      },
+      "act": {
+        "name": "Act",
+        "waiting": "Berjalan selepas nilai disahkan",
+        "running": "Menjalankan peraturan fizik",
+        "done": "{n} peraturan dijalankan. Kod yang memutuskan, bukan model"
+      },
+      "prove": {
+        "name": "Prove",
+        "waiting": "Menunjukkan kiraan dan sumbernya",
+        "running": "Menulis keputusan dalam ayat",
+        "model": "Ayat disemak: setiap nombor berasal dari peraturan",
+        "template": "Ayat tetap, dibina dari peraturan"
+      }
+    },
+    "confirm_heading": "Semak apa yang dibaca",
+    "confirm_hint": "Betulkan nilai yang iklan tidak nyatakan, atau buangnya. Peraturan hanya melihat apa yang anda sahkan.",
+    "evidence_quote": "Iklan berkata",
+    "evidence_image": "Dari gambar {n}",
+    "evidence_assumption": "Andaian",
+    "remove_claim": "Buang {label}",
+    "confirm_run": "Semak nilai ini",
+    "none_found": "Tiada apa yang Nyata boleh semak ditemui. Taip nombornya dalam borang di bawah.",
+    "dropped": "{n} nilai lagi ditinggalkan kerana iklan tidak menunjukkannya.",
+    "plain_heading": "Dalam ayat biasa",
+    "plain_model": "Ditulis oleh model. Setiap nombor disemak dengan peraturan.",
+    "plain_template": "Ayat tetap yang dibina dari peraturan.",
+    "reasons": {
+      "no_key": "tiada kunci model dipasang pada pelayan ini",
+      "budget_daily": "had belanja demo untuk hari ini sudah dicapai",
+      "budget_total": "had belanja keseluruhan demo sudah dicapai",
+      "rate_limited": "alamat anda sudah menggunakan bacaan untuk jam ini",
+      "key_rejected": "penyedia model menolak kunci",
+      "provider_busy": "penyedia model sedang sibuk",
+      "provider_error": "penyedia model memulangkan ralat",
+      "provider_unreachable": "penyedia model tidak dapat dihubungi",
+      "refused": "model enggan membaca iklan ini",
+      "no_tool_call": "model tidak memulangkan bacaan"
+    },
+    "banner": {
+      "replay": "Bacaan langsung dimatikan: {why}. Ini bacaan rakaman bagi iklan yang sama.",
+      "unavailable": "Bacaan langsung dimatikan: {why}, dan iklan ini tiada rakaman. Taip nombornya dalam borang di bawah."
+    }
   }
 }

@@ -58,11 +58,9 @@ def test_controls_cover_each_kind():
 def test_bounds_are_sourced_or_explicitly_missing():
     for name, b in config.bounds().items():
         assert b["kind"] in {"limit", "typical", "tolerance", "assumption"}, name
-        if b["value"] is None:
-            assert b["source_url"] is None and len(b["note"]) > 20, name
-        else:
-            assert isinstance(b["value"], int | float), name
-            assert b["source_url"].startswith("https://"), name
+        assert isinstance(b["value"], int | float), name
+        assert b["source_url"].startswith("https://"), name
+        assert len(b["note"]) > 20, name
         assert len(b["accessed"]) == 10, name
 
 

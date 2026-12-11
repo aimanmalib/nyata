@@ -18,8 +18,8 @@ against a primary or maker source before the engine may use it.
    - `tolerance`: rounding room when comparing two numbers from the same label.
    - `assumption`: a value we must assume (performance ratio, usable depth of discharge). It is shown on the
      card with its label, and the user can change it.
-2. An entry may have `value: null` and `source_url: null`. Its rule then returns Unverifiable with the note as
-   the reason. We do not guess.
+2. A limit without a strong enough source is left out of the file. The rule that needs it then returns
+   Unverifiable and says which limit is missing. We do not guess. The table below lists the limits left out.
 3. Code reads these values and never holds its own copy. Changing a limit is a one-line edit in the JSON file.
 
 ## What changed from the starting values
@@ -34,9 +34,9 @@ against a primary or maker source before the engine may use it.
 | `accessory_socket_max_a` | 10-15 | 20 | Vehicle manuals rate the socket at 15 A or 20 A. We take the higher figure, in the seller's favour. |
 | `ff_max_silicon_module` | 0.86 | 0.86 | Confirmed: the best silicon module fill factor in Version 68 is 86.0%. |
 | `performance_ratio_pwm` | 0.55 | 0.57 | Worked out from the MPPT value and the 19% PWM gap in Victron's white paper. |
-| `lead_acid_continuous_c_rate` | 0.2 | none | No primary source yet. BT-04 on lead-acid without a stated current is Unverifiable. |
-| `battery_wh_per_litre_hard` | (to check) | none | No strong source. BT-03 is first in line to be cut. |
-| `panel_kg_per_m2_min` | from controls | none yet | Measured from the control set once it has 15 panels. |
+| `lead_acid_continuous_c_rate` | 0.2 | left out | No primary source yet. BT-04 on lead-acid without a stated current is Unverifiable. |
+| `battery_wh_per_litre_hard` | (to check) | left out | No strong source. BT-03 is first in line to be cut. |
+| `panel_kg_per_m2_min` | from controls | left out for now | Measured from the control set once it has 15 panels. |
 
 ## Consequences
 

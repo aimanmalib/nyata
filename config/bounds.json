@@ -1,5 +1,5 @@
 {
-  "_note": "Physical limits, tolerances and labelled assumptions used by the rules. Every entry: value, unit, source_url, accessed, note (+ kind: limit | typical | tolerance | assumption). value null = no source strong enough yet; the rule that needs it returns Unverifiable instead of guessing. Edit values here, never in code (ADR 0002).",
+  "_note": "Physical limits, tolerances and labelled assumptions used by the rules. Every entry: value, unit, source_url, accessed, note (+ kind: limit | typical | tolerance | assumption). A limit that is not listed here has no source strong enough yet; the rule that needs it returns Unverifiable instead of guessing (ADR 0002 lists which). Edit values here, never in code.",
   "bounds": {
     "stc_irradiance": {
       "kind": "limit",
@@ -184,30 +184,6 @@
       "source_url": "https://www.batteryuniversity.com/article/bu-216-summary-table-of-lithium-based-batteries",
       "accessed": "2026-12-11",
       "note": "LFP discharge rate 1C (Battery University BU-216). Used only when the listing gives no BMS current; a stated BMS current wins."
-    },
-    "lead_acid_continuous_c_rate": {
-      "kind": "typical",
-      "value": null,
-      "unit": "C",
-      "source_url": null,
-      "accessed": "2026-12-11",
-      "note": "No primary source found yet for a general lead-acid continuous discharge rate (plan starting value 0.2C). Until one is added, BT-04 on lead-acid without a stated current returns Unverifiable."
-    },
-    "battery_wh_per_litre_hard": {
-      "kind": "limit",
-      "value": null,
-      "unit": "Wh/L",
-      "source_url": null,
-      "accessed": "2026-12-11",
-      "note": "BT-03 volumetric density: no limit with a strong enough source yet. The rule returns Unverifiable; it is first in line to be cut (plan section 7)."
-    },
-    "panel_kg_per_m2_min": {
-      "kind": "typical",
-      "value": null,
-      "unit": "kg/m2",
-      "source_url": null,
-      "accessed": "2026-12-11",
-      "note": "PV-04 rigid glass module mass per area: measured from the control set (bench/controls) minus 20% once 15 panels are in; until then PV-04 returns Unverifiable."
     },
     "inverter_efficiency_dc": {
       "kind": "assumption",

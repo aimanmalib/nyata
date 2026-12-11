@@ -12,7 +12,8 @@ def _finding(**kw):
 
 
 def test_five_statuses_exactly():
-    assert {s.value for s in Status} == {"possible", "impossible", "inconsistent", "unsupported", "unverifiable"}
+    assert {s.value for s in Status} == {
+        "possible", "impossible", "inconsistent", "unsupported", "unverifiable"}
 
 
 def test_impossible_needs_a_sourced_bound():

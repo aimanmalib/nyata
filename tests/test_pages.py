@@ -77,9 +77,7 @@ def test_share_page_found_and_missing():
 
 
 def test_client_strings_cannot_close_the_script_tag():
-    assert "</" not in pages.client_strings(
-        {k: {"x": "</script>"} for k in pages.CLIENT_KEYS}
-    )
+    assert "</" not in pages.client_strings({k: {"x": "</script>"} for k in pages.CLIENT_KEYS})
 
 
 def test_share_preview_tags_point_at_an_absolute_image_that_exists():
@@ -91,3 +89,14 @@ def test_share_preview_tags_point_at_an_absolute_image_that_exists():
     assert 'property="og:title"' in page
     r = TestClient(app).get(site["og_image"]["path"])
     assert r.status_code == 200 and len(r.content) <= 300_000
+
+
+def test_page_shows_words_not_python_reprs():
+    client = TestClient(app)
+    for lang in config.site()["locales"]:
+        html = client.get(f"/?lang={lang}").text
+        assert "built-in method" not in html
+        assert " object at 0x" not in html
+        msgs = config.messages(lang)
+        assert msgs["home"]["clear_all"] in html
+        assert msgs["share"]["copy_link"] in html

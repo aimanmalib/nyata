@@ -25,6 +25,14 @@ def test_i18n_locales_have_identical_keys():
     assert all(ks == key_sets[0] for ks in key_sets)
 
 
+def test_no_i18n_key_shadows_a_dict_method():
+    # Jinja reads t.share.copy as dict.copy, so a key named like a dict method
+    # prints "<built-in method ...>" on the page instead of the text.
+    for loc in config.site()["locales"]:
+        clash = {k for k in _keys(config.load(f"i18n/{loc}")) if k.split(".")[-1] in dir(dict)}
+        assert not clash, clash
+
+
 def test_unknown_locale_falls_back_to_default():
     assert config.messages("xx") == config.messages(config.site()["default_locale"])
 
@@ -52,4 +60,9 @@ def test_every_live_bound_is_read_as_a_sourced_limit():
 
 def test_five_statuses_present():
     assert set(config.messages("en")["status"]) == {
-        "possible", "impossible", "inconsistent", "unsupported", "unverifiable"}
+        "possible",
+        "impossible",
+        "inconsistent",
+        "unsupported",
+        "unverifiable",
+    }

@@ -141,7 +141,7 @@
   },
   "share": {
     "label": "Share this check",
-    "copy": "Copy link",
+    "copy_link": "Copy link",
     "copied": "Link copied",
     "privacy": "A shared link keeps only the numbers you checked. Listing text and images are never stored.",
     "opened": "You are looking at a shared check. Change any number to run it again."
@@ -217,7 +217,7 @@
     "manual_heading": "Type the numbers yourself",
     "manual_hint": "Fill in only what the listing states. Empty boxes are skipped.",
     "run_manual": "Check these numbers",
-    "clear": "Clear all",
+    "clear_all": "Clear all",
     "result_heading": "Verdict",
     "result_empty": "Pick a listing or type its numbers. Each claim gets its verdict here, with the working.",
     "checking": "Checking",
@@ -345,7 +345,7 @@
     "heading": "Ask the seller",
     "hint": "Some checks stopped because the listing left a number out. Copy these questions and send them yourself. Nyata never contacts anyone.",
     "language": "Language of the questions",
-    "copy": "Copy questions",
+    "copy_text": "Copy questions",
     "copied": "Copied"
   },
   "country": {

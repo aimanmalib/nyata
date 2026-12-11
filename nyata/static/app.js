@@ -541,7 +541,7 @@ function askPanel(q) {
     pick.append(radio, el("label", { for: id, lang: code }, q.languages[code]));
   }
   show();
-  const copy = el("button", { type: "button", class: "btn btn-line" }, S.ask.copy);
+  const copy = el("button", { type: "button", class: "btn btn-line" }, S.ask.copy_text);
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(text.value);
@@ -550,7 +550,7 @@ function askPanel(q) {
       document.execCommand("copy");
     }
     copy.textContent = S.ask.copied;
-    setTimeout(() => (copy.textContent = S.ask.copy), 2000);
+    setTimeout(() => (copy.textContent = S.ask.copy_text), 2000);
   });
   const head = [el("h3", {}, S.ask.heading), el("p", { class: "hint" }, S.ask.hint)];
   return el("section", { class: "ask" }, ...head, pick, text, el("div", { class: "ask-actions" }, copy));
@@ -585,7 +585,7 @@ $("#share-copy").addEventListener("click", async () => {
     document.execCommand("copy");
   }
   btn.textContent = S.share.copied;
-  setTimeout(() => (btn.textContent = S.share.copy), 2000);
+  setTimeout(() => (btn.textContent = S.share.copy_link), 2000);
 });
 
 // ---------- opened from a share link ----------

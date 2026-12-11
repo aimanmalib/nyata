@@ -141,7 +141,7 @@
   },
   "share": {
     "label": "Kongsi semakan ini",
-    "copy": "Salin pautan",
+    "copy_link": "Salin pautan",
     "copied": "Pautan disalin",
     "privacy": "Pautan kongsi menyimpan nombor yang anda semak sahaja. Teks iklan dan gambar tidak pernah disimpan.",
     "opened": "Ini semakan yang dikongsi. Ubah mana-mana nombor untuk menyemak semula."
@@ -217,7 +217,7 @@
     "manual_heading": "Taip nombornya sendiri",
     "manual_hint": "Isi apa yang iklan nyatakan sahaja. Kotak kosong dilangkau.",
     "run_manual": "Semak nombor ini",
-    "clear": "Kosongkan semua",
+    "clear_all": "Kosongkan semua",
     "result_heading": "Keputusan",
     "result_empty": "Pilih iklan atau taip nombornya. Setiap dakwaan mendapat keputusan di sini, berserta kiraannya.",
     "checking": "Menyemak",
@@ -345,7 +345,7 @@
     "heading": "Tanya penjual",
     "hint": "Beberapa semakan terhenti kerana iklan tidak menyebut satu nombor. Salin soalan ini dan hantar sendiri. Nyata tidak menghubungi sesiapa.",
     "language": "Bahasa soalan",
-    "copy": "Salin soalan",
+    "copy_text": "Salin soalan",
     "copied": "Disalin"
   },
   "country": {

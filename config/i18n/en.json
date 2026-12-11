@@ -2,7 +2,14 @@
   "app": {
     "name": "Nyata",
     "tagline": "Real watts only.",
-    "wip": "Work in progress. Built during Agent Stack 48."
+    "wip": "Work in progress. Built during Agent Stack 48.",
+    "page_title": "Nyata: physics checks for solar kit listings",
+    "description": "Paste an off-grid solar kit listing. Nyata checks each claim against physics limits and local sunlight, and shows the math.",
+    "lead": "Paste an off-grid solar kit listing. Nyata checks each claim against physics limits and the sunlight where you live, then shows the math and the source of every limit.",
+    "statuses_label": "Every claim gets one of five verdicts",
+    "figure_label": "A claimed value sliding past the physical limit of a solar panel",
+    "lang_label": "Language",
+    "home_label": "Nyata home"
   },
   "status": {
     "possible": "Possible",
@@ -10,5 +17,9 @@
     "inconsistent": "Inconsistent",
     "unsupported": "Unsupported",
     "unverifiable": "Unverifiable"
+  },
+  "locale_names": {
+    "en": "EN",
+    "ms": "BM"
   }
 }

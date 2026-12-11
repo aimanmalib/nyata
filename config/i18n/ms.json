@@ -2,7 +2,14 @@
   "app": {
     "name": "Nyata",
     "tagline": "Watt sebenar sahaja.",
-    "wip": "Sedang dibina. Dibina semasa Agent Stack 48."
+    "wip": "Sedang dibina. Dibina semasa Agent Stack 48.",
+    "page_title": "Nyata: semakan fizik untuk iklan set solar",
+    "description": "Tampal iklan set solar off-grid. Nyata menguji setiap dakwaan dengan had fizik dan cahaya matahari tempatan, dan menunjukkan kiraannya.",
+    "lead": "Tampal iklan set solar off-grid. Nyata menguji setiap dakwaan dengan had fizik dan cahaya matahari di tempat anda, kemudian menunjukkan kiraan dan sumber setiap had.",
+    "statuses_label": "Setiap dakwaan menerima satu daripada lima keputusan",
+    "figure_label": "Nilai dakwaan menggelongsor melepasi had fizik panel solar",
+    "lang_label": "Bahasa",
+    "home_label": "Laman utama Nyata"
   },
   "status": {
     "possible": "Mungkin",
@@ -10,5 +17,9 @@
     "inconsistent": "Bercanggah",
     "unsupported": "Tidak disokong",
     "unverifiable": "Tak dapat disahkan"
+  },
+  "locale_names": {
+    "en": "EN",
+    "ms": "BM"
   }
 }

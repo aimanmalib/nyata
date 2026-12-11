@@ -199,5 +199,52 @@
       "hours": "Jam digunakan",
       "period": "Siang atau malam"
     }
+  },
+  "home": {
+    "check_heading": "Semak iklan",
+    "examples_label": "Contoh iklan",
+    "recreated": "Iklan cipta semula. Jenamanya rekaan.",
+    "quote_hint": "Perkataan bertanda ialah nilai yang Nyata baca daripada iklan ini.",
+    "run_example": "Semak iklan ini",
+    "manual_heading": "Taip nombornya sendiri",
+    "manual_hint": "Isi apa yang iklan nyatakan sahaja. Kotak kosong dilangkau.",
+    "run_manual": "Semak nombor ini",
+    "clear": "Kosongkan semua",
+    "result_heading": "Keputusan",
+    "result_empty": "Pilih iklan atau taip nombornya. Setiap dakwaan mendapat keputusan di sini, berserta kiraannya.",
+    "checking": "Menyemak",
+    "checked_count": "{n} semakan dijalankan atas {v} nilai",
+    "network_error": "Nyata tidak dapat dihubungi. Semak sambungan anda dan cuba lagi.",
+    "math": "Tunjuk kiraan",
+    "formula": "Formula",
+    "substitution": "Dengan nombor ini",
+    "limit": "Had",
+    "source": "Sumber had",
+    "ratio": "Dakwaan berbanding had",
+    "inputs": "Nilai yang dipakai",
+    "rule": "Peraturan",
+    "share_button": "Buat pautan kongsi",
+    "shared_missing": "Semakan kongsi ini tidak wujud. Mulakan yang baharu di bawah.",
+    "judges_heading": "Laluan juri",
+    "judges_steps": [
+      "Tekan Semak iklan ini pada contoh pertama.",
+      "Buka Tunjuk kiraan pada keputusan Mustahil: formula, nombor, had dan sumbernya.",
+      "Ubah satu nombor dalam borang dan semak semula, atau buat pautan kongsi."
+    ],
+    "made_during": "Dibina semasa Agent Stack 48.",
+    "api_note": "Semakan yang sama berjalan melalui API JSON di /api/check."
+  },
+  "option": {
+    "lifepo4": "LiFePO4 (litium ferum fosfat)",
+    "lead_acid": "Asid plumbum (AGM, gel, basah)",
+    "nmc": "Litium-ion NMC",
+    "battery_terminals": "Klip bateri",
+    "accessory_socket": "Soket aksesori kereta",
+    "mppt": "MPPT",
+    "pwm": "PWM",
+    "aircond_1hp": "Penghawa dingin, 1 HP",
+    "day": "Siang",
+    "night": "Malam",
+    "none": "Tidak dinyatakan"
   }
 }

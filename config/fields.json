@@ -1,5 +1,5 @@
 {
-  "_note": "Every value a listing can state, by component. The API, share links, the manual form and the MCP tools read this list. kind: number (must be above zero), signed (may be zero or negative) or text. Labels live in config/i18n under field.<component>.<name>.",
+  "_note": "Every value a listing can state, by component. The API, share links, the manual form and the MCP tools read this list. kind: number (must be above zero), signed (may be zero or negative) or text (text fields list the words the rules read as options; labels under option.<word>). Labels live in config/i18n under field.<component>.<name>.",
   "components": {
     "panel": {
       "pmax_w": {"kind": "number", "unit": "W"},
@@ -16,7 +16,7 @@
       "temp_coeff_voc_pct_per_c": {"kind": "signed", "unit": "%/°C"}
     },
     "battery": {
-      "chemistry": {"kind": "text", "unit": ""},
+      "chemistry": {"kind": "text", "unit": "", "options": ["lifepo4", "lead_acid", "nmc"]},
       "nominal_v": {"kind": "number", "unit": "V"},
       "capacity_ah": {"kind": "number", "unit": "Ah"},
       "energy_wh": {"kind": "number", "unit": "Wh"},
@@ -31,10 +31,10 @@
       "continuous_w": {"kind": "number", "unit": "W"},
       "peak_w": {"kind": "number", "unit": "W"},
       "battery_v": {"kind": "number", "unit": "V"},
-      "connection": {"kind": "text", "unit": ""}
+      "connection": {"kind": "text", "unit": "", "options": ["battery_terminals", "accessory_socket"]}
     },
     "controller": {
-      "type": {"kind": "text", "unit": ""},
+      "type": {"kind": "text", "unit": "", "options": ["mppt", "pwm"]},
       "rated_current_a": {"kind": "number", "unit": "A"},
       "battery_v": {"kind": "number", "unit": "V"},
       "max_pv_voc_v": {"kind": "number", "unit": "V"}
@@ -48,10 +48,10 @@
       "daily_yield_wh": {"kind": "number", "unit": "Wh"}
     },
     "usage": {
-      "load": {"kind": "text", "unit": ""},
+      "load": {"kind": "text", "unit": "", "options": ["aircond_1hp"]},
       "load_w": {"kind": "number", "unit": "W"},
       "hours": {"kind": "number", "unit": "h"},
-      "period": {"kind": "text", "unit": ""}
+      "period": {"kind": "text", "unit": "", "options": ["day", "night"]}
     }
   }
 }

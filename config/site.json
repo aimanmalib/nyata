@@ -1,13 +1,28 @@
 {
   "name": "Nyata",
-  "tagline": {"en": "Real watts only.", "ms": "Watt sebenar sahaja."},
+  "tagline": {
+    "en": "Real watts only.",
+    "ms": "Watt sebenar sahaja."
+  },
   "public_url": "https://nyata.sasateguh.com",
-  "locales": ["en", "ms"],
+  "locales": [
+    "en",
+    "ms"
+  ],
   "default_locale": "en",
   "noindex": true,
   "event": {
     "name": "Agent Stack 48",
     "host": "lablab.build",
     "url": "https://lablab.build/ai-hackathons/agent-stack-48-ai-agents-hackathon"
+  },
+  "examples": {
+    "_note": "Recreated listings shown on the home page, in this order. Files live in dir, one JSON per id.",
+    "dir": "bench/seeded",
+    "ids": [
+      "seed-001",
+      "seed-005",
+      "seed-003"
+    ]
   }
 }

@@ -199,5 +199,52 @@
       "hours": "Hours of use",
       "period": "Day or night"
     }
+  },
+  "home": {
+    "check_heading": "Check a listing",
+    "examples_label": "Example listings",
+    "recreated": "Recreated listing. The brand is made up.",
+    "quote_hint": "Marked words are the values Nyata read from this listing.",
+    "run_example": "Check this listing",
+    "manual_heading": "Type the numbers yourself",
+    "manual_hint": "Fill in only what the listing states. Empty boxes are skipped.",
+    "run_manual": "Check these numbers",
+    "clear": "Clear all",
+    "result_heading": "Verdict",
+    "result_empty": "Pick a listing or type its numbers. Each claim gets its verdict here, with the working.",
+    "checking": "Checking",
+    "checked_count": "{n} checks ran on {v} values",
+    "network_error": "Nyata could not be reached. Check your connection and try again.",
+    "math": "Show the math",
+    "formula": "Formula",
+    "substitution": "With these numbers",
+    "limit": "Limit",
+    "source": "Source of the limit",
+    "ratio": "Claim against the limit",
+    "inputs": "Values used",
+    "rule": "Rule",
+    "share_button": "Make a share link",
+    "shared_missing": "This shared check does not exist. Start a new one below.",
+    "judges_heading": "Judge's path",
+    "judges_steps": [
+      "Press Check this listing on the first example.",
+      "Open Show the math on the Impossible verdict: formula, numbers, limit and its source.",
+      "Change one number in the form and check again, or make a share link."
+    ],
+    "made_during": "Built during Agent Stack 48.",
+    "api_note": "The same checks run over a JSON API at /api/check."
+  },
+  "option": {
+    "lifepo4": "LiFePO4 (lithium iron phosphate)",
+    "lead_acid": "Lead-acid (AGM, gel, flooded)",
+    "nmc": "NMC lithium-ion",
+    "battery_terminals": "Battery clamps",
+    "accessory_socket": "Car accessory socket",
+    "mppt": "MPPT",
+    "pwm": "PWM",
+    "aircond_1hp": "Air conditioner, 1 HP",
+    "day": "Daytime",
+    "night": "Night-time",
+    "none": "Not stated"
   }
 }

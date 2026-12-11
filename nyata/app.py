@@ -1,4 +1,4 @@
-"""HTTP entry point. Pages, API and MCP routes are added slice by slice."""
+"""HTTP entry point: pages, the HTTP API, the listing reader and the MCP server."""
 
 from __future__ import annotations
 
@@ -9,13 +9,15 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from nyata import __version__, config, netguard, pages, reading
+from nyata import __version__, config, mcp_server, netguard, pages, reading
 from nyata.api import router as api_router
 from nyata.locale import pick_locale, text
 
 HERE = Path(__file__).resolve().parent
 
-app = FastAPI(title="Nyata", version=__version__, docs_url=None, redoc_url=None)
+app = FastAPI(
+    title="Nyata", version=__version__, docs_url=None, redoc_url=None, lifespan=mcp_server.endpoint.lifespan
+)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 pages.templates = Jinja2Templates(directory=HERE / "templates")
 app.include_router(api_router)
@@ -44,3 +46,7 @@ async def rate_limit(request: Request, call_next):
 @app.get("/healthz")
 def healthz() -> dict[str, str]:
     return {"status": "ok", "name": config.site()["name"], "version": __version__}
+
+
+# Last: the MCP app answers only its own path (config/mcp.json); everything else falls through to 404 there.
+app.mount("/", mcp_server.endpoint)

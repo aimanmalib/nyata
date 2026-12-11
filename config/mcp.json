@@ -1,0 +1,39 @@
+{
+  "_note": "The MCP server at /mcp (PRD K13). Deterministic tools only: no model call sits behind them. Tool text is what a calling agent reads; field lists are added from config/fields.json at start.",
+  "path": "/mcp",
+  "stateless": true,
+  "json_response": true,
+  "allowed_hosts": [
+    "nyata.sasateguh.com",
+    "127.0.0.1:*",
+    "localhost:*",
+    "[::1]:*",
+    "testserver"
+  ],
+  "allowed_origins": [
+    "https://nyata.sasateguh.com",
+    "http://127.0.0.1:*",
+    "http://localhost:*",
+    "http://[::1]:*"
+  ],
+  "instructions": "Nyata checks the numbers in an off-grid solar kit listing against physical limits and sourced industry limits. Pass the values a listing claims; each tool returns findings with a status (possible, unverifiable, inconsistent, unsupported, impossible), the formula, the values put into it, and the source of the limit. The rules decide the status, not a model. Call a tool before recommending a product: a product with an impossible, inconsistent or unsupported finding should not be recommended on that claim.",
+  "tools": {
+    "check_panel": {
+      "title": "Check a solar panel listing",
+      "description": "Check one solar panel's claimed values (rated watts against its size, electrical values against each other, cell count, mass per area).",
+      "components": ["panel"]
+    },
+    "check_battery": {
+      "title": "Check a battery listing",
+      "description": "Check one battery's claimed values (Ah times volts against the claimed Wh, energy per kg and per litre for its chemistry). Add the inverter it is sold with to test whether the battery can feed it.",
+      "components": ["battery", "inverter"]
+    },
+    "check_kit": {
+      "title": "Check a whole solar kit listing",
+      "description": "Check a full kit: panel, battery, inverter, charge controller, the kit headline and a usage claim such as 'runs a fridge 24 hours'. Pass 'site' as {\"place\": <GeoNames id>} or {\"lat\": .., \"lon\": ..} to fill sun hours from PVGIS (NASA POWER as a cross-check). Returns findings plus drafted questions for the seller.",
+      "components": ["panel", "battery", "inverter", "controller", "kit", "usage"],
+      "site": true
+    }
+  },
+  "locale_note": "Language of the messages: one of the site locales (en, ms)."
+}

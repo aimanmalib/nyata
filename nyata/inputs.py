@@ -51,6 +51,13 @@ def _clean(component: str, field: str, raw: Any) -> float | str:
     return int(value) if value.is_integer() else value
 
 
+def clean(component: str, field: str, raw: Any) -> float | str:
+    """One value checked against config/fields.json and config/api.json limits (raises InputError)."""
+    if component not in catalogue():
+        raise InputError("unknown_component", component=component, allowed=", ".join(catalogue()))
+    return _clean(component, field, raw)
+
+
 def parse(body: Any, allowed: tuple[str, ...]) -> Values:
     """Validate a request body {component: {field: value}, claims?: [Claim]} into plain values.
 

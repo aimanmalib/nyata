@@ -84,3 +84,33 @@ def test_home_styled_and_no_sideways_scroll(base_url, engine, device):
             assert r["markWidth"] < 80, r
             assert r["overflow"] <= 0, r
         browser.close()
+
+
+@pytest.mark.parametrize("engine,device", [("chromium", None), ("webkit", "iPhone 13")])
+def test_judge_path_example_math_and_share(base_url, engine, device):
+    """Press the first example, open the math, make a share link and open it: the same verdicts come back."""
+    with sync_api.sync_playwright() as p:
+        browser = _launch(p, engine)
+        ctx = browser.new_context(**p.devices[device]) if device else browser.new_context()
+        page = ctx.new_page()
+        page.goto(f"{base_url}/?lang=en", wait_until="networkidle")
+        page.click(".sheet:not([hidden]) .run-example")
+        page.wait_for_selector(".finding")
+        first = page.locator(".finding").first
+        first.locator("summary").click()
+        assert first.locator(".math dd").count() >= 2
+        statuses = page.locator(".finding .stamp").all_inner_texts()
+        assert len(statuses) == page.locator(".finding").count() > 0
+        page.click("#share-make")
+        page.wait_for_selector("#share-out:not([hidden])")
+        url = page.input_value("#share-url")
+        assert "/s/" in url
+        path = url[url.index("/s/") :]
+        page.goto(base_url + path, wait_until="networkidle")
+        page.wait_for_selector(".finding")
+        assert page.locator(".finding .stamp").all_inner_texts() == statuses
+        assert page.locator("#share-notice").is_visible()
+        assert (
+            page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+        )
+        browser.close()

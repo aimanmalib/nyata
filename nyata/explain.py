@@ -48,12 +48,15 @@ def known_numbers(findings: Iterable[Finding]) -> set[float]:
 
 def _readings(token: str) -> set[float]:
     """Every value a written number can mean: 1,000 = 1000 or 1.0; 1.000 = 1.0 or 1000; 2,5 = 2.5."""
+    return {value for value, _ in _parsed(token)}
+
+
+def _parsed(token: str) -> set[tuple[float, int]]:
+    """Each reading of a written number with the places it writes: 1,000 as 1000 = 0, as 1.0 = 3."""
     token = token.replace("−", "-")
-    seps = [c for c in token if c in ".,"]
-    values: set[float] = set()
-    if not seps:
-        values.add(float(token))
-        return values
+    if not any(c in ".," for c in token):
+        return {(float(token), 0)}
+    out: set[tuple[float, int]] = set()
     for decimal in ".,":
         group = "," if decimal == "." else "."
         parts = token.split(decimal)
@@ -65,26 +68,21 @@ def _readings(token: str) -> set[float]:
             if not all(len(c) == 3 for c in chunks[1:]):
                 continue
             whole = "".join(chunks)
+        frac = parts[1] if len(parts) == 2 else ""
         try:
-            values.add(float(whole + ("." + parts[1] if len(parts) == 2 else "")))
+            out.add((float(whole + ("." + frac if frac else "")), len(frac)))
         except ValueError:
             continue
-    return values
-
-
-def _decimals(token: str) -> list[int]:
-    m = re.search(r"[.,](\d+)$", token)
-    return sorted({0, len(m.group(1))}) if m else [0]
+    return out
 
 
 def number_ok(token: str, known: set[float]) -> bool:
-    """A written number passes when it is a known number (or that number as a percentage), as rounded."""
-    for value in _readings(token):
+    """A known number (or it as a percent), rounded to the places written, must equal the written number."""
+    for value, d in _parsed(token):
         for n in known:
             for scaled in (n, n * 100):
-                for d in _decimals(token):
-                    if abs(round(scaled, d) - value) <= 10 ** (-d) / 2 + 1e-9:
-                        return True
+                if abs(round(scaled, d) - value) <= 1e-9 * max(1.0, abs(value)):
+                    return True
     return False
 
 

@@ -45,6 +45,25 @@ def test_percentages_and_separators_are_readings_of_known_numbers():
     assert not explain.number_ok("21", known)
 
 
+def test_decimal_numbers_compare_at_the_places_written():
+    # K4 regression: a written x.5 used to pass against a whole known number (2.5 vs 3).
+    assert not explain.number_ok("2.5", {3.0})
+    assert not explain.number_ok("209.5", {210.0})
+    assert not explain.number_ok("1.5", {1.0, 2.0})
+    assert explain.number_ok("2.6", {2.64})
+    assert explain.number_ok("26", {0.264})
+    assert explain.number_ok("1,000", {1000.0})
+    assert explain.number_ok("2,6", {2.64})
+
+
+def test_made_up_decimal_sentence_is_rejected(findings):
+    known = explain.known_numbers(findings)
+    fake = next(f"{n - 0.5:g}" for n in sorted(known) if n == int(n) and n > 1 and (n - 0.5) not in known)
+    f = findings[0]
+    reason = explain.check([explain.Sentence(f.rule_id, f"{f.rule_id}: about {fake}.")], findings, 6)
+    assert reason == f"unsupported_number:{f.rule_id}:{fake}"
+
+
 def test_template_uses_config_strings(findings):
     t = explain.template(findings, "ms")
     assert t.source == "template" and all(s.text.startswith(s.rule_id + ": ") for s in t.sentences)

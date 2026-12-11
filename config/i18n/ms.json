@@ -251,6 +251,13 @@
     "mppt": "MPPT",
     "pwm": "PWM",
     "aircond_1hp": "Penghawa dingin, 1 HP",
+    "stand_fan_16in": "Kipas berdiri, 16 inci",
+    "fridge_2door": "Peti sejuk, dua pintu kecil",
+    "tv_32in": "TV LED, 32 inci",
+    "led_bulb_9w": "Mentol LED, 9 W (satu)",
+    "water_pump_125w": "Pam air, 125 W",
+    "rice_cooker_1l": "Periuk nasi, 1 liter (memasak)",
+    "laptop": "Komputer riba",
     "day": "Siang",
     "night": "Malam",
     "none": "Tidak dinyatakan"

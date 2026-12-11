@@ -251,6 +251,13 @@
     "mppt": "MPPT",
     "pwm": "PWM",
     "aircond_1hp": "Air conditioner, 1 HP",
+    "stand_fan_16in": "Stand fan, 16-inch",
+    "fridge_2door": "Fridge, small two-door",
+    "tv_32in": "TV, 32-inch LED",
+    "led_bulb_9w": "LED bulb, 9 W (one)",
+    "water_pump_125w": "Water pump, 125 W",
+    "rice_cooker_1l": "Rice cooker, 1 litre (cooking)",
+    "laptop": "Laptop",
     "day": "Daytime",
     "night": "Night-time",
     "none": "Not stated"

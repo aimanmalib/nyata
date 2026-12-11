@@ -8,6 +8,62 @@
       "source_url": "https://www.carrier.com/commercial/en/my/media/Residential%20Catalog_tcm177-176268.pdf",
       "accessed": "2026-12-11",
       "note": "1 HP (9,000 Btu/h) split air conditioner. Carrier Malaysia catalogue (Feb 2023): inverter 42KHA009N8VS rated input 745 W, range 320-885 W; non-inverter 42KHA009N8FSA 765 W. LG HS-C096W4A2 900 W, Hisense AN09CBG 830 W. The inverter unit's minimum, 320 W, is used so the shortfall is never overstated. Inverter compressors soft-start; no sourced surge factor yet."
+    },
+    "stand_fan_16in": {
+      "watts": 33,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://www.khindmanufacturing.com/fans/stand-fan/16-inch/sf1639",
+      "accessed": "2026-12-11",
+      "note": "16-inch stand fan. Khind SF1639: low 33 W, high 57 W. Khind SF1663 (https://www.khindmanufacturing.com/fans/stand-fan/16-inch/sf1663): low 35 W, high 50 W. The lowest running input, 33 W on low speed, is used so the need is never overstated."
+    },
+    "fridge_2door": {
+      "watts": 41,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://www.lg.com/th/refrigerators/2-door-refrigerator/gn-b202sqif/",
+      "accessed": "2026-12-11",
+      "note": "Small two-door fridge, as a daily average: annual energy / 8,760 h, so compressor on/off cycling is already inside the figure (duty cycle 1.0 over the hours stated). LG GN-B202SQIF (187 L, inverter): 362 kWh/year = 41.3 W. Sharp 271 L two-door (https://cs.sharp.co.jp/faq/qa?qid=156725): 435 kWh/year = 49.7 W. The lower, 41 W, is used. Compressor start-up surge not sourced yet."
+    },
+    "tv_32in": {
+      "watts": 24,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://www.lg.com/us/business/download/resources/BT00001837/SPEC_LV760M_091726_C-PR.pdf",
+      "accessed": "2026-12-11",
+      "note": "32-inch LED TV, on-mode power. LG 32LV760M: 24 W typical (ENERGY STAR basis). LG 32LQ630B6LA EU product information sheet: 26.1 W SDR. Samsung UA32T5300 (https://www.samsung.com/nz/tvs/full-hd-tv/t5300-32-inch-full-hd-smart-tv-ua32t5300asxnz/): 31 W typical. The lowest, 24 W, is used."
+    },
+    "led_bulb_9w": {
+      "watts": 9,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://www.signify.com/api/assets/v1/file/Signify/content/929002037912_EU.en_AA.PROF.FP/LEDBulb_9W_E27_4000K_W_1PF_40_BR.pdf",
+      "accessed": "2026-12-11",
+      "note": "One E27 LED bulb of about 800-950 lm. Philips LEDBulb 9W E27 (806 lm): 9 W. Panasonic LDACL09WG1A7 (https://panasonic.net/electricworks/lighting/en_ph/products/pspec.php?id=G00026495, 950 lm): 9 W. Both 9 W. The figure is for ONE bulb; for several bulbs give the total watts instead."
+    },
+    "water_pump_125w": {
+      "watts": 125,
+      "duty_cycle": 1.0,
+      "surge_factor": 2.9,
+      "source_url": "https://www.panasonic.com/my/consumer/home-appliance/water-pump/water-pump/a-130jack.html",
+      "accessed": "2026-12-11",
+      "note": "Small household water pump. Panasonic A-130JACK (automatic) and GP-129JXK (https://www.panasonic.com/my/consumer/home-appliance/water-pump/water-pump/gp-129jxk.html): 125 W rated motor output; electrical input is higher, so 125 W never overstates the need. Hours = hours the pump actually runs. Surge factor from Grundfos JP data booklet (https://api.grundfos.com/literature/Grundfosliterature-6128451.pdf), single-phase jet pumps at 230 V 50 Hz: starting current / rated current = 9.2 A / 3.1 A (JP 3-42) = 2.97, the lowest ratio in the table; rounded down to 2.9."
+    },
+    "rice_cooker_1l": {
+      "watts": 400,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://store.apac.panasonic.com/my/sr-ec10hask.html",
+      "accessed": "2026-12-11",
+      "note": "Rice cooker while cooking. Panasonic SR-EC10HASK (1.0 L): 400 W. Panasonic SR-RX189SSK (https://www.panasonic.com/my/support/product-archives/consumer/kitchen-appliances/rice-cookers-slow-cookers/mechanical-rice-cooker/sr-rx189ssk.specs.html, 1.8 L): 650 W cooking, 47 W keep-warm. The smallest cooking input, 400 W, is used; hours = cooking hours, not keep-warm hours."
+    },
+    "laptop": {
+      "watts": 33,
+      "duty_cycle": 1.0,
+      "surge_factor": null,
+      "source_url": "https://www.asus.com/laptops/for-home/all-series/asus-x415/techspec/",
+      "accessed": "2026-12-11",
+      "note": "Laptop on its charger. The rated adapter is the most the laptop can draw from the wall: ASUS X415MA 33 W; ASUS Vivobook 15 X1504 (https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/) 45 W. The smallest adapter, 33 W, is used. Light use often draws less, so a shortfall against this figure is an upper estimate."
     }
   },
   "aliases": {
@@ -18,6 +74,49 @@
     "aircond 1 hp": "aircond_1hp",
     "penghawa dingin 1hp": "aircond_1hp",
     "ac 1pk": "aircond_1hp",
-    "ac 1 pk": "aircond_1hp"
+    "ac 1 pk": "aircond_1hp",
+    "stand_fan_16in": "stand_fan_16in",
+    "kipas": "stand_fan_16in",
+    "kipas angin": "stand_fan_16in",
+    "kipas berdiri": "stand_fan_16in",
+    "stand fan": "stand_fan_16in",
+    "electric fan": "stand_fan_16in",
+    "standing fan": "stand_fan_16in",
+    "fridge_2door": "fridge_2door",
+    "peti sejuk": "fridge_2door",
+    "peti ais": "fridge_2door",
+    "fridge": "fridge_2door",
+    "refrigerator": "fridge_2door",
+    "kulkas": "fridge_2door",
+    "lemari es": "fridge_2door",
+    "tv_32in": "tv_32in",
+    "tv": "tv_32in",
+    "television": "tv_32in",
+    "televisyen": "tv_32in",
+    "televisi": "tv_32in",
+    "tv 32": "tv_32in",
+    "tv 32 inci": "tv_32in",
+    "tv 32 inch": "tv_32in",
+    "led_bulb_9w": "led_bulb_9w",
+    "lampu led": "led_bulb_9w",
+    "mentol led": "led_bulb_9w",
+    "led bulb": "led_bulb_9w",
+    "led lamp": "led_bulb_9w",
+    "bohlam led": "led_bulb_9w",
+    "water_pump_125w": "water_pump_125w",
+    "pam air": "water_pump_125w",
+    "water pump": "water_pump_125w",
+    "pompa air": "water_pump_125w",
+    "mesin air": "water_pump_125w",
+    "rice_cooker_1l": "rice_cooker_1l",
+    "periuk nasi": "rice_cooker_1l",
+    "rice cooker": "rice_cooker_1l",
+    "penanak nasi": "rice_cooker_1l",
+    "magic com": "rice_cooker_1l",
+    "rice cooker 1l": "rice_cooker_1l",
+    "laptop": "laptop",
+    "komputer riba": "laptop",
+    "notebook": "laptop",
+    "komputer jinjing": "laptop"
   }
 }

@@ -48,7 +48,7 @@
       "daily_yield_wh": {"kind": "number", "unit": "Wh"}
     },
     "usage": {
-      "load": {"kind": "text", "unit": "", "options": ["aircond_1hp"]},
+      "load": {"kind": "text", "unit": "", "options": ["aircond_1hp", "stand_fan_16in", "fridge_2door", "tv_32in", "led_bulb_9w", "water_pump_125w", "rice_cooker_1l", "laptop"]},
       "load_w": {"kind": "number", "unit": "W"},
       "hours": {"kind": "number", "unit": "h"},
       "period": {"kind": "text", "unit": "", "options": ["day", "night"]}

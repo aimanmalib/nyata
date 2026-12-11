@@ -1,0 +1,62 @@
+{
+  "id": "seed-035",
+  "language": "id",
+  "brand": "Mudik",
+  "title": "Inverter mobil Mudik 600W",
+  "text": "Inverter mobil Mudik 600W, 12V ke 220V, daya 600W terus-menerus. Tinggal tancap ke colokan pemantik rokok.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 600,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "600W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 600,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "600W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "plug",
+      "component": "inverter",
+      "field": "connection",
+      "value": "accessory_socket",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "colokan pemantik rokok"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-02",
+      "status": "impossible",
+      "working": "600 W / (12 V x 0.9) = 56 A > 20 A accessory socket",
+      "reason": "above-socket"
+    }
+  ],
+  "label": "recreated listing"
+}

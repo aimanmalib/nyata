@@ -1,0 +1,62 @@
+{
+  "id": "seed-033",
+  "language": "en",
+  "brand": "RoadCharge",
+  "title": "RoadCharge 1000W car inverter",
+  "text": "RoadCharge 1000W car inverter, 12V to 230V. Continuous 1000W. Just plug into the cigarette lighter.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 1000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1000W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 1000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1000W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "plug",
+      "component": "inverter",
+      "field": "connection",
+      "value": "accessory_socket",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "cigarette lighter"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-02",
+      "status": "impossible",
+      "working": "1000 W / (12 V x 0.9) = 93 A > 20 A accessory socket",
+      "reason": "above-socket"
+    }
+  ],
+  "label": "recreated listing"
+}

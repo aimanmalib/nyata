@@ -1,0 +1,73 @@
+{
+  "id": "seed-017",
+  "language": "id",
+  "brand": "Lintang",
+  "title": "Lintang panel surya 120W",
+  "text": "Lintang panel surya 120W. Pmax 120W, Vmp 18.0V, Imp 6.67A, Voc 22.0V, Isc 5.45A. Rangka aluminium.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 120,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "120W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.0V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 6.67,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 6.67A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 22.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 22.0V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 5.45,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 5.45A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "working": "Vmp x Imp = 120.1 W vs 120 W; FF = 120 / (22.0 x 5.45) = 1.001",
+      "reason": "voc-isc-label"
+    }
+  ],
+  "label": "recreated listing"
+}

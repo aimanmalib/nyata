@@ -1,0 +1,106 @@
+{
+  "id": "seed-038",
+  "language": "id",
+  "brand": "Pompa Lestari",
+  "title": "Paket PLTS Pompa Lestari",
+  "text": "Paket PLTS Pompa Lestari: 1 x 100W panel, aki 12V 40Ah, inverter 500W. Kuat jalankan pompa air 125W selama 12 jam.",
+  "claims": [
+    {
+      "id": "panels",
+      "component": "kit",
+      "field": "panel_count",
+      "value": 1,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1 x 100W"
+      }
+    },
+    {
+      "id": "panel_w",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 100,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1 x 100W"
+      }
+    },
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lead_acid",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "aki"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V 40Ah"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 40,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V 40Ah"
+      }
+    },
+    {
+      "id": "use",
+      "component": "usage",
+      "field": "load",
+      "value": "water_pump_125w",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "pompa air 125W"
+      }
+    },
+    {
+      "id": "hours",
+      "component": "usage",
+      "field": "hours",
+      "value": 12,
+      "unit": "h",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12 jam"
+      }
+    },
+    {
+      "id": "psh",
+      "component": "kit",
+      "field": "peak_sun_hours",
+      "value": 4.5,
+      "unit": "h/day",
+      "provenance": {
+        "kind": "assumption",
+        "note": "Surabaya: sun hours a buyer would be shown for this listing's stated town (bench assumption, not quoted)"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "KT-03",
+      "status": "unsupported",
+      "working": "water_pump_125w for 12 h needs more than the usable battery (12 V x 40 Ah x DoD) and the panels give",
+      "reason": "shortfall"
+    }
+  ],
+  "label": "recreated listing"
+}

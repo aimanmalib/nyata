@@ -1,0 +1,62 @@
+{
+  "id": "seed-008",
+  "language": "id",
+  "brand": "Surya Kencana",
+  "title": "Panel Surya Kencana 600W monocrystalline ukuran 1200 x 700 mm",
+  "text": "Panel Surya Kencana 600W monocrystalline ukuran 1200 x 700 mm. Tegangan kerja 36V. Garansi 10 tahun.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 600,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "600W"
+      }
+    },
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 1200,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1200 x 700"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 700,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1200 x 700"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 36,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "36V"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-01",
+      "status": "impossible",
+      "working": "eta = 600 W / (0.840 m2 x 1000 W/m2) = 0.714 > 0.337 single-junction limit",
+      "reason": "above-single-junction"
+    }
+  ],
+  "label": "recreated listing"
+}

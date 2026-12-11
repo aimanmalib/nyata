@@ -1,0 +1,73 @@
+{
+  "id": "seed-019",
+  "language": "ms",
+  "brand": "Seri Mentari",
+  "title": "Panel Seri Mentari 100W",
+  "text": "Panel Seri Mentari 100W, saiz 700 x 510 mm, 32 sel separuh 166 x 83 mm. Ringan dan mudah dipasang.",
+  "claims": [
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 700,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "700 x 510"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 510,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "700 x 510"
+      }
+    },
+    {
+      "id": "cells",
+      "component": "panel",
+      "field": "cells",
+      "value": 32,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "32 "
+      }
+    },
+    {
+      "id": "cell_l",
+      "component": "panel",
+      "field": "cell_length_mm",
+      "value": 166,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "166 x 83"
+      }
+    },
+    {
+      "id": "cell_w",
+      "component": "panel",
+      "field": "cell_width_mm",
+      "value": 83,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "166 x 83"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-03",
+      "status": "inconsistent",
+      "working": "32 x 166 x 83 mm = 0.441 m2 > panel 0.357 m2",
+      "reason": "cells-exceed-panel"
+    }
+  ],
+  "label": "recreated listing"
+}

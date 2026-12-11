@@ -1,0 +1,95 @@
+{
+  "id": "seed-039",
+  "language": "en",
+  "brand": "Tidewater",
+  "title": "Tidewater MPPT 40A charge controller",
+  "text": "Tidewater MPPT 40A charge controller, max PV input 100V. Supplied with 3 x 400W panels wired in series (Voc 45.6V each).",
+  "claims": [
+    {
+      "id": "type",
+      "component": "controller",
+      "field": "type",
+      "value": "mppt",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "MPPT"
+      }
+    },
+    {
+      "id": "amps",
+      "component": "controller",
+      "field": "rated_current_a",
+      "value": 40,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "40A"
+      }
+    },
+    {
+      "id": "vmax",
+      "component": "controller",
+      "field": "max_pv_voc_v",
+      "value": 100,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "100V"
+      }
+    },
+    {
+      "id": "panels",
+      "component": "kit",
+      "field": "panel_count",
+      "value": 3,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "3 x 400W"
+      }
+    },
+    {
+      "id": "series",
+      "component": "kit",
+      "field": "series_count",
+      "value": 3,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "3 x 400W"
+      }
+    },
+    {
+      "id": "panel_w",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 400,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "3 x 400W"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 45.6,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 45.6V"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "CC-02",
+      "status": "inconsistent",
+      "working": "45.6 V x 3 in series = 136.8 V at 25 C > controller maximum 100 V",
+      "reason": "voc-above-max"
+    }
+  ],
+  "label": "recreated listing"
+}

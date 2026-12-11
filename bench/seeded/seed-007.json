@@ -1,0 +1,62 @@
+{
+  "id": "seed-007",
+  "language": "ms",
+  "brand": "Teraju Solar",
+  "title": "Panel Solar Teraju 250W mono",
+  "text": "Panel Solar Teraju 250W mono, saiz kecil 800 x 540 mm sahaja! Voltan kerja 18V. Sesuai untuk bot dan dusun.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 250,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "250W"
+      }
+    },
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 800,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "800 x 540"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 540,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "800 x 540"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "18V"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-01",
+      "status": "impossible",
+      "working": "eta = 250 W / (0.432 m2 x 1000 W/m2) = 0.579 > 0.337 single-junction limit",
+      "reason": "above-single-junction"
+    }
+  ],
+  "label": "recreated listing"
+}

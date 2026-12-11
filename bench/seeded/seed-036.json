@@ -1,0 +1,106 @@
+{
+  "id": "seed-036",
+  "language": "en",
+  "brand": "HomeSun Starter",
+  "title": "HomeSun Starter solar set",
+  "text": "HomeSun Starter solar set: 2 x 150W panels, 12V 100Ah lead acid battery, 1500W inverter. Runs a 1HP air conditioner for 10 hours a night.",
+  "claims": [
+    {
+      "id": "panels",
+      "component": "kit",
+      "field": "panel_count",
+      "value": 2,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 x 150W"
+      }
+    },
+    {
+      "id": "panel_w",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 150,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 x 150W"
+      }
+    },
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lead_acid",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "lead acid"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V 100Ah"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 100,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V 100Ah"
+      }
+    },
+    {
+      "id": "use",
+      "component": "usage",
+      "field": "load",
+      "value": "aircond_1hp",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1HP air conditioner"
+      }
+    },
+    {
+      "id": "hours",
+      "component": "usage",
+      "field": "hours",
+      "value": 10,
+      "unit": "h",
+      "provenance": {
+        "kind": "quote",
+        "quote": "10 hours"
+      }
+    },
+    {
+      "id": "psh",
+      "component": "kit",
+      "field": "peak_sun_hours",
+      "value": 4.6,
+      "unit": "h/day",
+      "provenance": {
+        "kind": "assumption",
+        "note": "Johor Bahru: sun hours a buyer would be shown for this listing's stated town (bench assumption, not quoted)"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "KT-03",
+      "status": "unsupported",
+      "working": "aircond_1hp for 10 h needs more than the usable battery (12 V x 100 Ah x DoD) and the panels give",
+      "reason": "shortfall"
+    }
+  ],
+  "label": "recreated listing"
+}

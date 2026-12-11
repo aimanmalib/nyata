@@ -1,0 +1,73 @@
+{
+  "id": "seed-015",
+  "language": "en",
+  "brand": "Kirana",
+  "title": "Kirana 160W mono panel",
+  "text": "Kirana 160W mono panel. Pmax 160W, Vmp 18.6V, Imp 8.6A, Voc 22.4V, Isc 7.14A. Junction box IP68.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 160,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "160W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.6,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.6V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 8.6,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 8.6A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 22.4,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 22.4V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 7.14,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 7.14A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "working": "Vmp x Imp = 160.0 W vs 160 W; FF = 160 / (22.4 x 7.14) = 1.000",
+      "reason": "voc-isc-label"
+    }
+  ],
+  "label": "recreated listing"
+}

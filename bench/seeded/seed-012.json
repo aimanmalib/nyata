@@ -1,0 +1,73 @@
+{
+  "id": "seed-012",
+  "language": "en",
+  "brand": "Ombak Energy",
+  "title": "Ombak Energy 200W rigid panel",
+  "text": "Ombak Energy 200W rigid panel. Pmax 200W, Vmp 18.0V, Imp 9.0A, Voc 22.0V, Isc 11.0A. 25-year output warranty.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 200,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "200W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.0V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 9.0,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 9.0A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 22.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 22.0V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 11.0,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 11.0A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "working": "Vmp x Imp = 162.0 W vs 200 W; FF = 200 / (22.0 x 11.0) = 0.826",
+      "reason": "vmp-imp-mismatch"
+    }
+  ],
+  "label": "recreated listing"
+}

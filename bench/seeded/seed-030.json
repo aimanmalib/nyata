@@ -1,0 +1,62 @@
+{
+  "id": "seed-030",
+  "language": "en",
+  "brand": "Stratus",
+  "title": "Stratus 5000W pure sine inverter 24V",
+  "text": "Stratus 5000W pure sine inverter 24V. Continuous 2500W, peak 5000W surge. LCD display.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 5000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "5000W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 2500,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2500W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 24,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "24V"
+      }
+    },
+    {
+      "id": "peak",
+      "component": "inverter",
+      "field": "peak_w",
+      "value": 5000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "5000W "
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-01",
+      "status": "inconsistent",
+      "working": "headline 5000 W = peak 5000 W; continuous 2500 W",
+      "reason": "peak-as-rated"
+    }
+  ],
+  "label": "recreated listing"
+}

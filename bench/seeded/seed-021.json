@@ -1,0 +1,62 @@
+{
+  "id": "seed-021",
+  "language": "en",
+  "brand": "Voltara",
+  "title": "Voltara LiFePO4 battery 12V 100Ah",
+  "text": "Voltara LiFePO4 battery 12V 100Ah, a full 2000Wh of storage. 4000 cycles, built-in BMS.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lifepo4",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "LiFePO4"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 100,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "100Ah"
+      }
+    },
+    {
+      "id": "wh",
+      "component": "battery",
+      "field": "energy_wh",
+      "value": 2000,
+      "unit": "Wh",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2000Wh"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-01",
+      "status": "inconsistent",
+      "working": "12 V x 100 Ah = 1200 Wh; stated 2000 Wh (gap > 5% for any pack voltage)",
+      "reason": "wh-not-v-times-ah"
+    }
+  ],
+  "label": "recreated listing"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "seed-018",
+  "language": "en",
+  "brand": "Halcyon Ridge",
+  "title": "Halcyon Ridge 200W panel",
+  "text": "Halcyon Ridge 200W panel, 1200 x 540 x 30 mm, 36 full-size 182 x 182 mm cells for maximum output.",
+  "claims": [
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 1200,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1200 x 540"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 540,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1200 x 540"
+      }
+    },
+    {
+      "id": "cells",
+      "component": "panel",
+      "field": "cells",
+      "value": 36,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "36 "
+      }
+    },
+    {
+      "id": "cell_l",
+      "component": "panel",
+      "field": "cell_length_mm",
+      "value": 182,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "182 x 182"
+      }
+    },
+    {
+      "id": "cell_w",
+      "component": "panel",
+      "field": "cell_width_mm",
+      "value": 182,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "182 x 182"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-03",
+      "status": "inconsistent",
+      "working": "36 x 182 x 182 mm = 1.192 m2 > panel 0.648 m2",
+      "reason": "cells-exceed-panel"
+    }
+  ],
+  "label": "recreated listing"
+}

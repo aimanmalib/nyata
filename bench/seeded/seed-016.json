@@ -1,0 +1,73 @@
+{
+  "id": "seed-016",
+  "language": "ms",
+  "brand": "Cahaya Desa",
+  "title": "Cahaya Desa panel 100W",
+  "text": "Cahaya Desa panel 100W. Pmax 100W, Vmp 17.8V, Imp 5.62A, Voc 21.5V, Isc 4.65A. Siap kabel MC4.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 100,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "100W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 17.8,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 17.8V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 5.62,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 5.62A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 21.5,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 21.5V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 4.65,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 4.65A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "working": "Vmp x Imp = 100.0 W vs 100 W; FF = 100 / (21.5 x 4.65) = 1.000",
+      "reason": "voc-isc-label"
+    }
+  ],
+  "label": "recreated listing"
+}

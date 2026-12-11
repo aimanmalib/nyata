@@ -1,0 +1,72 @@
+{
+  "id": "seed-009",
+  "language": "en",
+  "brand": "Pelita Green",
+  "title": "Pelita Green 100W 12V mono panel",
+  "text": "Pelita Green 100W 12V mono panel. Pmax 100W, Vmp 18.2V, Imp 5.49A, Voc 21.8V, Isc 5.84A. Aluminium frame.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 100,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "100W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.2,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.2V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 5.49,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 5.49A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 21.8,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 21.8V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 5.84,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 5.84A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "possible",
+      "working": "Vmp x Imp = 99.9 W vs 100 W; FF = 100 / (21.8 x 5.84) = 0.785 (0.70..0.86, within 5%)"
+    }
+  ],
+  "label": "recreated listing"
+}

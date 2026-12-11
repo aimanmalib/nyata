@@ -1,0 +1,95 @@
+{
+  "id": "seed-041",
+  "language": "id",
+  "brand": "Sinar Tani",
+  "title": "Solar charge controller MPPT Sinar Tani 60A",
+  "text": "Solar charge controller MPPT Sinar Tani 60A, input PV maks 150V. Paket 4 x 450W panel dirangkai seri, Voc 49.5V.",
+  "claims": [
+    {
+      "id": "type",
+      "component": "controller",
+      "field": "type",
+      "value": "mppt",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "MPPT"
+      }
+    },
+    {
+      "id": "amps",
+      "component": "controller",
+      "field": "rated_current_a",
+      "value": 60,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "60A"
+      }
+    },
+    {
+      "id": "vmax",
+      "component": "controller",
+      "field": "max_pv_voc_v",
+      "value": 150,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "150V"
+      }
+    },
+    {
+      "id": "panels",
+      "component": "kit",
+      "field": "panel_count",
+      "value": 4,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "4 x 450W"
+      }
+    },
+    {
+      "id": "series",
+      "component": "kit",
+      "field": "series_count",
+      "value": 4,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "4 x 450W"
+      }
+    },
+    {
+      "id": "panel_w",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 450,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "4 x 450W"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 49.5,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 49.5V"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "CC-02",
+      "status": "inconsistent",
+      "working": "49.5 V x 4 in series = 198.0 V at 25 C > controller maximum 150 V",
+      "reason": "voc-above-max"
+    }
+  ],
+  "label": "recreated listing"
+}

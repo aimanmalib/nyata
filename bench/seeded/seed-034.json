@@ -1,0 +1,62 @@
+{
+  "id": "seed-034",
+  "language": "ms",
+  "brand": "Kembara",
+  "title": "Inverter kereta Kembara 800W",
+  "text": "Inverter kereta Kembara 800W, 12V ke 240V. Kuasa 800W berterusan. Cucuk terus ke soket pemetik api kereta.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 800,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "800W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 800,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "800W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "plug",
+      "component": "inverter",
+      "field": "connection",
+      "value": "accessory_socket",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "soket pemetik api"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-02",
+      "status": "impossible",
+      "working": "800 W / (12 V x 0.9) = 74 A > 20 A accessory socket",
+      "reason": "above-socket"
+    }
+  ],
+  "label": "recreated listing"
+}

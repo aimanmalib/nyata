@@ -1,0 +1,73 @@
+{
+  "id": "seed-013",
+  "language": "ms",
+  "brand": "Bayu Volt",
+  "title": "Bayu Volt 300W panel mono",
+  "text": "Bayu Volt 300W panel mono. Pmax 300W, Vmp 30.0V, Imp 8.0A, Voc 36.5V, Isc 10.2A. Untuk sistem 24V.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 300,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "300W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 30.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 30.0V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 8.0,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 8.0A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 36.5,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 36.5V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 10.2,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 10.2A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "working": "Vmp x Imp = 240.0 W vs 300 W; FF = 300 / (36.5 x 10.2) = 0.806",
+      "reason": "vmp-imp-mismatch"
+    }
+  ],
+  "label": "recreated listing"
+}

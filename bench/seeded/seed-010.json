@@ -1,0 +1,72 @@
+{
+  "id": "seed-010",
+  "language": "ms",
+  "brand": "Arunika",
+  "title": "Panel solar Arunika 150W",
+  "text": "Panel solar Arunika 150W. Pmax 150W, Vmp 18.5V, Imp 8.11A, Voc 22.3V, Isc 8.6A. Kaca tempered, bingkai aluminium.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 150,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "150W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.5,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.5V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 8.11,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 8.11A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 22.3,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 22.3V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 8.6,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 8.6A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "possible",
+      "working": "Vmp x Imp = 150.0 W vs 150 W; FF = 150 / (22.3 x 8.6) = 0.782 (0.70..0.86, within 5%)"
+    }
+  ],
+  "label": "recreated listing"
+}

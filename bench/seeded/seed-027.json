@@ -1,0 +1,62 @@
+{
+  "id": "seed-027",
+  "language": "en",
+  "brand": "IronDeep",
+  "title": "IronDeep AGM deep cycle 12V 100Ah",
+  "text": "IronDeep AGM deep cycle 12V 100Ah, maintenance free and only 6.5kg. Fits under any seat.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lead_acid",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "AGM"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 100,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "100Ah"
+      }
+    },
+    {
+      "id": "kg",
+      "component": "battery",
+      "field": "mass_kg",
+      "value": 6.5,
+      "unit": "kg",
+      "provenance": {
+        "kind": "quote",
+        "quote": "6.5kg"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-02",
+      "status": "impossible",
+      "working": "1200 Wh / 6.5 kg = 185 Wh/kg > lead_acid hard ceiling 170 Wh/kg",
+      "reason": "above-hard"
+    }
+  ],
+  "label": "recreated listing"
+}

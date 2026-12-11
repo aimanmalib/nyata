@@ -1,0 +1,62 @@
+{
+  "id": "seed-032",
+  "language": "id",
+  "brand": "Gelombang Jaya",
+  "title": "Inverter Gelombang Jaya 6000W sinus murni 48V",
+  "text": "Inverter Gelombang Jaya 6000W sinus murni 48V. Daya kontinu 3000W, puncak 6000W saat start.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 6000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "6000W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 3000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "3000W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 48,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "48V"
+      }
+    },
+    {
+      "id": "peak",
+      "component": "inverter",
+      "field": "peak_w",
+      "value": 6000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "6000W "
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-01",
+      "status": "inconsistent",
+      "working": "headline 6000 W = peak 6000 W; continuous 3000 W",
+      "reason": "peak-as-rated"
+    }
+  ],
+  "label": "recreated listing"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "seed-023",
+  "language": "id",
+  "brand": "Aki Andalan",
+  "title": "Baterai Aki Andalan LiFePO4 12V 200Ah kapasitas 4800Wh",
+  "text": "Baterai Aki Andalan LiFePO4 12V 200Ah kapasitas 4800Wh. Untuk PLTS rumah dan perahu.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lifepo4",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "LiFePO4"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 200,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "200Ah"
+      }
+    },
+    {
+      "id": "wh",
+      "component": "battery",
+      "field": "energy_wh",
+      "value": 4800,
+      "unit": "Wh",
+      "provenance": {
+        "kind": "quote",
+        "quote": "4800Wh"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-01",
+      "status": "inconsistent",
+      "working": "12 V x 200 Ah = 2400 Wh; stated 4800 Wh (gap > 5% for any pack voltage)",
+      "reason": "wh-not-v-times-ah"
+    }
+  ],
+  "label": "recreated listing"
+}

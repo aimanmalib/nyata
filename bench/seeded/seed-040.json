@@ -1,0 +1,95 @@
+{
+  "id": "seed-040",
+  "language": "ms",
+  "brand": "Jalur Suria",
+  "title": "Pengawal cas PWM Jalur Suria 30A",
+  "text": "Pengawal cas PWM Jalur Suria 30A, voltan PV maksimum 50V. Pakej dengan 2 x 300W panel bersiri, Voc 44.8V setiap satu.",
+  "claims": [
+    {
+      "id": "type",
+      "component": "controller",
+      "field": "type",
+      "value": "pwm",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "PWM"
+      }
+    },
+    {
+      "id": "amps",
+      "component": "controller",
+      "field": "rated_current_a",
+      "value": 30,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "30A"
+      }
+    },
+    {
+      "id": "vmax",
+      "component": "controller",
+      "field": "max_pv_voc_v",
+      "value": 50,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "50V"
+      }
+    },
+    {
+      "id": "panels",
+      "component": "kit",
+      "field": "panel_count",
+      "value": 2,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 x 300W"
+      }
+    },
+    {
+      "id": "series",
+      "component": "kit",
+      "field": "series_count",
+      "value": 2,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 x 300W"
+      }
+    },
+    {
+      "id": "panel_w",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 300,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 x 300W"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 44.8,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 44.8V"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "CC-02",
+      "status": "inconsistent",
+      "working": "44.8 V x 2 in series = 89.6 V at 25 C > controller maximum 50 V",
+      "reason": "voc-above-max"
+    }
+  ],
+  "label": "recreated listing"
+}

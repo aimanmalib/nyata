@@ -1,0 +1,62 @@
+{
+  "id": "seed-029",
+  "language": "id",
+  "brand": "Aki Kering Prima",
+  "title": "Aki kering Prima 12V 150Ah",
+  "text": "Aki kering Prima 12V 150Ah, deep cycle, berat cuma 8kg. Untuk PLTS dan UPS.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lead_acid",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Aki kering"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 150,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "150Ah"
+      }
+    },
+    {
+      "id": "kg",
+      "component": "battery",
+      "field": "mass_kg",
+      "value": 8,
+      "unit": "kg",
+      "provenance": {
+        "kind": "quote",
+        "quote": "8kg"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-02",
+      "status": "impossible",
+      "working": "1800 Wh / 8 kg = 225 Wh/kg > lead_acid hard ceiling 170 Wh/kg",
+      "reason": "above-hard"
+    }
+  ],
+  "label": "recreated listing"
+}

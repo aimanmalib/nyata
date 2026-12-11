@@ -1,0 +1,62 @@
+{
+  "id": "seed-031",
+  "language": "ms",
+  "brand": "Arus Mantap",
+  "title": "Inverter Arus Mantap 4000W gelombang sinus tulen 12V",
+  "text": "Inverter Arus Mantap 4000W gelombang sinus tulen 12V. Kuasa berterusan 2000W, puncak 4000W ketika mula.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 4000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "4000W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 2000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2000W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "peak",
+      "component": "inverter",
+      "field": "peak_w",
+      "value": 4000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "4000W "
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-01",
+      "status": "inconsistent",
+      "working": "headline 4000 W = peak 4000 W; continuous 2000 W",
+      "reason": "peak-as-rated"
+    }
+  ],
+  "label": "recreated listing"
+}

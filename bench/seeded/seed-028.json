@@ -1,0 +1,62 @@
+{
+  "id": "seed-028",
+  "language": "ms",
+  "brand": "Pusaka Gel",
+  "title": "Bateri gel Pusaka 12V 200Ah",
+  "text": "Bateri gel Pusaka 12V 200Ah, berat 11kg sahaja. Tahan lama untuk sistem solar.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lead_acid",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "gel"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 200,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "200Ah"
+      }
+    },
+    {
+      "id": "kg",
+      "component": "battery",
+      "field": "mass_kg",
+      "value": 11,
+      "unit": "kg",
+      "provenance": {
+        "kind": "quote",
+        "quote": "11kg"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-02",
+      "status": "impossible",
+      "working": "2400 Wh / 11 kg = 218 Wh/kg > lead_acid hard ceiling 170 Wh/kg",
+      "reason": "above-hard"
+    }
+  ],
+  "label": "recreated listing"
+}

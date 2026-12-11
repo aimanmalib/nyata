@@ -1,0 +1,72 @@
+{
+  "id": "seed-011",
+  "language": "id",
+  "brand": "Nusasol",
+  "title": "Nusasol panel surya 50W",
+  "text": "Nusasol panel surya 50W. Pmax 50W, Vmp 18.0V, Imp 2.78A, Voc 21.6V, Isc 2.95A. Cocok untuk lampu kebun.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 50,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "50W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.0V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 2.78,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 2.78A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 21.6,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 21.6V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 2.95,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 2.95A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "possible",
+      "working": "Vmp x Imp = 50.0 W vs 50 W; FF = 50 / (21.6 x 2.95) = 0.785 (0.70..0.86, within 5%)"
+    }
+  ],
+  "label": "recreated listing"
+}

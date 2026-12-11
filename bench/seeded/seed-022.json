@@ -1,0 +1,62 @@
+{
+  "id": "seed-022",
+  "language": "ms",
+  "brand": "Tenaga Jitu",
+  "title": "Bateri Tenaga Jitu LiFePO4 24V 100Ah",
+  "text": "Bateri Tenaga Jitu LiFePO4 24V 100Ah, simpanan 5120Wh. Sesuai untuk rumah kebun.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lifepo4",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "LiFePO4"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 24,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "24V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 100,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "100Ah"
+      }
+    },
+    {
+      "id": "wh",
+      "component": "battery",
+      "field": "energy_wh",
+      "value": 5120,
+      "unit": "Wh",
+      "provenance": {
+        "kind": "quote",
+        "quote": "5120Wh"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-01",
+      "status": "inconsistent",
+      "working": "24 V x 100 Ah = 2400 Wh; stated 5120 Wh (gap > 5% for any pack voltage)",
+      "reason": "wh-not-v-times-ah"
+    }
+  ],
+  "label": "recreated listing"
+}

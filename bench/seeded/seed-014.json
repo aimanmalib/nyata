@@ -1,0 +1,73 @@
+{
+  "id": "seed-014",
+  "language": "id",
+  "brand": "Merbau Power",
+  "title": "Merbau Power panel 150W",
+  "text": "Merbau Power panel 150W. Pmax 150W, Vmp 18.0V, Imp 6.5A, Voc 22.0V, Isc 8.5A. Untuk aki 12V.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 150,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "150W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.0V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 6.5,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 6.5A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 22.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 22.0V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 8.5,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 8.5A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "working": "Vmp x Imp = 117.0 W vs 150 W; FF = 150 / (22.0 x 8.5) = 0.802",
+      "reason": "vmp-imp-mismatch"
+    }
+  ],
+  "label": "recreated listing"
+}

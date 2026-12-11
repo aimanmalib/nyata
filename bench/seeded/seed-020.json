@@ -1,0 +1,73 @@
+{
+  "id": "seed-020",
+  "language": "id",
+  "brand": "Rimba Daya",
+  "title": "Rimba Daya panel 300W",
+  "text": "Rimba Daya panel 300W, dimensi 1300 x 700 mm, 72 sel half-cut 210 x 105 mm teknologi terbaru.",
+  "claims": [
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 1300,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1300 x 700"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 700,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1300 x 700"
+      }
+    },
+    {
+      "id": "cells",
+      "component": "panel",
+      "field": "cells",
+      "value": 72,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "72 "
+      }
+    },
+    {
+      "id": "cell_l",
+      "component": "panel",
+      "field": "cell_length_mm",
+      "value": 210,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "210 x 105"
+      }
+    },
+    {
+      "id": "cell_w",
+      "component": "panel",
+      "field": "cell_width_mm",
+      "value": 105,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "210 x 105"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-03",
+      "status": "inconsistent",
+      "working": "72 x 210 x 105 mm = 1.588 m2 > panel 0.910 m2",
+      "reason": "cells-exceed-panel"
+    }
+  ],
+  "label": "recreated listing"
+}

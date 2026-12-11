@@ -1,0 +1,88 @@
+{
+  "id": "seed-002",
+  "language": "ms",
+  "brand": "Kuasa Teguh",
+  "title": "Bateri LiFePO4 12V 300Ah 3840Wh Kuasa Teguh",
+  "text": "Bateri LiFePO4 12V 300Ah 3840Wh Kuasa Teguh. Ringan, berat hanya 9kg! BMS terbina dalam 200A. Sesuai untuk solar, khemah dan bot. Kitaran 6000 kali.",
+  "claims": [
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lifepo4",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "LiFePO4"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 300,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "300Ah"
+      }
+    },
+    {
+      "id": "wh",
+      "component": "battery",
+      "field": "energy_wh",
+      "value": 3840,
+      "unit": "Wh",
+      "provenance": {
+        "kind": "quote",
+        "quote": "3840Wh"
+      }
+    },
+    {
+      "id": "kg",
+      "component": "battery",
+      "field": "mass_kg",
+      "value": 9,
+      "unit": "kg",
+      "provenance": {
+        "kind": "quote",
+        "quote": "9kg"
+      }
+    },
+    {
+      "id": "bms",
+      "component": "battery",
+      "field": "max_continuous_discharge_a",
+      "value": 200,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "BMS terbina dalam 200A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "BT-01",
+      "status": "possible",
+      "working": "12 V class LFP = 4 cells x 3.2 V = 12.8 V; 12.8 V x 300 Ah = 3840 Wh = stated 3840 Wh (0% gap)"
+    },
+    {
+      "rule_id": "BT-02",
+      "status": "impossible",
+      "working": "3840 Wh / 9 kg = 426.7 Wh/kg > lifepo4_wh_per_kg_hard 240 Wh/kg"
+    }
+  ],
+  "label": "recreated listing"
+}

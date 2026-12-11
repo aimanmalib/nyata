@@ -1,0 +1,99 @@
+{
+  "id": "seed-001",
+  "language": "en",
+  "brand": "SunPeak Lite",
+  "title": "SunPeak Lite 300W Mono Solar Panel 18V",
+  "text": "SunPeak Lite 300W Mono Solar Panel 18V. High efficiency monocrystalline cells. Size: 1000 x 500 x 25 mm. Weight 6.5 kg. Vmp 18V, Imp 16.67A, Voc 21.6V, Isc 17.5A. Perfect for RV, boat and camping.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 300,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "300W"
+      }
+    },
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 1000,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1000 x 500"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 500,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1000 x 500"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 16.67,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 16.67A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 21.6,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 21.6V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 17.5,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 17.5A"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-01",
+      "status": "impossible",
+      "working": "area = 1.000 m x 0.500 m = 0.500 m2; eta = 300 W / (0.500 m2 x 1000 W/m2) = 0.600 > eta_certified_max 0.344 (and > 0.337 single-junction limit)"
+    },
+    {
+      "rule_id": "PV-02",
+      "status": "possible",
+      "working": "Vmp x Imp = 18 x 16.67 = 300.06 W (within 5% of 300 W); FF = 300 / (21.6 x 17.5 = 378.0) = 0.794 <= 0.86"
+    }
+  ],
+  "label": "recreated listing"
+}

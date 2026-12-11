@@ -1,0 +1,100 @@
+{
+  "id": "seed-004",
+  "language": "en",
+  "brand": "Brightfield",
+  "title": "Brightfield 200W Solar Panel Rigid Mono",
+  "text": "Brightfield 200W Solar Panel Rigid Mono. Pmax 200W, Vmp 18.0V, Imp 11.1A, Voc 22.0V, Isc 9.09A. Dimensions 1480 x 670 x 35 mm, 11.5 kg, tempered glass.",
+  "claims": [
+    {
+      "id": "pmax",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 200,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Pmax 200W"
+      }
+    },
+    {
+      "id": "vmp",
+      "component": "panel",
+      "field": "vmp_v",
+      "value": 18.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Vmp 18.0V"
+      }
+    },
+    {
+      "id": "imp",
+      "component": "panel",
+      "field": "imp_a",
+      "value": 11.1,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Imp 11.1A"
+      }
+    },
+    {
+      "id": "voc",
+      "component": "panel",
+      "field": "voc_v",
+      "value": 22.0,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Voc 22.0V"
+      }
+    },
+    {
+      "id": "isc",
+      "component": "panel",
+      "field": "isc_a",
+      "value": 9.09,
+      "unit": "A",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Isc 9.09A"
+      }
+    },
+    {
+      "id": "length",
+      "component": "panel",
+      "field": "length_mm",
+      "value": 1480,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1480 x 670"
+      }
+    },
+    {
+      "id": "width",
+      "component": "panel",
+      "field": "width_mm",
+      "value": 670,
+      "unit": "mm",
+      "provenance": {
+        "kind": "quote",
+        "quote": "1480 x 670"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "PV-01",
+      "status": "possible",
+      "working": "area = 1.480 x 0.670 = 0.9916 m2; eta = 200 / 991.6 = 0.2017 <= eta_commercial_max 0.25"
+    },
+    {
+      "rule_id": "PV-02",
+      "status": "inconsistent",
+      "reason": "voc-isc-label",
+      "working": "FF = 200 / (22.0 x 9.09 = 199.98) = 1.000 >= 0.97: the label multiplied Voc by Isc"
+    }
+  ],
+  "label": "recreated listing"
+}

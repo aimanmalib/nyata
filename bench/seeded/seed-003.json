@@ -1,0 +1,78 @@
+{
+  "id": "seed-003",
+  "language": "id",
+  "brand": "Daya Prima",
+  "title": "Inverter Daya Prima 3000W Gelombang Sinus Murni 12V",
+  "text": "Inverter Daya Prima 3000W Gelombang Sinus Murni 12V ke 220V. Daya kontinu 1500W, puncak 3000W. Cukup colok ke pemantik rokok mobil, langsung jalan untuk kulkas dan rice cooker.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "inverter",
+      "field": "headline_w",
+      "value": 3000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Inverter Daya Prima 3000W"
+      }
+    },
+    {
+      "id": "cont",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 1500,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Daya kontinu 1500W"
+      }
+    },
+    {
+      "id": "peak",
+      "component": "inverter",
+      "field": "peak_w",
+      "value": 3000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "puncak 3000W"
+      }
+    },
+    {
+      "id": "v",
+      "component": "inverter",
+      "field": "battery_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V ke 220V"
+      }
+    },
+    {
+      "id": "plug",
+      "component": "inverter",
+      "field": "connection",
+      "value": "accessory_socket",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "colok ke pemantik rokok"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "IN-01",
+      "status": "inconsistent",
+      "reason": "peak-as-rated",
+      "working": "headline 3000 W = peak 3000 W; continuous rating is 1500 W"
+    },
+    {
+      "rule_id": "IN-02",
+      "status": "impossible",
+      "working": "I = 1500 W / (12 V x 0.9) = 138.9 A at the continuous rating > accessory_socket_max_a 20 A"
+    }
+  ],
+  "label": "recreated listing"
+}

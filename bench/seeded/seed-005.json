@@ -1,0 +1,139 @@
+{
+  "id": "seed-005",
+  "language": "ms",
+  "brand": "Mentari Jaya",
+  "title": "Set Solar Lengkap 2000W Mentari Jaya",
+  "text": "Set Solar Lengkap 2000W Mentari Jaya! Termasuk 2 panel 100W, inverter 2000W, bateri asid plumbum 12V 100Ah dan pengawal. Boleh jalan aircond 1HP 8 jam setiap malam. Pasang sendiri, jimat bil elektrik.",
+  "claims": [
+    {
+      "id": "headline",
+      "component": "kit",
+      "field": "headline_w",
+      "value": 2000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "Set Solar Lengkap 2000W"
+      }
+    },
+    {
+      "id": "panels",
+      "component": "kit",
+      "field": "panel_count",
+      "value": 2,
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 panel 100W"
+      }
+    },
+    {
+      "id": "panel_w",
+      "component": "panel",
+      "field": "pmax_w",
+      "value": 100,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "2 panel 100W"
+      }
+    },
+    {
+      "id": "inv",
+      "component": "inverter",
+      "field": "continuous_w",
+      "value": 2000,
+      "unit": "W",
+      "provenance": {
+        "kind": "quote",
+        "quote": "inverter 2000W"
+      }
+    },
+    {
+      "id": "chem",
+      "component": "battery",
+      "field": "chemistry",
+      "value": "lead_acid",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "asid plumbum"
+      }
+    },
+    {
+      "id": "v",
+      "component": "battery",
+      "field": "nominal_v",
+      "value": 12,
+      "unit": "V",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V 100Ah"
+      }
+    },
+    {
+      "id": "ah",
+      "component": "battery",
+      "field": "capacity_ah",
+      "value": 100,
+      "unit": "Ah",
+      "provenance": {
+        "kind": "quote",
+        "quote": "12V 100Ah"
+      }
+    },
+    {
+      "id": "use",
+      "component": "usage",
+      "field": "load",
+      "value": "aircond_1hp",
+      "unit": "",
+      "provenance": {
+        "kind": "quote",
+        "quote": "aircond 1HP"
+      }
+    },
+    {
+      "id": "hours",
+      "component": "usage",
+      "field": "hours",
+      "value": 8,
+      "unit": "h",
+      "provenance": {
+        "kind": "quote",
+        "quote": "8 jam"
+      }
+    },
+    {
+      "id": "psh",
+      "component": "kit",
+      "field": "peak_sun_hours",
+      "value": 4.8,
+      "unit": "h/day",
+      "provenance": {
+        "kind": "assumption",
+        "note": "Kuala Lumpur, NASA POWER climatology 4.80 kWh/m2/day (plan K11); P5 replaces this with the live lookup"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "rule_id": "KT-05",
+      "status": "inconsistent",
+      "reason": "headline-ambiguity",
+      "working": "headline 2000 W = inverter 2000 W; panels total 2 x 100 W = 200 W (10% of the headline)"
+    },
+    {
+      "rule_id": "BT-04",
+      "status": "unverifiable",
+      "reason": "no-sourced-limit",
+      "working": "I = 2000 W / (12 V x 0.9) = 185.2 A; no BMS current stated and lead_acid_continuous_c_rate has no source yet"
+    },
+    {
+      "rule_id": "KT-03",
+      "status": "unsupported",
+      "working": "daily yield = 200 W x 4.8 h x 0.60 (controller type not stated) = 576 Wh; usable battery = 12 V x 100 Ah x 0.5 = 600 Wh; a 1 HP air conditioner draws hundreds of watts (load figure sourced in config/loads.json at P5), so 8 h needs several thousand Wh: at 500 W it is 4000 Wh, more than 6x the 600 Wh usable"
+    }
+  ],
+  "label": "recreated listing"
+}

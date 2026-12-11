@@ -1,0 +1,28 @@
+{
+  "id": "panel-rec-alpha-pure-r-430",
+  "kind": "panel",
+  "manufacturer": "REC",
+  "model": "REC Alpha Pure-R REC430AA Pure-R",
+  "source": {
+    "url": "https://www.recgroup.com/sites/default/files/2025-01/Web_DS_REC_Alpha_Pure-R_EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "de74dad76ff072c502fd830cb9550b7339d5524a0cb8f629f664f176ed1aebc6",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 430,
+    "vmp_v": 50.5,
+    "imp_a": 8.52,
+    "voc_v": 59.7,
+    "isc_a": 8.91,
+    "length_mm": 1730,
+    "width_mm": 1118,
+    "thickness_mm": 30,
+    "mass_kg": 21.5,
+    "cells": 80,
+    "cell_type": "heterojunction (HJT) half-cut bifacial",
+    "efficiency_pct": 22.3,
+    "temp_coeff_voc_pct_per_c": -0.24
+  },
+  "notes": "Datasheet covers 400-430 W; 430 W STC column used. Unusual layout: 80 half-cut HJT cells all in series gives high voltage / low current (Vmp 50.5 V, Imp 8.52 A) for a ~1.93 m2 module, about 0.75 V Voc per cell. Efficiency 22.3% matches 430/(1.730x1.118)=22.23%."
+}

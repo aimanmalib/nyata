@@ -1,0 +1,18 @@
+{
+  "id": "inverter-samlex-pst-1000-12hd",
+  "kind": "inverter",
+  "manufacturer": "Samlex America",
+  "model": "PST-1000-12HD 1000W Pure Sine Wave Inverter 12 VDC-120 VAC",
+  "source": {
+    "url": "https://samlexamerica.com/wp-content/uploads/2024/04/12001-PST-1000-12HD-Spec-Sheet-0624.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "bf6dcaabfa3687ec07615cf4d2112a81afa89ab7346ba2524e3620ffbf8d42e9",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "battery_v": 12,
+    "continuous_w": 1000,
+    "peak_w": 2000
+  },
+  "notes": "Spec sheet 12001-PST-1000-12HD-0624. Surge 2000 W at PF=1 for <8 ms. Peak efficiency stated only as '> 88%' (lower bound) so efficiency_pct omitted. Max DC input current 160 A; no-load <0.9 A; DC range 10-18 V."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "panel-qcells-q-tron-blk-m-g2-440",
+  "kind": "panel",
+  "manufacturer": "Qcells",
+  "model": "Q.TRON BLK M-G2+ 440",
+  "source": {
+    "url": "https://media.qcells.com/v/1FhTENgd/",
+    "accessed": "2026-12-11",
+    "sha256": "ab070b17b73693366f8bd1d88c7071cb8c529ce34e394fffb2984372bd04e9dc",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 440,
+    "vmp_v": 33.33,
+    "imp_a": 13.2,
+    "voc_v": 39.88,
+    "isc_a": 13.9,
+    "length_mm": 1722,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 21.2,
+    "cells": 108,
+    "cell_type": "n-type Q.ANTUM NEO (TOPCon) monocrystalline",
+    "efficiency_pct": 22.5,
+    "temp_coeff_voc_pct_per_c": -0.24
+  },
+  "notes": "NA datasheet Q.TRON_BLK_M-G2+_series_DCA_420-440_2026-04_Rev02 covers 420-440 W; 440 W power class used. Qcells prints 'MINIMUM PERFORMANCE AT STC' values; efficiency printed as '>= 22.5' (a floor), matches 440/(1.722x1.134)=22.53%. 108 = 6x18 half cells. URL is the Qcells media CDN link (no .pdf suffix) that serves application/pdf."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "battery-litime-l12v300-basic",
+  "kind": "battery",
+  "manufacturer": "LiTime",
+  "model": "12.8V 300Ah LiFePO4 Battery (L12V300-200-BASIC-4-A200)",
+  "source": {
+    "url": "https://litimesolutions.com/cdn/shop/files/L12V300-200-BASIC-4-A200.pdf?v=4127619170552823269",
+    "accessed": "2026-12-11",
+    "sha256": "92c63533f37fc227563cdc591dffbce9d9620efda5b0342ecbb0b9e117bd7085",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "chemistry": "lifepo4",
+    "nominal_v": 12.8,
+    "capacity_ah": 300,
+    "energy_wh": 3840,
+    "mass_kg": 27.16,
+    "length_mm": 522,
+    "width_mm": 237,
+    "height_mm": 218,
+    "max_continuous_discharge_a": 200
+  },
+  "notes": "From LiTime's B2B site (litimesolutions.com). BMS 200 A, so max continuous discharge 200 A (0.67C) and 'Max. Continuous Output Power 2560W' - well below 3840 Wh x 1C. Peak 800 A/1 s. Note the litime.com retail page lists 64.15 lbs and W 9.45 in; datasheet values used."
+}

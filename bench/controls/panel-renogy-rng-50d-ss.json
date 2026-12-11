@@ -1,0 +1,28 @@
+{
+  "id": "panel-renogy-rng-50d-ss",
+  "kind": "panel",
+  "manufacturer": "Renogy",
+  "model": "RNG-50D-SS 50W 12V Monocrystalline Solar Panel",
+  "source": {
+    "url": "https://de.renogy.com/cdn/shop/files/spec-RKIT50DST-DE.pdf?v=3452239146586434018",
+    "accessed": "2026-12-11",
+    "sha256": "a51a9ebcb487e8f96a2174ac0959193559c9e7dbcae1db14c85c352b83ae58e4",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 50,
+    "vmp_v": 18.6,
+    "imp_a": 2.69,
+    "voc_v": 22.3,
+    "isc_a": 2.94,
+    "length_mm": 581,
+    "width_mm": 509,
+    "thickness_mm": 30,
+    "mass_kg": 3.5,
+    "cells": 33,
+    "cell_type": "monocrystalline",
+    "efficiency_pct": 16.9,
+    "temp_coeff_voc_pct_per_c": -0.28
+  },
+  "notes": "German-language Renogy datasheet (file name spec-RKIT50DST-DE, i.e. the panel sheet from the 50 W starter kit page on de.renogy.com); STC values. Decimal commas in the PDF (18,6 V etc.). Isc row mislabelled 'Kurzschlussspannung (Isc)' (short-circuit voltage), value 2,94 A. 33 cells (3x11) of 159x48 mm (cut cells). Efficiency 16.9% matches 50/(0.581x0.509)=16.91%."
+}

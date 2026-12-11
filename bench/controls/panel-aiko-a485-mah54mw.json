@@ -1,0 +1,28 @@
+{
+  "id": "panel-aiko-a485-mah54mw",
+  "kind": "panel",
+  "manufacturer": "AIKO",
+  "model": "Neostar 2P AIKO-A485-MAH54Mw",
+  "source": {
+    "url": "https://aikosolar.com/wp-content/uploads/2025/10/Neostar-2P_188-AIKO-A-MAH54Mw_450-485W_1757x1134x30mm_V4.1_202510_DsDr_EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "cb1bd43c618dc42c115fa5481a04341c373fe1372add0d575eb8baa9f6ada809",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 485,
+    "vmp_v": 34.92,
+    "imp_a": 13.9,
+    "voc_v": 41.36,
+    "isc_a": 14.41,
+    "length_mm": 1757,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 20.6,
+    "cells": 108,
+    "cell_type": "N-Type ABC (all back contact)",
+    "efficiency_pct": 24.3,
+    "temp_coeff_voc_pct_per_c": -0.22
+  },
+  "notes": "Datasheet V4.1_202510 covers 450-485 W; 485 W STC column used (NOCT columns interleaved, ignored). Weight printed '20.6kg +/-3%'. Efficiency 24.3% matches 485/(1.757x1.134)=24.34%, high but genuine for back-contact cells."
+}

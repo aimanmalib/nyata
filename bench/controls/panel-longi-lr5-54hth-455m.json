@@ -1,0 +1,28 @@
+{
+  "id": "panel-longi-lr5-54hth-455m",
+  "kind": "panel",
+  "manufacturer": "LONGi",
+  "model": "Hi-MO X6 Scientist LR5-54HTH-455M",
+  "source": {
+    "url": "https://static.longi.com/L_Gi_LE_PM_T_PMD_059_F131_LR_5_54_HTH_445_455_M_V1_30_30_and_15_Black_Frame_Scientist_V19_EN_pdf_095ff43304.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "b5dc753f5680e6462aedf905ff69ecaf8f807a8e57ea1cf0029d62e6477a896e",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 455,
+    "vmp_v": 33.84,
+    "imp_a": 13.45,
+    "voc_v": 40.13,
+    "isc_a": 14.52,
+    "length_mm": 1722,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 20.8,
+    "cells": 108,
+    "cell_type": "monocrystalline",
+    "efficiency_pct": 23.3,
+    "temp_coeff_voc_pct_per_c": -0.23
+  },
+  "notes": "Datasheet (20230811V19, DG) covers 445-455M; 455M STC column used. Page-2 header reads 'LR5-54HTH 445~450M' although the table and cover say 445~455M (typo). Cell technology (HPBC) is not printed in the extractable text, so cell_type is plain 'monocrystalline'. 108 (6x18) half-cells. Efficiency 23.3% matches 455/(1.722x1.134)=23.30%."
+}

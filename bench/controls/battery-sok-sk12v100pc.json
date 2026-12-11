@@ -1,0 +1,24 @@
+{
+  "id": "battery-sok-sk12v100pc",
+  "kind": "battery",
+  "manufacturer": "SOK Battery",
+  "model": "SK12V100PC 12.8V 100Ah LiFePO4 (plastic case)",
+  "source": {
+    "url": "https://sokbattery.com/media/sparsh/product_attachment/SK12V100PC-document-1.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "4e2dba29702538196927fc20b9aede9b25c2837ebf14197974dc0a239913d092",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "chemistry": "lifepo4",
+    "nominal_v": 12.8,
+    "capacity_ah": 100,
+    "energy_wh": 1280,
+    "mass_kg": 11.2,
+    "length_mm": 260.1,
+    "width_mm": 169.9,
+    "height_mm": 210.1,
+    "max_continuous_discharge_a": 100
+  },
+  "notes": "Dimensions printed only in inches (L x W x H 10.24 x 6.69 x 8.27 in) and weight as 'Approx. 24.7 lbs'; converted to mm/kg. Peak discharge 170 A; prismatic 3.2 V 100 Ah cells. Not the metal-case SK12V100/100H."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "panel-acopower-hy100-12mt",
+  "kind": "panel",
+  "manufacturer": "ACOPOWER",
+  "model": "HY100-12MT 100W N-Type Bifacial Solar Panel",
+  "source": {
+    "url": "https://www.acopower.com/cdn/shop/files/HY100-12MT_datasheet.pdf?v=1773127817",
+    "accessed": "2026-12-11",
+    "sha256": "ba6f198bf7233307b32473a67f4366180b1c8eee2d3d35dc25af7709bdab9e98",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 100,
+    "vmp_v": 17.15,
+    "imp_a": 5.83,
+    "voc_v": 19.37,
+    "isc_a": 6.12,
+    "length_mm": 885,
+    "width_mm": 579,
+    "thickness_mm": 35,
+    "cells": 27,
+    "cell_type": "N-Type TOPCon monocrystalline",
+    "temp_coeff_voc_pct_per_c": -0.26
+  },
+  "notes": "Single-model sheet, STC. Only 27 cells (3x9, 182x91 mm half cells) for a '12 V' panel, so Voc is just 19.37 V. Efficiency OMITTED on purpose: the sheet prints 'Module Efficiency 25.4%', but 100/(0.885x0.579)=19.5%; page 1 headline calls 25.4% the 'Maximum Cell Efficiency', so the module row repeats the cell figure (a datasheet error). Weight OMITTED: the row is printed blank ('kg/ lbs'). Isc temperature coefficient printed negative (-0.046%/C, almost certainly a sign typo; not used). Digits on page 1 use a broken font and do not extract."
+}

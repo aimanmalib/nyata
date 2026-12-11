@@ -1,0 +1,28 @@
+{
+  "id": "panel-renogy-rng-50db-h",
+  "kind": "panel",
+  "manufacturer": "Renogy",
+  "model": "RNG-50DB-H 50W 12V Flexible Monocrystalline Solar Panel",
+  "source": {
+    "url": "https://uk.renogy.com/cdn/shop/files/RNG-50DB-H-G2_Datasheet.pdf?v=4862994628050538149",
+    "accessed": "2026-12-11",
+    "sha256": "30b2d02fd7c98208578ea700ed6ad21294d60248391ff92fb9b6f822b6c0b6c3",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 50,
+    "vmp_v": 20.3,
+    "imp_a": 2.47,
+    "voc_v": 24.3,
+    "isc_a": 2.75,
+    "length_mm": 683,
+    "width_mm": 508,
+    "thickness_mm": 4,
+    "mass_kg": 1.3,
+    "cells": 36,
+    "cell_type": "monocrystalline",
+    "efficiency_pct": 14.4,
+    "temp_coeff_voc_pct_per_c": -0.28
+  },
+  "notes": "Single-model sheet (G2), STC. Frameless flexible panel: 4 mm thick, 1.3 kg, so very low mass per area. Isc row mislabelled 'Short Circuit Voltage (Isc)' (value 2.75 A). IV-curve caption says 'RNG-5D-SS' (typo). Operating module temperature printed '-40C to +45C' (looks like a typo, kept out of values). 36 cells (4x9) of 6.25x1.85 in (cut cells). Efficiency 14.4% matches 50/(0.683x0.508)=14.41%."
+}

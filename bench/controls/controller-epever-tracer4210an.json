@@ -1,0 +1,26 @@
+{
+  "id": "controller-epever-tracer4210an",
+  "kind": "controller",
+  "manufacturer": "EPEVER",
+  "model": "Tracer4210AN MPPT Solar Charge Controller 40A",
+  "source": {
+    "url": "https://www.epever.com/wp-content/uploads/2021/05/EPEVER-Datasheet-tracer-an10A-4OA.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "c85f858f562c53309c6bbffd8bc9c16f08c0c2aaaee48b6931335fe53938289f",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "type": "mppt",
+    "rated_current_a": 40,
+    "max_pv_voc_v": 100,
+    "battery_v": [
+      12,
+      24
+    ],
+    "max_pv_power_w": {
+      "12": 520,
+      "24": 1040
+    }
+  },
+  "notes": "Datasheet covers Tracer1206/2206/1210/2210/3210/4210AN; Tracer4210AN column. max_pv_power_w is 'Max. PV input power'. max_pv_voc_v 100 V is at minimum operating temperature; 92 V at 25 C. MPP range Vbat+2 V to 72 V. Max conversion efficiency 98%. Auto 12/24 V detection not available with lithium."
+}

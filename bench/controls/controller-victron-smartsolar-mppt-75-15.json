@@ -1,0 +1,26 @@
+{
+  "id": "controller-victron-smartsolar-mppt-75-15",
+  "kind": "controller",
+  "manufacturer": "Victron Energy",
+  "model": "SmartSolar MPPT 75/15",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-SmartSolar-charge-controller-MPPT-75-10,-75-15,-100-15,-100-20-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "fe69a63cf5966133e7fe70d8b73d9282f8a8908c6347c52b5e13c66632306507",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "type": "mppt",
+    "rated_current_a": 15,
+    "max_pv_voc_v": 75,
+    "battery_v": [
+      12,
+      24
+    ],
+    "max_pv_power_w": {
+      "12": 220,
+      "24": 440
+    }
+  },
+  "notes": "Datasheet covers 75/10, 75/15, 100/15, 100/20; 75/15 column. max_pv_power_w is 'Nominal PV power' (more PV may be connected; controller limits input). Max PV Isc 15 A; 48 V n/a. PV must exceed Vbat+5 V to start. Load output 15 A."
+}

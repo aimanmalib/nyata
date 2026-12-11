@@ -1,0 +1,23 @@
+{
+  "id": "battery-renogy-rbt12100lfp-bt",
+  "kind": "battery",
+  "manufacturer": "Renogy",
+  "model": "Pro Series 12.8V 100Ah Smart LiFePO4 Battery RBT12100LFP-BT",
+  "source": {
+    "url": "https://ca.renogy.com/cdn/shop/files/RNG-231103-LFP-12V_20100Ah-PRO.pdf?v=4530350048804802535",
+    "accessed": "2026-12-11",
+    "sha256": "c11701a0c71adc5afc2951aa23864e9e72ce3e51847e57c58a5feee0c8b5a8ac",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "chemistry": "lifepo4",
+    "nominal_v": 12.8,
+    "capacity_ah": 100,
+    "mass_kg": 12.2,
+    "length_mm": 268,
+    "width_mm": 193,
+    "height_mm": 205,
+    "max_continuous_discharge_a": 100
+  },
+  "notes": "Hosted on ca.renogy.com (Renogy Canada CDN). Rated capacity at 0.5C, 25 C. Dimensions 268 x 193 x 205 mm (10.6 x 7.6 x 8.1 in), order assumed L x W x H. Energy not printed (page 1 marketing text claims >105 Ah actual). Peak discharge 245 A @ 30 s; self-heating."
+}

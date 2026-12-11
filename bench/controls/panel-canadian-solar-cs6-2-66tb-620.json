@@ -1,0 +1,28 @@
+{
+  "id": "panel-canadian-solar-cs6-2-66tb-620",
+  "kind": "panel",
+  "manufacturer": "Canadian Solar (CSI Solar)",
+  "model": "TOPBiHiKu6 CS6.2-66TB-620",
+  "source": {
+    "url": "https://static.csisolar.com/wp-content/uploads/2022/09/04143133/CS-Datasheet-TOPBiHiKu6_CS6.2-66TB_v1.2_EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "698b23d4115e1f2d8b39887d729de7a16d503016550ca9d05a4af0ab7ebf06d7",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "pmax_w": 620,
+    "vmp_v": 41.2,
+    "imp_a": 15.06,
+    "voc_v": 48.4,
+    "isc_a": 16.08,
+    "length_mm": 2382,
+    "width_mm": 1134,
+    "thickness_mm": 30,
+    "mass_kg": 33.6,
+    "cells": 132,
+    "cell_type": "n-type TOPCon",
+    "efficiency_pct": 23.0,
+    "temp_coeff_voc_pct_per_c": -0.25
+  },
+  "notes": "Datasheet V1.2_EN (May 2024) covers 595-620 W; CS6.2-66TB-620 front-side STC row used (not the 5/10/20% bifacial-gain rows, which go up to 744 W). Bifacial dual-glass, 132 cells [2 x (11 x 6)] half-cells. Efficiency 23.0% matches 620/(2.382x1.134)=22.95%."
+}

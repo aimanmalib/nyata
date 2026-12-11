@@ -1,0 +1,28 @@
+{
+  "id": "panel-victron-spm040953003",
+  "kind": "panel",
+  "manufacturer": "Victron Energy",
+  "model": "BlueSolar Monocrystalline 95W-30 cells (SPM040953003)",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-BlueSolar-Monocrystalline-Panels-current-models-EN-.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "7ecf4a9953429b359f263b611096bf570e977af718dacb10e22b4c2a29949c3d",
+    "page_hint": "page 1"
+  },
+  "values": {
+    "pmax_w": 95,
+    "vmp_v": 17.6,
+    "imp_a": 5.42,
+    "voc_v": 20.4,
+    "isc_a": 5.7,
+    "length_mm": 770,
+    "width_mm": 668,
+    "thickness_mm": 30,
+    "mass_kg": 5.4,
+    "cells": 30,
+    "cell_type": "monocrystalline",
+    "efficiency_pct": 18.47,
+    "temp_coeff_voc_pct_per_c": -0.35
+  },
+  "notes": "'Current models' multi-model sheet; row SPM040953003 (95W-30 cells, series 4c) used, STC. Only 30 cells in series for a 12 V-class panel: Vmp 17.6 V, Voc 20.4 V, i.e. lower than the usual 36-cell 12 V panel; a useful edge case. Efficiency printed '18,47%', matches 95/(0.770x0.668)=18.47%. Isc printed '5.7' (one decimal)."
+}

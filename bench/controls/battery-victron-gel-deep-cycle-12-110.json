@@ -1,0 +1,22 @@
+{
+  "id": "battery-victron-gel-deep-cycle-12-110",
+  "kind": "battery",
+  "manufacturer": "Victron Energy",
+  "model": "Gel Deep Cycle 12V 110Ah (BAT412101104)",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "0581f9e3039e42280903e1b0bceeaa39feb1bf968a990cb7e0f0f9e475e0981b",
+    "page_hint": "page 4"
+  },
+  "values": {
+    "chemistry": "lead_acid",
+    "nominal_v": 12,
+    "capacity_ah": 110,
+    "mass_kg": 33,
+    "length_mm": 330,
+    "width_mm": 171,
+    "height_mm": 220
+  },
+  "notes": "Multi-model table '12 Volt Deep Cycle GEL'; row BAT412101104. Rated capacity is 20 h discharge at 25 C. Gel VRLA, flat plate. Dimensions l x w x h. CCA 450 @0F, RES CAP 150 min. No energy_wh or max continuous discharge current stated."
+}

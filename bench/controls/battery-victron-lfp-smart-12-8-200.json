@@ -1,0 +1,24 @@
+{
+  "id": "battery-victron-lfp-smart-12-8-200",
+  "kind": "battery",
+  "manufacturer": "Victron Energy",
+  "model": "Lithium Battery Smart LFP-Smart 12,8/200",
+  "source": {
+    "url": "https://www.victronenergy.com/upload/documents/Datasheet-12%2C8-%26-25%2C6-Volt-lithium-iron-phosphate-batteries-Smart-EN.pdf",
+    "accessed": "2026-12-11",
+    "sha256": "ed3d5f6cf017ace16bd070e404e9400da14355f9056674673c980e3e26b2beec",
+    "page_hint": "page 2"
+  },
+  "values": {
+    "chemistry": "lifepo4",
+    "nominal_v": 12.8,
+    "capacity_ah": 200,
+    "energy_wh": 2560,
+    "mass_kg": 20,
+    "length_mm": 321,
+    "width_mm": 152,
+    "height_mm": 237,
+    "max_continuous_discharge_a": 400
+  },
+  "notes": "Same multi-model datasheet (and sha256) as battery-victron-lfp-smart-12-8-100; 12,8/200 column. Dimensions h x w x d = 237 x 321 x 152 mm (mapped length=w, width=d, height=h). Capacity/energy at 25 C, discharge <=1C. Recommended continuous discharge <=200 A; max continuous 400 A (2C). Requires external BMS."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "battery-battle-born-bb10012",
+  "kind": "battery",
+  "manufacturer": "Battle Born Batteries",
+  "model": "BB10012 100Ah 12V LiFePO4 Deep Cycle Battery",
+  "source": {
+    "url": "https://battlebornbatteries.com/cdn/shop/files/BB10012_Data_Sheet.pdf?v=4554099106085153579",
+    "accessed": "2026-12-11",
+    "sha256": "3a88530f691db6e989fd815799b39074462c02920509ae260b34157c59d435c1",
+    "page_hint": "page 3"
+  },
+  "values": {
+    "chemistry": "lifepo4",
+    "nominal_v": 12,
+    "capacity_ah": 100,
+    "mass_kg": 14.06,
+    "length_mm": 324.1,
+    "width_mm": 174.2,
+    "height_mm": 227.3,
+    "max_continuous_discharge_a": 100
+  },
+  "notes": "Datasheet prints voltage as '12V' (not 12.8 V), so nominal_v=12 as printed. Dimensions/weight printed in imperial only: 12.76\"L x 6.86\"W x 8.95\"H and 31 lbs; converted (x25.4 mm, x0.45359 kg). No energy_wh stated. Max discharge 100 A continuous; 200 A for 30 s; >500 A surge 0.5 s. Cylindrical cells; 7 mOhm."
+}

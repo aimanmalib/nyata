@@ -21,5 +21,58 @@
   "locale_names": {
     "en": "EN",
     "ms": "BM"
+  },
+  "finding": {
+    "common": {
+      "missing_input": "The listing does not give every number this check needs. Add it to run the check.",
+      "no_sourced_limit": "We have no sourced limit for this check yet, so we cannot judge it."
+    },
+    "pv01": {
+      "possible": "The power fits the panel size. Efficiency is within what commercial panels reach.",
+      "record_class": "This efficiency is only reached by record-class modules. Ask the seller for the model number and datasheet.",
+      "above_record": "This panel would beat every certified module on record for its size.",
+      "above_single_junction": "This panel would beat every certified module on record, and the physical limit of a single-junction cell."
+    },
+    "pv02": {
+      "possible": "The electrical values on the label agree with each other.",
+      "ff_below_typical": "The label values agree, but the fill factor is lower than most panels.",
+      "voc_isc_label": "The rated power equals open-circuit voltage times short-circuit current. A panel never delivers both at once, so the label was multiplied wrongly.",
+      "ff_above_record": "The fill factor is higher than any silicon module on record.",
+      "mpp_outside_iv": "The working voltage or current is higher than the open-circuit voltage or short-circuit current, which cannot happen.",
+      "vmp_imp_mismatch": "Working voltage times working current does not give the rated power."
+    },
+    "pv03": {
+      "possible": "The stated cells fit inside the panel.",
+      "cells_exceed_panel": "The stated cells take up more area than the whole panel."
+    },
+    "pv04": {
+      "possible": "The weight is normal for a glass panel of this size.",
+      "light_for_glass": "This is light for a rigid glass panel of this size. Ask whether it is a flexible panel.",
+      "heavy_for_size": "This is heavy for a panel of this size. Ask for the datasheet."
+    },
+    "bt01": {
+      "possible": "The stated energy matches voltage times capacity.",
+      "wh_not_v_times_ah": "The stated energy does not match voltage times capacity."
+    },
+    "bt02": {
+      "possible": "The energy is normal for a battery of this weight and type.",
+      "above_typical": "This is more energy per kilogram than normal for this battery type. Ask for a datasheet or a photo on a scale.",
+      "above_hard": "No battery of this type stores this much energy per kilogram.",
+      "above_every_chemistry": "No battery of any listed type stores this much energy per kilogram.",
+      "unknown_chemistry": "The battery type is not stated, so the weight cannot be checked."
+    },
+    "bt03": {
+      "possible": "The energy is normal for a battery case of this size.",
+      "above_typical": "This is more energy per litre than normal for this battery type. Ask for a datasheet.",
+      "above_hard": "No battery of this type stores this much energy per litre.",
+      "above_every_chemistry": "No battery of any listed type stores this much energy per litre.",
+      "unknown_chemistry": "The battery type is not stated, so the size cannot be checked."
+    },
+    "bt04": {
+      "possible": "The battery can supply the current the inverter draws at full load.",
+      "above_bms": "At full load the inverter draws more current than the battery's protection circuit allows.",
+      "above_typical_c_rate": "At full load the inverter draws more current than this battery type normally gives. Ask for the battery's maximum continuous current.",
+      "unknown_chemistry": "The battery type and maximum current are not stated, so the load cannot be checked."
+    }
   }
 }

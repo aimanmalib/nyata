@@ -21,5 +21,58 @@
   "locale_names": {
     "en": "EN",
     "ms": "BM"
+  },
+  "finding": {
+    "common": {
+      "missing_input": "Iklan tidak memberi semua nombor yang semakan ini perlukan. Tambah nombor itu untuk menjalankan semakan.",
+      "no_sourced_limit": "Kami belum ada had bersumber untuk semakan ini, jadi ia tidak dapat dinilai."
+    },
+    "pv01": {
+      "possible": "Kuasa sepadan dengan saiz panel. Kecekapan dalam julat panel komersial.",
+      "record_class": "Kecekapan ini hanya dicapai modul kelas rekod. Minta nombor model dan lembaran data daripada penjual.",
+      "above_record": "Panel ini lebih cekap daripada setiap modul bersijil yang pernah direkod bagi saiznya.",
+      "above_single_junction": "Panel ini lebih cekap daripada setiap modul bersijil yang direkod, dan melepasi had fizik sel satu simpang."
+    },
+    "pv02": {
+      "possible": "Nilai elektrik pada label sepadan antara satu sama lain.",
+      "ff_below_typical": "Nilai label sepadan, tetapi faktor isian lebih rendah daripada kebanyakan panel.",
+      "voc_isc_label": "Kuasa yang didakwa sama dengan voltan litar terbuka darab arus litar pintas. Panel tidak pernah memberi kedua-duanya serentak, jadi label itu tersalah darab.",
+      "ff_above_record": "Faktor isian lebih tinggi daripada mana-mana modul silikon yang direkod.",
+      "mpp_outside_iv": "Voltan atau arus kerja lebih tinggi daripada voltan litar terbuka atau arus litar pintas. Ini mustahil berlaku.",
+      "vmp_imp_mismatch": "Voltan kerja darab arus kerja tidak memberi kuasa yang didakwa."
+    },
+    "pv03": {
+      "possible": "Sel yang dinyatakan muat di dalam panel.",
+      "cells_exceed_panel": "Sel yang dinyatakan memerlukan luas lebih besar daripada seluruh panel."
+    },
+    "pv04": {
+      "possible": "Berat ini biasa bagi panel kaca bersaiz begini.",
+      "light_for_glass": "Ini ringan bagi panel kaca tegar bersaiz begini. Tanya sama ada ia panel fleksibel.",
+      "heavy_for_size": "Ini berat bagi panel bersaiz begini. Minta lembaran data."
+    },
+    "bt01": {
+      "possible": "Tenaga yang didakwa sepadan dengan voltan darab kapasiti.",
+      "wh_not_v_times_ah": "Tenaga yang didakwa tidak sepadan dengan voltan darab kapasiti."
+    },
+    "bt02": {
+      "possible": "Tenaga ini biasa bagi bateri jenis dan berat ini.",
+      "above_typical": "Tenaga sekilogram ini lebih tinggi daripada biasa bagi jenis bateri ini. Minta lembaran data atau foto atas penimbang.",
+      "above_hard": "Tiada bateri jenis ini menyimpan tenaga sebanyak ini bagi setiap kilogram.",
+      "above_every_chemistry": "Tiada bateri daripada mana-mana jenis yang disenarai menyimpan tenaga sebanyak ini bagi setiap kilogram.",
+      "unknown_chemistry": "Jenis bateri tidak dinyatakan, jadi beratnya tidak dapat disemak."
+    },
+    "bt03": {
+      "possible": "Tenaga ini biasa bagi kotak bateri bersaiz begini.",
+      "above_typical": "Tenaga seliter ini lebih tinggi daripada biasa bagi jenis bateri ini. Minta lembaran data.",
+      "above_hard": "Tiada bateri jenis ini menyimpan tenaga sebanyak ini bagi setiap liter.",
+      "above_every_chemistry": "Tiada bateri daripada mana-mana jenis yang disenarai menyimpan tenaga sebanyak ini bagi setiap liter.",
+      "unknown_chemistry": "Jenis bateri tidak dinyatakan, jadi saiznya tidak dapat disemak."
+    },
+    "bt04": {
+      "possible": "Bateri boleh membekal arus yang penyongsang tarik pada beban penuh.",
+      "above_bms": "Pada beban penuh penyongsang menarik arus lebih tinggi daripada had litar pelindung bateri.",
+      "above_typical_c_rate": "Pada beban penuh penyongsang menarik arus lebih tinggi daripada biasa bagi jenis bateri ini. Minta arus berterusan maksimum bateri.",
+      "unknown_chemistry": "Jenis bateri dan arus maksimumnya tidak dinyatakan, jadi beban tidak dapat disemak."
+    }
   }
 }

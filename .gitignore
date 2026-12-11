@@ -1,0 +1,24 @@
+# Internal notes and agent files (never committed)
+/dalaman/
+/state/
+/NEXT.md
+/CLAUDE.md
+/CLAUDE.local.md
+/PELAN-*.md
+/PASTE-*.md
+*.env
+.env*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+*.swp

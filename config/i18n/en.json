@@ -136,7 +136,8 @@
       "image_type": "Nyata reads these image types: {allowed}.",
       "empty_listing": "Paste the listing text or add at least one screenshot.",
       "listing_too_long": "The listing text is longer than {max} characters. Paste the title and the specification part.",
-      "bad_site": "The site must be a place id from the list, or a latitude (-90 to 90) and longitude (-180 to 180) as numbers."
+      "bad_site": "The site must be a place id from the list, or a latitude (-90 to 90) and longitude (-180 to 180) as numbers.",
+      "bad_sweep": "The slider needs a rule ID and a number field (for example panel.pmax_w) that this check used."
     }
   },
   "share": {
@@ -240,7 +241,15 @@
       "Change one number in the form and check again, or make a share link."
     ],
     "made_during": "Built during Agent Stack 48.",
-    "api_note": "The same checks run over a JSON API at /api/check."
+    "api_note": "The same checks run over a JSON API at /api/check.",
+    "slide_open": "Try other numbers",
+    "slide_label": "Slide {field}",
+    "slide_listing": "Listing says {v}",
+    "slide_reset": "Back to the listing's number",
+    "slide_flip": "Changes at {v}",
+    "slide_note": "Every step reruns the same rules. No model is involved.",
+    "slide_loading": "Running the rules across the range…",
+    "slide_none": "This rule says nothing at this number."
   },
   "option": {
     "lifepo4": "LiFePO4 (lithium iron phosphate)",

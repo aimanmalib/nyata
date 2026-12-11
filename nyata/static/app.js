@@ -1,6 +1,7 @@
 // Nyata page script. Every verdict comes from /api/check; this file only sends values and draws the answer.
 // UI strings come from config/i18n through the #strings block; none are written here.
 
+const { slider } = await import(`./slider.js${new URL(import.meta.url).search}`);
 const S = JSON.parse(document.getElementById("strings").textContent);
 const CFG = JSON.parse(document.getElementById("config").textContent);
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -98,6 +99,8 @@ function draw(data) {
     data.questions ? askPanel(data.questions) : null,
   ];
   resultEl.replaceChildren(...parts.filter(Boolean));
+  const first = $(".slide", list);
+  if (first) first.load();
   const ask = $(".ask-text", resultEl);
   if (ask) fitText(ask);
   shareEl.hidden = false;
@@ -129,15 +132,17 @@ function finding(f) {
     row(S.home.source, link);
   }
   if (f.margin != null) row(S.home.ratio, el("code", {}, `${num(f.margin)}×`));
-  return el(
+  const card = el(
     "li",
     { class: `finding is-${f.status}` },
     el("div", { class: "finding-head" },
       el("span", { class: `stamp stamp-${f.status}` }, f.status_label),
       el("span", { class: "rule" }, `${S.home.rule} ${f.rule_id}`)),
     el("p", { class: "finding-msg" }, f.message),
-    el("details", {}, el("summary", {}, S.home.math), math),
   );
+  const slide = slider(f, card, { S, el, fmt, num, label, locale: CFG.locale, values: () => lastValues });
+  card.append(...[slide, el("details", {}, el("summary", {}, S.home.math), math)].filter(Boolean));
+  return card;
 }
 
 // ---------- manual form ----------

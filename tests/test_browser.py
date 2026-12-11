@@ -215,3 +215,55 @@ def test_location_sun_chart_and_seller_questions(base_url, engine, device, monke
         )
         assert overflow <= 0
         browser.close()
+
+
+SET = """([sel, v]) => {
+  const i = document.querySelector(sel);
+  i.value = String(v);
+  i.dispatchEvent(new Event("input", { bubbles: true }));
+  return i.closest(".finding").className;
+}"""
+
+
+@pytest.mark.parametrize("engine,device", [("chromium", None), ("webkit", "iPhone 13")])
+def test_card_slider_flips_the_verdict_at_the_sourced_limit(base_url, engine, device):
+    """Seeded listing 1 claims 300 W from a 1000 x 500 mm panel. Sliding its power across the
+    certified-efficiency record turns the card from Impossible to not Impossible one step either side,
+    with no new check request; Home on the keyboard goes to the bottom of the range."""
+    from nyata import config
+
+    b = config.bounds()
+    record = b["eta_certified_max"]["value"] * b["stc_irradiance"]["value"] * 0.5
+    with sync_api.sync_playwright() as p:
+        browser = _launch(p, engine)
+        ctx = browser.new_context(**p.devices[device]) if device else browser.new_context()
+        page = ctx.new_page()
+        page.goto(f"{base_url}/?lang=en", wait_until="networkidle")
+        page.click(".sheet:not([hidden]) .run-example")
+        page.click("#confirm-run")
+        sel = '.slide input[data-rule="PV-01"]'
+        page.wait_for_selector(sel)
+        card = page.locator(".finding", has=page.locator(sel))
+        assert "is-impossible" in card.get_attribute("class")
+        page.focus(sel)
+        page.wait_for_selector('.slide[data-state="ready"]:has(input[data-rule="PV-01"])')
+        step = float(page.get_attribute(sel, "step"))
+        lo = float(page.get_attribute(sel, "min"))
+        below = lo + step * ((record - lo) // step)
+        if below >= record:
+            below -= step
+        checks = []
+        page.on("request", lambda r: checks.append(r.url) if "/api/check" in r.url else None)
+        assert "is-impossible" not in page.evaluate(SET, [sel, below])
+        assert "is-impossible" in page.evaluate(SET, [sel, below + step])
+        assert card.locator(".finding-msg").inner_text()
+        page.keyboard.press("Home")
+        assert "is-impossible" not in card.get_attribute("class")
+        assert card.locator(".slide-flip").count() >= 1
+        card.locator(".slide-reset").click()
+        assert "is-impossible" in card.get_attribute("class")
+        assert checks == []
+        assert (
+            page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
+        )
+        browser.close()

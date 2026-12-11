@@ -66,5 +66,17 @@
     "max_body_bytes": 31653888,
     "max_text_bytes": 65536,
     "max_fields": 4
+  },
+  "sweep": {
+    "_note": "POST /api/sweep: the card slider. The same engine runs at every slider step; flip points are found by bisection. Range = listing value x span, widened so the rule's limit (from the margin) fits.",
+    "steps": 120,
+    "span": [
+      0.25,
+      2.0
+    ],
+    "margin_pad": 1.25,
+    "max_margin": 20,
+    "bisect_iterations": 40,
+    "significant_digits": 6
   }
 }

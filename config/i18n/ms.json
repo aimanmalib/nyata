@@ -136,7 +136,8 @@
       "image_type": "Nyata membaca jenis imej ini: {allowed}.",
       "empty_listing": "Tampal teks iklan atau tambah sekurang-kurangnya satu tangkapan skrin.",
       "listing_too_long": "Teks iklan melebihi {max} aksara. Tampal tajuk dan bahagian spesifikasi sahaja.",
-      "bad_site": "Lokasi mesti id tempat dari senarai, atau latitud (-90 hingga 90) dan longitud (-180 hingga 180) sebagai nombor."
+      "bad_site": "Lokasi mesti id tempat dari senarai, atau latitud (-90 hingga 90) dan longitud (-180 hingga 180) sebagai nombor.",
+      "bad_sweep": "Gelangsar memerlukan ID peraturan dan medan nombor (contohnya panel.pmax_w) yang digunakan semakan ini."
     }
   },
   "share": {
@@ -240,7 +241,15 @@
       "Ubah satu nombor dalam borang dan semak semula, atau buat pautan kongsi."
     ],
     "made_during": "Dibina semasa Agent Stack 48.",
-    "api_note": "Semakan yang sama berjalan melalui API JSON di /api/check."
+    "api_note": "Semakan yang sama berjalan melalui API JSON di /api/check.",
+    "slide_open": "Cuba nombor lain",
+    "slide_label": "Geser {field}",
+    "slide_listing": "Iklan kata {v}",
+    "slide_reset": "Kembali ke nombor iklan",
+    "slide_flip": "Berubah pada {v}",
+    "slide_note": "Setiap langkah menjalankan semula peraturan yang sama. Tiada model terlibat.",
+    "slide_loading": "Menjalankan peraturan merentas julat…",
+    "slide_none": "Peraturan ini tidak menilai pada nombor ini."
   },
   "option": {
     "lifepo4": "LiFePO4 (litium ferum fosfat)",

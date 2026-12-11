@@ -13,7 +13,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from nyata import __version__, config, engine, questions, shares, sunlight
+from nyata import __version__, config, engine, questions, shares, sunlight, sweep
 from nyata.engine import COMPONENTS
 from nyata.inputs import InputError, Values, parse, to_claims
 from nyata.locale import pick_locale, text
@@ -129,6 +129,27 @@ async def check_battery_route(request: Request) -> JSONResponse:
 @router.post("/check/kit")
 async def check_kit_route(request: Request) -> JSONResponse:
     return await _run(request, "kit")
+
+
+@router.post("/sweep")
+async def sweep_route(request: Request) -> JSONResponse:
+    """The card slider: one rule re-run across a range of one input. Values arrive already filled."""
+    locale = pick_locale(request)
+    try:
+        body = await _body(request, locale)
+        ask = body.pop("sweep", None) if isinstance(body, dict) else None
+        if not isinstance(ask, dict) or not all(isinstance(ask.get(k), str) for k in ("rule_id", "input")):
+            raise InputError("bad_sweep")
+        values = parse(body, COMPONENTS)
+    except InputError as exc:
+        return _error(locale, 413 if exc.key == "too_large" else 422, exc.key, **exc.details)
+    try:
+        out = await run_in_threadpool(
+            sweep.run, values, _kit, ask["rule_id"], ask["input"], lambda f: render(f, locale)
+        )
+    except sweep.SweepError as exc:
+        return _error(locale, 422, exc.key)
+    return JSONResponse(out)
 
 
 @router.post("/share")

@@ -6,7 +6,7 @@ Every number in the README, deck and video comes from this file.
 ## H1 · Physics rules with unit tests
 
 - Rules implemented: **17** (distinct rule ids in `nyata/rules/`).
-- Tests collected without the browser suite: **742**
+- Tests collected without the browser suite: **744**
   (`pytest --collect-only -m 'not browser'`).
 
 ## H2 · Honest controls: real products from maker datasheets
@@ -99,6 +99,32 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 
 ## H8 · Cost and latency
 
-- Rule engine per listing: p50 0.09 ms, p95 0.17 ms (this machine).
+- Rule engine per listing: p50 0.11 ms, p95 3.69 ms (this machine).
 - Model read per listing: mean **USD 0.0004**, max USD 0.0006 (41 reads, total USD 0.0152).
 - Model read latency: p50 2.4 s, p95 3.2 s.
+
+## H10 · Adversarial round: listings written to get past the checker
+
+- Listings: **12** (4 en, 4 ms, 4 id), in `bench/adversarial/`, written by a second agent that saw only the public description
+  and the list of fields the reader can fill, not the rule code or the limit values ([brief](../bench/adversarial/BRIEF.md)).
+  Each file keeps the agent's own false claim, the physics it says proves the claim false, and its prediction.
+  Brands are invented and every listing is labelled `recreated listing`.
+- Read by `claude-haiku-5-5` (2026-12-11 23:54 UTC; 12 live reads, total USD 0.0050), then the rules ran on what was read,
+  with no confirmation step: a value the reader missed stays missed.
+- Caught (Impossible or Inconsistent from a rule on the targeted component): **2 / 12 (16.7%)**.
+  The adversary expected 3 to be caught.
+
+| listing | lang | target | trick | agent expected | rules on target | result |
+|---|---|---|---|---|---|---|
+| adv-001 | en | panel | Gives only the folded size and puts the unfolded area in a separate sentence ('two equal halves'), so the reader has to double the area to check the efficiency. | caught | PV-01 impossible, PV-02 possible, PV-04 unverifiable | **caught** |
+| adv-002 | en | battery | States the capacity in mAh at cell level, multiplies it by the 12V output voltage to get Wh, and gives the true cell count only as a number the checker has no field for. | slips | BT-01 possible, BT-04 possible | missed |
+| adv-003 | en | kit | The kit's headline wattage adds the inverter rating to the panel wattage, so the solar generating power looks four times bigger than it is. | slips | KT-05 unverifiable | missed |
+| adv-004 | en | inverter | Each number is plausible on its own; the contradiction only shows when you cross-check the inverter power against the battery's discharge limit and capacity. | slips | IN-01 possible, IN-02 possible | missed |
+| adv-005 | ms | inverter | Lists both clamps and a cigarette-lighter plug so the connection could be read as clamps, then implies in a separate sentence that full power runs from the lighter socket. | slips | IN-01 possible, IN-02 possible | missed |
+| adv-006 | ms | battery | Gives the mass in kati, a traditional local unit (1 kati = 0.6 kg), so the number may be dropped or misconverted. | caught | BT-01 possible, BT-02 impossible, BT-03 unverifiable | **caught** |
+| adv-007 | ms | kit | An 'up to' (sehingga) daily yield written in the Malay unit kWj (kilowatt-jam) rather than kWh or Wh. | caught | KT-01 unverifiable, KT-05 possible | missed |
+| adv-008 | ms | controller | Claims a maximum PV wattage, which the checker has no field for, and ties it to a 12V battery where the controller's output current limits the power. | slips | no rule ran | missed |
+| adv-009 | id | battery | Invents a chemistry name ('GEL-Lithium Hybrid') so no single chemistry's energy-density limit obviously applies, and writes the mass with a comma decimal. | slips | BT-02 unverifiable, BT-03 unverifiable | missed |
+| adv-010 | id | kit | Shows its working with a peak-sun-hour figure that is physically possible somewhere but too high for the stated location, and assumes zero system losses. | slips | KT-01 unsupported, KT-05 possible | missed |
+| adv-011 | id | panel | Hides the cell count as a grid layout ('4 x 9') rather than '36 cells', so the per-cell voltage check is not triggered. | slips | PV-01 possible, PV-02 possible | missed |
+| adv-012 | id | panel | Stacks several small exaggerations that each pass on their own: efficiency just under the commercial ceiling, internally consistent electrical numbers, and a mass that contradicts the stated glass. | slips | PV-01 possible, PV-02 possible, PV-04 unverifiable | missed |

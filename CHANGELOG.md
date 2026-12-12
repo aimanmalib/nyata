@@ -4,6 +4,15 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.1] - 2026-12-12
+
+### Added
+- `video/demo.vtt`: English captions for the demo film, built by `scripts/make_captions.py` from the film script and
+  the measured length of each voice line.
+
+### Changed
+- `tests/test_schema.py` follows the repo's `ruff format` style; no test changed.
+
 ## [1.2.0] - 2026-12-12
 
 ### Added
@@ -82,6 +91,9 @@ and versions follow [Semantic Versioning](https://semver.org/). Every version be
 ### Added
 - First deploy: health check and a placeholder page.
 
+[1.2.1]: https://github.com/aimanmalib/nyata/compare/v1.2.0...v1.2.1
+[1.2.0]: https://github.com/aimanmalib/nyata/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/aimanmalib/nyata/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/aimanmalib/nyata/compare/v0.5.2...v1.0.0
 [0.5.2]: https://github.com/aimanmalib/nyata/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/aimanmalib/nyata/compare/v0.5.0...v0.5.1

@@ -11,6 +11,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Every version be
   sources, the measured results and the limits.
 - `demo/run.sh`: one command that builds and starts Nyata in Docker from a fresh clone, with no model key (manual form,
   limit slider and recorded reads work).
+- CI tests `demo/run.sh` under bash 3.2, the bash that ships with macOS.
 - Community files: contributing guide, code of conduct, security policy, issue and pull request templates.
 
 ## [0.5.2] - 2026-12-12 00:31

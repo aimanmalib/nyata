@@ -1,6 +1,6 @@
 [project]
 name = "nyata"
-version = "0.2.0"
+version = "1.0.0"
 description = "Physics checks for off-grid solar kit listings. Real watts only."
 readme = "README.md"
 license = "MIT"

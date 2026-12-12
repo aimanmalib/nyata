@@ -48,6 +48,8 @@ Sustainability / Energy, E-commerce, Agents
 
 A model reads the listing into claims, each with its evidence, and the buyer confirms them. Then 17 physics rules in plain code check the claims against limits that each carry a source link, plus the sunlight at the buyer's location from two public datasets, one from the European Commission and one from NASA. The model never decides a verdict; if its explanation has a number the rules did not produce, a fixed template replaces it.
 
+Video (191 s): https://youtu.be/1hT4I4uyTtA
+
 MCP server (streamable HTTP, tools check_panel, check_battery, check_kit): https://nyata.sasateguh.com/mcp
 
 HTTP API: https://nyata.sasateguh.com/api/check/kit

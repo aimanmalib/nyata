@@ -15,6 +15,7 @@ COPY nyata ./nyata
 COPY config ./config
 COPY bench/seeded ./bench/seeded
 COPY demo/replay ./demo/replay
+COPY docs/deck.pdf ./docs/deck.pdf
 
 RUN useradd --system --uid 10001 --home /app nyata && mkdir -p /app/state && chown nyata /app/state
 USER nyata

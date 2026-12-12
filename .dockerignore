@@ -15,6 +15,7 @@ tests/
 bench/
 !bench/seeded/
 docs/
+!docs/deck.pdf
 video/
 deck/
 demo/

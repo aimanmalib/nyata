@@ -30,5 +30,10 @@
     "path": "/static/og.jpg",
     "width": 1200,
     "height": 630
+  },
+  "deck": {
+    "_note": "The judges' slide deck served at /deck.pdf; the same file as docs/deck.pdf in the repo (PRD 9.2 D5).",
+    "route": "/deck.pdf",
+    "file": "docs/deck.pdf"
   }
 }

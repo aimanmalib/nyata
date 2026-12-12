@@ -58,3 +58,31 @@ def test_asset_links_are_root_relative_behind_https_proxy():
     assert any(r.startswith("/static/site.css") for r in refs)
     for ref in refs:
         assert client.get(ref.split("?")[0]).status_code == 200
+
+
+def test_deck_pdf_is_the_repo_file():
+    import hashlib
+
+    from nyata import config
+
+    deck = config.site()["deck"]
+    r = TestClient(app).get(deck["route"])
+    path = config.ROOT / deck["file"]
+    assert path.is_file(), "docs/deck.pdf is committed (python3 -P -E ~/hackathon/pakej dek .)"
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "application/pdf"
+    assert r.content[:5] == b"%PDF-"
+    assert hashlib.sha256(r.content).hexdigest() == hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_deck_record_matches_pdf():
+    """deck/JANA.json is written with the PDF by the deck engine; a hand-edited PDF breaks the pair."""
+    import hashlib
+    import json
+
+    from nyata import config
+
+    record = json.loads((config.ROOT / "deck" / "JANA.json").read_text(encoding="utf-8"))
+    pdf = config.ROOT / record["pdf"]
+    assert hashlib.sha256(pdf.read_bytes()).hexdigest() == record["sha256_pdf"]
+    assert record["slaid"] <= 12

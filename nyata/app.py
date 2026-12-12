@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -46,6 +46,20 @@ async def rate_limit(request: Request, call_next):
 @app.get("/healthz")
 def healthz() -> dict[str, str]:
     return {"status": "ok", "name": config.site()["name"], "version": __version__}
+
+
+_deck = config.site()["deck"]
+
+
+@app.get(_deck["route"], include_in_schema=False)
+def deck_pdf() -> FileResponse:
+    """The slide deck, byte for byte the file in the repo (docs/deck.pdf)."""
+    path = config.ROOT / _deck["file"]
+    if not path.is_file():
+        return JSONResponse({"error": "not_found"}, status_code=404)
+    return FileResponse(
+        path, media_type="application/pdf", filename=path.name, content_disposition_type="inline"
+    )
 
 
 # Last: the MCP app answers only its own path (config/mcp.json); everything else falls through to 404 there.

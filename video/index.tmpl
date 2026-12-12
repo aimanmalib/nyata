@@ -1,5 +1,7 @@
 <!doctype html>
-<!-- SUMBER (index.tmpl, kaedah v2 pakej juri). index.html DIJANA: python3 -P -E ~/hackathon/pakej video bina <repo>. Token rupa = token dek entri. -->
+<!-- SOURCE of the demo film (house video engine, method v2). index.html is GENERATED: python3 -P -E ~/hackathon/pakej video bina <repo>.
+     Captures = real product states from the public URL: uv run python scripts/video_shots.py <url> video/work/ui (browser queue).
+     Scene times follow the voice lines in filem.json; on-screen numbers are bound to their sources by tests/test_video_film.py. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,30 +9,299 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <!--TOKEN-->
     <style>
+      :root { --merah: #d42800; --kertas-2: #f6f2e9; --gelap: #0b1010; --gelap-teks: #fafafa; --gelap-garis: #282c2c; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); }
       #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--latar); color: var(--dakwat); font-family: var(--fon-teks); }
-      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
-      .tajuk { font: 900 140px/1 var(--fon-paparan); letter-spacing: -0.02em; }
-      .slogan { font: 600 52px/1.2 var(--fon-teks); color: var(--lembut); margin-top: 32px; max-width: 1400px; }
-      .url { font: 500 40px/1 var(--fon-mono); color: var(--aksen); margin-top: 48px; }
-      .halus { position: absolute; left: 160px; bottom: 72px; font: 500 30px/1.3 var(--fon-mono); color: var(--lembut); }
-      .garis-aksen { width: 160px; height: 10px; background: var(--aksen); margin-bottom: 40px; }
-      .cap { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; z-index: 50; }
-      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.80); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--latar); }
+      .gelap { background: var(--gelap); color: var(--gelap-teks); }
+
+      /* brand line, top left on every product scene */
+      .jenama { position: absolute; left: 120px; top: 64px; display: flex; align-items: center; gap: 16px; font: 700 34px/1 var(--fon-paparan); }
+      .jenama svg { width: 44px; height: 44px; }
+
+      /* left column words, right column device */
+      .kiri { position: absolute; left: 120px; top: 190px; width: 640px; }
+      .besar { font: 900 132px/0.92 var(--fon-paparan); letter-spacing: -0.035em; }
+      .sederhana { font: 800 64px/1.02 var(--fon-paparan); letter-spacing: -0.02em; }
+      .ayat { font: 500 36px/1.3 var(--fon-teks); color: var(--lembut); margin-top: 24px; max-width: 620px; }
+      .mono { font-family: var(--fon-mono); }
+      .baris { overflow: hidden; padding-bottom: 6px; }
+      .baris > * { display: block; }
+
+      /* browser frame: border only (one level), url bar in mono */
+      .pelayar { position: absolute; border: 3px solid var(--dakwat); border-radius: 18px; background: var(--latar); overflow: hidden; }
+      .pelayar .bar { height: 56px; border-bottom: 2px solid var(--garis); display: flex; align-items: center; padding: 0 24px; gap: 14px; font: 500 22px/1 var(--fon-mono); color: var(--lembut); background: var(--kertas-2); }
+      .pelayar .bar i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--garis); }
+      .pelayar .vp { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+      .pelayar img, .telefon img { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; }
+      .kanan { left: 820px; top: 150px; width: 1000px; height: 740px; }
+      .kanan img { width: 1000px; }
+      .penuh { left: 260px; top: 120px; width: 1400px; height: 760px; }
+      .penuh img { width: 1400px; }
+
+      /* phone frame: iPhone 13 proportions, real WebKit captures */
+      .telefon { position: absolute; width: 380px; height: 822px; border: 14px solid var(--dakwat); border-radius: 62px; overflow: hidden; background: var(--latar); }
+      .telefon img { width: 352px; }
+      .telefon::after { content: ""; position: absolute; top: 10px; left: 50%; width: 110px; height: 30px; margin-left: -55px; border-radius: 16px; background: var(--dakwat); }
+
+      /* the verdict stamp, as in the product: mono word in a ruled box */
+      .cap-v { position: absolute; display: inline-block; font: 700 92px/1 var(--fon-mono); padding: 18px 34px 22px; border: 8px solid currentColor; border-radius: 14px; background: var(--latar); transform: rotate(-4deg); }
+      .cap-v.mustahil { color: var(--merah); }
+      .cap-v.tidak { color: var(--dakwat); }
+
+      /* recreated listing (frame 0) */
+      .iklan { position: absolute; inset: 0; background: #fff; font-family: var(--fon-teks); }
+      .iklan .gambar { height: 360px; background: #dfe6ea; display: flex; align-items: center; justify-content: center; }
+      .iklan .isi { padding: 22px 22px 0; }
+      .iklan .tag { display: inline-block; font: 600 15px/1 var(--fon-mono); border: 2px solid var(--dakwat); border-radius: 6px; padding: 6px 8px; }
+      .iklan h3 { font: 800 25px/1.2 var(--fon-teks); margin: 14px 0 10px; }
+      .iklan p { font: 400 19px/1.42 var(--fon-teks); color: #333; }
+      .iklan mark { background: #ffe9a8; color: inherit; padding: 0 2px; }
+
+      /* numbers scenes: one number at a time, full frame */
+      .nombor { position: absolute; left: 160px; top: 200px; width: 1600px; }
+      .nombor .n { font: 900 360px/0.86 var(--fon-paparan); letter-spacing: -0.05em; }
+      .nombor .n small { font-size: 0.42em; letter-spacing: -0.02em; }
+      .nombor .k { font: 700 60px/1.1 var(--fon-paparan); margin-top: 28px; max-width: 1400px; }
+      .nombor .k span { color: var(--lembut); font-weight: 500; }
+
+      /* recorded MCP run */
+      .terminal { position: absolute; left: 140px; top: 120px; width: 1640px; height: 760px; border: 2px solid var(--gelap-garis); border-radius: 18px; padding: 40px 48px; font: 400 26px/1.45 var(--fon-mono); white-space: pre-wrap; overflow: hidden; }
+      .terminal .t { display: block; }
+      .terminal .lembut { color: #9aa3a3; }
+      .terminal .ok { color: #7fd4a0; }
+      .terminal .gugur { color: #ff8a6b; }
+      .terminal .cadang { color: var(--gelap-teks); font-weight: 700; }
+
+      .senarai { list-style: none; }
+      .senarai li { font: 800 58px/1.12 var(--fon-paparan); letter-spacing: -0.02em; margin-bottom: 34px; }
+      .senarai li span { display: block; font: 500 32px/1.3 var(--fon-teks); color: var(--lembut); letter-spacing: 0; margin-top: 8px; }
+
+      .akhir { display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
+      .akhir .tajuk { display: flex; align-items: center; gap: 40px; font: 900 220px/1 var(--fon-paparan); letter-spacing: -0.04em; }
+      .akhir .tajuk svg { width: 190px; height: 190px; }
+      .akhir .slogan { font: 700 64px/1.2 var(--fon-paparan); margin-top: 36px; }
+      .akhir .url { font: 500 44px/1 var(--fon-mono); margin-top: 44px; }
+      .akhir .url b { display: inline-block; width: 18px; height: 18px; background: var(--aksen); margin-right: 18px; }
+      .akhir .halus { font: 500 32px/1.3 var(--fon-teks); color: var(--lembut); margin-top: 28px; }
+
+      .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(18,18,18,.86); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
-      <div id="s-buka" class="clip scene" data-start="0" data-duration="4.2" data-track-index="1" data-track-kind="graphics">
-        <div class="garis-aksen"></div>
-        <div id="buka-slogan" class="tajuk">{{slogan}}</div>
+
+      <!-- 1 · the problem listing (frame 0 = thumbnail) -->
+      <div id="s-iklan" class="clip scene" data-start="0" data-duration="8.2" data-track-index="1">
+        <div class="kiri" style="top:210px" data-line="buka">
+          <div class="baris"><span class="besar" id="ik-w">2000 W</span></div>
+          <div class="baris"><span class="sederhana" id="ik-ac" style="margin-top:28px">an air conditioner, 8 hours every night</span></div>
+          <p class="ayat" id="ik-soal">Will it really run?</p>
+        </div>
+        <div class="telefon" id="ik-tel" style="left:1180px;top:110px">
+          <div class="iklan" data-src="seed-005">
+            <div class="gambar">
+              <svg viewBox="0 0 240 170" width="300" height="212" aria-hidden="true">
+                <g fill="#1d3557" stroke="#c9d3da" stroke-width="2"><rect x="10" y="10" width="105" height="150" rx="3"/><rect x="125" y="10" width="105" height="150" rx="3"/></g>
+                <g stroke="#c9d3da" stroke-width="1.2"><path d="M10 47h105M10 85h105M10 122h105M45 10v150M80 10v150M125 47h105M125 85h105M125 122h105M160 10v150M195 10v150"/></g>
+              </svg>
+            </div>
+            <div class="isi">
+              <span class="tag">recreated listing</span>
+              <h3>Set Solar Lengkap 2000W Mentari Jaya</h3>
+              <p>Termasuk 2 panel 100W, inverter 2000W, bateri asid plumbum 12V 100Ah dan pengawal. <mark>Boleh jalan aircond 1HP 8 jam setiap malam.</mark></p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="s-tutup" class="clip scene" data-start="4.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics">
-        <div id="tutup-tajuk" class="tajuk">{{tajuk}}</div>
-        <div id="tutup-url" class="url">{{url}}</div>
+
+      <!-- 2 · read: the real home page, the example, the trace -->
+      <div id="s-baca" class="clip scene" data-start="8.2" data-duration="10.2" data-track-index="1">
+        <div class="pelayar penuh"><div class="bar"><i></i><i></i><i></i>nyata.sasateguh.com</div>
+          <div class="vp">
+            <img id="ba-home" src="work/ui/d-home.png" alt="" />
+            <img id="ba-sheet" src="work/ui/d-sheet.png" alt="" style="width:1100px;left:150px;top:60px;opacity:0" />
+            <img id="ba-trace" src="work/ui/d-trace-done.png" alt="" style="width:1100px;left:150px;top:420px;opacity:0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 · confirm: the person checks each read value -->
+      <div id="s-sahkan" class="clip scene" data-start="18.4" data-duration="8" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri">
+          <div class="baris"><span class="besar" id="sa-1">The model reads.</span></div>
+          <div class="baris"><span class="besar" id="sa-2" style="margin-top:24px">Code decides.</span></div>
+        </div>
+        <div class="pelayar kanan"><div class="bar"><i></i><i></i><i></i>Confirm what the listing says</div>
+          <div class="vp"><img id="sa-img" src="work/ui/d-confirm.png" alt="" /></div>
+        </div>
+      </div>
+
+      <!-- 4 · the kit verdict -->
+      <div id="s-kad" class="clip scene" data-start="26.4" data-duration="14.2" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri" data-line="kad">
+          <div class="baris"><span class="besar" id="ka-1">2000 W</span></div>
+          <p class="ayat" id="ka-2">is the inverter.</p>
+          <div class="baris"><span class="sederhana" id="ka-3" style="margin-top:40px">Panels: 200 W</span></div>
+          <p class="ayat" id="ka-4">Less than half of what the air conditioner needs.</p>
+        </div>
+        <div class="pelayar kanan" id="ka-web"><div class="bar"><i></i><i></i><i></i>nyata.sasateguh.com</div>
+          <div class="vp"><img id="ka-img" src="work/ui/d-kit.png" alt="" /></div>
+        </div>
+        <div class="telefon" id="ka-t1" style="left:880px;top:120px;opacity:0"><img src="work/ui/p-light-kit.png" alt="" /></div>
+        <div class="telefon" id="ka-t2" style="left:1340px;top:120px;opacity:0"><img src="work/ui/p-dark-kit.png" alt="" /></div>
+        <div class="cap-v tidak" id="ka-cap" style="left:980px;top:700px;opacity:0">Unsupported</div>
+      </div>
+
+      <!-- 5 · the door-mat panel -->
+      <div id="s-panel" class="clip scene" data-start="40.6" data-duration="12.1" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri" data-line="panel">
+          <div class="baris"><span class="sederhana" id="pa-1">300 W from a door mat</span></div>
+          <div class="baris"><span class="besar" id="pa-2" style="margin-top:36px">60%</span></div>
+          <p class="ayat" id="pa-3">efficiency needed. The best certified module on record: 34.4%.</p>
+        </div>
+        <div class="pelayar kanan"><div class="bar"><i></i><i></i><i></i>nyata.sasateguh.com</div>
+          <div class="vp"><img id="pa-img" src="work/ui/d-panel-math.png" alt="" /></div>
+        </div>
+        <div class="cap-v mustahil" id="pa-cap" style="left:1180px;top:660px;opacity:0">Impossible</div>
+      </div>
+
+      <!-- 6 · the lighter-socket inverter -->
+      <div id="s-penyongsang" class="clip scene" data-start="52.7" data-duration="13.1" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri" data-line="penyongsang">
+          <div class="baris"><span class="sederhana" id="pe-1">3000 W from a car's lighter socket</span></div>
+          <div class="baris"><span class="besar" id="pe-2" style="margin-top:36px">139 A</span></div>
+          <p class="ayat" id="pe-3">through a socket rated for 20 A.</p>
+        </div>
+        <div class="pelayar kanan"><div class="bar"><i></i><i></i><i></i>nyata.sasateguh.com</div>
+          <div class="vp"><img id="pe-img" src="work/ui/d-inverter-math.png" alt="" /></div>
+        </div>
+        <div class="cap-v mustahil" id="pe-cap" style="left:1180px;top:660px;opacity:0">Impossible</div>
+      </div>
+
+      <!-- 7 · honest: Unverifiable + questions for the seller -->
+      <div id="s-jujur" class="clip scene" data-start="65.8" data-duration="13" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri">
+          <div class="baris"><span class="besar" id="ju-1">No number, no guess.</span></div>
+          <p class="ayat" id="ju-2">Questions for the seller, in English, Malay or Indonesian. The buyer sends them.</p>
+        </div>
+        <div class="pelayar kanan"><div class="bar"><i></i><i></i><i></i>nyata.sasateguh.com</div>
+          <div class="vp"><img id="ju-img" src="work/ui/d-ask.png" alt="" style="top:40px" /></div>
+        </div>
+        <div class="cap-v tidak" id="ju-cap" style="left:1060px;top:620px;opacity:0;font-size:80px">Unverifiable</div>
+      </div>
+
+      <!-- 8 · how: the working, then the sun -->
+      <div id="s-cara" class="clip scene" data-start="78.8" data-duration="13.9" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri">
+          <ul class="senarai">
+            <li id="ca-1">The formula</li>
+            <li id="ca-2">The numbers put in</li>
+            <li id="ca-3">The limit, its source and access date</li>
+            <li id="ca-4">Sunlight from two public data sets</li>
+          </ul>
+        </div>
+        <div class="pelayar kanan"><div class="bar"><i></i><i></i><i></i>Show the math</div>
+          <div class="vp"><img id="ca-img" src="work/ui/d-kit-math.png" alt="" /><img id="ca-sun" src="work/ui/d-sun.png" alt="" style="opacity:0" /></div>
+        </div>
+      </div>
+
+      <!-- 9 · two sun sources agree -->
+      <div id="s-matahari" class="clip scene" data-start="92.7" data-duration="8.6" data-track-index="1">
+        <div class="nombor" data-line="matahari" style="top:170px">
+          <div class="baris"><div class="n" id="ma-n">3.4<small>%</small></div></div>
+          <p class="k" id="ma-k">median gap between the two sources <span>across 24 places in Malaysia, Singapore and Brunei</span></p>
+        </div>
+      </div>
+
+      <!-- 10 · the slider, real frames from the live card -->
+      <div id="s-geser" class="clip scene" data-start="101.3" data-duration="10.3" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri">
+          <div class="baris"><span class="besar" id="ge-1">Drag it.</span></div>
+          <p class="ayat" id="ge-2">The verdict changes exactly at the sourced limit. No model call, no new request.</p>
+        </div>
+        <div class="pelayar kanan" style="height:600px;top:210px"><div class="bar"><i></i><i></i><i></i>nyata.sasateguh.com</div>
+          <div class="vp" id="ge-vp"><img src="work/ui/d-slide-0.png" alt="" /><img src="work/ui/d-slide-1.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-2.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-3.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-4.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-5.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-6.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-7.png" alt="" style="opacity:0" /><img src="work/ui/d-slide-8.png" alt="" style="opacity:0" /></div>
+        </div>
+      </div>
+
+      <!-- 11 · the test numbers, one at a time -->
+      <div id="s-angka" class="clip scene" data-start="111.6" data-duration="12.1" data-track-index="1">
+        <div class="nombor" data-line="angka" id="an-a"><div class="baris"><div class="n">17</div></div><p class="k">physics rules</p></div>
+        <div class="nombor" data-line="angka" id="an-b" style="opacity:0"><div class="baris"><div class="n">0</div></div><p class="k">false alarms <span>on 30 real products from maker datasheets</span></p></div>
+        <div class="nombor" data-line="angka" id="an-c" style="opacity:0"><div class="baris"><div class="n">41<small> of 41</small></div></div><p class="k">planted claims caught <span>in 41 recreated listings</span></p></div>
+      </div>
+
+      <!-- 12 · the model's part, measured -->
+      <div id="s-model" class="clip scene" data-start="123.7" data-duration="13" data-track-index="1">
+        <div class="nombor" data-line="model" id="mo-a"><div class="baris"><div class="n">95.7<small>%</small></div></div><p class="k">of fields read right <span>by Claude Haiku</span></p></div>
+        <div class="nombor" data-line="model" id="mo-b" style="opacity:0"><div class="baris"><div class="n">36<small> of 41</small></div></div><p class="k">caught from the raw listing <span>with no human edits</span></p></div>
+        <div class="nombor" data-line="model" id="mo-c" style="opacity:0"><div class="baris"><div class="sederhana" style="font-size:150px;line-height:.95">Under a tenth of a US cent</div></div><p class="k">per read</p></div>
+      </div>
+
+      <!-- 13 · an agent uses the same checks (recorded run, docs/mcp-run.md) -->
+      <div id="s-mcp" class="clip scene gelap" data-start="136.7" data-duration="13.8" data-track-index="1">
+        <div class="terminal" id="mc-t">
+<span class="t lembut" data-src="mcp">$ uv run python examples/agent.py</span><span class="t" data-src="mcp">Request: Off-grid kit for a small house in Kota Bharu: run a 60 W fridge 24 hours.</span><span class="t lembut" data-src="mcp">Connected to https://nyata.sasateguh.com/mcp; tools: check_panel, check_battery, check_kit</span>
+<span class="t" data-src="mcp">[A] SuriaMax 3000W Solar Kit</span><span class="t lembut" data-src="mcp">  - PV-01 impossible: This panel would beat every certified module on record, and the physical limit of a single-junction cell.</span><span class="t gugur" data-src="mcp">  -> drop: the listing's own numbers do not hold</span>
+<span class="t" data-src="mcp">[B] TeraVolt 400W Panel Kit with 100Ah battery (recreated listing)</span><span class="t lembut" data-src="mcp">  findings: possible 9, unverifiable 1</span><span class="t ok" data-src="mcp">  -> keep</span>
+<span class="t" data-src="mcp">[C] HijauSol 200W kit, 'runs fridge all day' (recreated listing)</span><span class="t lembut" data-src="mcp">  - KT-03 unsupported: The set cannot run this load for the promised hours. Even on the kindest reading it falls short.</span><span class="t gugur" data-src="mcp">  -> drop: the listing's own numbers do not hold</span>
+<span class="t cadang" data-src="mcp">Recommendation: [B] TeraVolt 400W Panel Kit with 100Ah battery (recreated listing)</span></div>
+      </div>
+
+      <!-- 14 · who it is for -->
+      <div id="s-siapa" class="clip scene" data-start="150.5" data-duration="8.7" data-track-index="1">
+        <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
+        <div class="kiri" style="width:900px">
+          <ul class="senarai">
+            <li id="si-1">Buyers<span>before they pay</span></li>
+            <li id="si-2">Small solar shops<span>answering "will it run my aircond?"</span></li>
+            <li id="si-3">Marketplaces<span>as a listing-check API</span></li>
+          </ul>
+        </div>
+        <div class="telefon" style="left:1150px;top:120px"><img src="work/ui/p-dark-home.png" alt="" /></div>
+        <div class="telefon" style="left:1460px;top:170px;opacity:0" id="si-t"><img src="work/ui/p-light-home.png" alt="" /></div>
+      </div>
+
+      <!-- 15 · honest limits -->
+      <div id="s-had" class="clip scene" data-start="159.2" data-duration="14.5" data-track-index="1">
+        <div class="kiri" style="width:1500px;top:170px" data-line="had">
+          <div class="baris"><span class="sederhana" id="ha-1">It judges what the listing says, not the hardware.</span></div>
+          <div class="nombor" style="position:static;margin-top:40px;opacity:0" id="ha-2"><div class="n" style="font-size:300px">2<small> of 12</small></div><p class="k">listings written to slip past it were caught blind.</p></div>
+          <p class="ayat" id="ha-3" style="opacity:0;font-weight:700;font-size:52px;color:var(--dakwat)">So a person confirms every value.</p>
+        </div>
+      </div>
+
+      <!-- 16 · next -->
+      <div id="s-seterus" class="clip scene" data-start="173.7" data-duration="9.6" data-track-index="1">
+        <div class="kiri" style="width:1500px">
+          <div class="baris"><span class="besar" id="se-0">Next</span></div>
+          <ul class="senarai" style="margin-top:56px">
+            <li id="se-1">Sources for the limits that still say Unverifiable</li>
+            <li id="se-2">More appliance profiles</li>
+            <li id="se-3">A reader that asks when a unit is unclear</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 17 · end card -->
+      <div id="s-tutup" class="clip scene akhir" data-start="183.3" data-duration="7.99" data-track-index="1">
+        <div class="tajuk" id="tu-1"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>{{tajuk}}</div>
+        <div class="slogan" id="tu-2">{{slogan}}</div>
+        <div class="url" id="tu-3"><b></b>{{url}}</div>
+        <div class="halus" id="tu-4">Built during Agent Stack 48.</div>
         <div class="halus">{{label_ai}}</div>
       </div>
+
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
@@ -39,9 +310,89 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#buka-slogan", { y: 24 }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);  // bingkai 0 = kandungan (lakaran pemain sosial)
-      tl.fromTo("#tutup-tajuk", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "power3.out" }, 4.3);
-      tl.fromTo("#tutup-url", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9);
+      const masuk = (sel, t, d = 0.5) => tl.fromTo(sel, { yPercent: 105 }, { yPercent: 0, duration: d, ease: "expo.out" }, t);
+      const muncul = (sel, t, d = 0.35) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d, ease: "power2.out" }, t);
+      const hilang = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const cop = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, t);
+      const geser = (sel, t, d, y, s = 1) => tl.fromTo(sel, { y: 0, scale: s }, { y, scale: s, duration: d, ease: "sine.inOut" }, t);
+
+      // 1 · frame 0 already shows the listing; only small settles
+      tl.fromTo("#ik-tel", { y: 16 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#ik-soal", { opacity: 0.0 }, { opacity: 1, duration: 0.4 }, 5.2);
+
+      // 2 · home page push-in, then the example and its trace (Paste 9.6 s, model 11.9 s)
+      tl.fromTo("#ba-home", { scale: 1 }, { scale: 1.08, duration: 1.4, ease: "sine.inOut" }, 8.2);
+      tl.to("#ba-home", { opacity: 0, duration: 0.4 }, 9.6);
+      muncul("#ba-sheet", 9.6, 0.4);
+      tl.to("#ba-sheet", { y: -40, duration: 0.6, ease: "expo.out" }, 11.8);
+      muncul("#ba-trace", 11.9, 0.4);
+
+      // 3 · confirm (K3: the model never decides)
+      masuk("#sa-1", 18.5); masuk("#sa-2", 21.6);
+      geser("#sa-img", 18.6, 7.4, -1520, 0.94);
+
+      // 4 · kit: inverter 28.6, panels 29.5, less than half 34.8, Unsupported 37.8
+      masuk("#ka-1", 26.6); muncul("#ka-2", 28.5); masuk("#ka-3", 29.4); muncul("#ka-4", 34.7);
+      geser("#ka-img", 26.6, 7.6, -420, 0.94);
+      hilang("#ka-web", 34.6, 0.4);
+      muncul("#ka-t1", 34.8, 0.4); muncul("#ka-t2", 35.1, 0.4);
+      cop("#ka-cap", 37.8);
+
+      // 5 · panel: sixty 45.1, best 46.8, Impossible 50.3
+      masuk("#pa-1", 40.8); masuk("#pa-2", 45.0); muncul("#pa-3", 46.7);
+      geser("#pa-img", 41.0, 9.0, -380, 0.94);
+      cop("#pa-cap", 50.3);
+
+      // 6 · inverter: hundred-and-thirty-nine 59.7, Impossible 63.2
+      masuk("#pe-1", 52.9); masuk("#pe-2", 59.5); muncul("#pe-3", 60.6);
+      geser("#pe-img", 53.2, 9.6, -420, 0.94);
+      cop("#pe-cap", 63.2);
+
+      // 7 · honest: Unverifiable 69.9, questions 71.6
+      masuk("#ju-1", 66.0); cop("#ju-cap", 69.9); hilang("#ju-cap", 71.4); muncul("#ju-2", 71.5);
+      tl.fromTo("#ju-img", { scale: 0.94 }, { scale: 1.0, duration: 12, ease: "sine.inOut" }, 66.0);
+
+      // 8 · how: formula 81.5, sunlight 85.6
+      masuk("#ca-1", 80.9, 0.5); masuk("#ca-2", 82.2, 0.5); masuk("#ca-3", 83.4, 0.5); masuk("#ca-4", 85.5, 0.5);
+      geser("#ca-img", 79.0, 6.4, -560, 0.94);
+      muncul("#ca-sun", 85.5, 0.5); tl.set("#ca-sun", { scale: 0.94 }, 85.5);
+
+      // 9 · sun sources
+      masuk("#ma-n", 92.9, 0.6); muncul("#ma-k", 93.6);
+
+      // 10 · slider: frames from the live card, Impossible -> Unverifiable -> Possible
+      masuk("#ge-1", 101.5);  muncul("#ge-2", 103.9);
+      document.querySelectorAll("#ge-vp img").forEach((im, i) => { if (i) tl.set(im, { opacity: 1 }, 102.6 + i * 0.75); });
+
+      // 11 · numbers: Seventeen 112.2, thirty 114.0, zero 116.9, forty-one 118.4
+      masuk("#an-a .n", 111.8, 0.5);
+      tl.set("#an-a", { opacity: 0 }, 114.0); tl.set("#an-b", { opacity: 1 }, 114.0); masuk("#an-b .n", 114.0, 0.5);
+      tl.set("#an-b", { opacity: 0 }, 118.3); tl.set("#an-c", { opacity: 1 }, 118.3); masuk("#an-c .n", 118.3, 0.5);
+
+      // 12 · model: ninety-five 125.9, thirty-six 131.5, costs 133.4
+      masuk("#mo-a .n", 125.7, 0.5);
+      tl.set("#mo-a", { opacity: 0 }, 128.6); tl.set("#mo-b", { opacity: 1 }, 128.6); masuk("#mo-b .n", 128.6, 0.5);
+      tl.set("#mo-b", { opacity: 0 }, 133.3); tl.set("#mo-c", { opacity: 1 }, 133.3); masuk("#mo-c .sederhana", 133.3, 0.5);
+
+      // 13 · recorded MCP run, line by line (three 141.9, Two 143.9, keeps 145.5)
+      document.querySelectorAll("#mc-t .t").forEach((s, i) => {
+        const at = [137.0, 137.6, 138.2, 139.6, 140.2, 140.8, 141.4, 141.8, 142.2, 142.7, 143.1, 143.5, 145.5][i];
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, at);
+      });
+
+      // 14 · who: buyers 151.6, shops 153.6, marketplaces 156.1
+      masuk("#si-1", 151.4); masuk("#si-2", 153.5); masuk("#si-3", 156.0); muncul("#si-t", 156.0, 0.5);
+
+      // 15 · limits: only 167.6, why 170.2
+      masuk("#ha-1", 159.5, 0.6); muncul("#ha-2", 166.8, 0.4); masuk("#ha-2 .n", 166.8, 0.6); muncul("#ha-3", 170.1);
+
+      // 16 · next: sources 174.8, appliance 178.4, reader 179.9
+      masuk("#se-0", 173.9); masuk("#se-1", 174.7); masuk("#se-2", 178.3); masuk("#se-3", 179.8);
+
+      // 17 · end card
+      tl.fromTo("#tu-1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 183.4);
+      muncul("#tu-2", 184.0); muncul("#tu-3", 184.6); muncul("#tu-4", 185.2);
+
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

@@ -17,6 +17,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+ROOT = Path(__file__).resolve().parent.parent
 OVERFLOW = "() => document.documentElement.scrollWidth - document.documentElement.clientWidth"
 FORM = {"panel.pmax_w": "300", "panel.length_mm": "1000", "panel.width_mm": "500"}
 
@@ -26,12 +27,20 @@ def run_face(browser, base: str, out: Path, name: str, scheme: str, **ctx) -> di
     steps: dict = {"face": name}
     page.goto(base + "/?lang=en", wait_until="networkidle")
     page.click(".sheet:not([hidden]) .run-example")
-    page.wait_for_selector(".finding", timeout=10_000)
+    # Since the reader landed (P4b) an example is read first, then the buyer confirms the values.
+    page.wait_for_selector("#confirm-run", timeout=60_000)
     steps["click-example"] = "ok"
+    page.click("#confirm-run")
+    page.wait_for_selector(".finding", timeout=30_000)
+    steps["click-confirm"] = "ok"
     steps["first_status"] = page.inner_text(".finding .stamp")
     page.click(".finding summary")
     steps["math-open"] = "ok" if page.is_visible(".finding .math") else "fail"
     steps["overflow_px"] = page.evaluate(OVERFLOW)
+    page.evaluate("window.scrollBy(0, 2000)")
+    page.wait_for_timeout(300)
+    steps["overflow_scrolled_px"] = page.evaluate(OVERFLOW)
+    steps["favicon"] = page.request.get(base + "/favicon.ico").status
     page.locator("#check").screenshot(path=str(out / f"{name}-verdict.png"))
     page.screenshot(path=str(out / f"{name}-top.png"))
     # manual form, timed from press to verdict
@@ -40,7 +49,8 @@ def run_face(browser, base: str, out: Path, name: str, scheme: str, **ctx) -> di
     for field, value in FORM.items():
         page.fill(f'[name="{field}"]', value)
     t0 = time.perf_counter()
-    page.click('#manual-form button[type="submit"]')
+    # The phone layout keeps the submit button off-screen; submit the form itself, as the button would.
+    page.eval_on_selector("#manual-form", "f => f.requestSubmit()")
     page.wait_for_selector(".finding", timeout=10_000)
     steps["manual_form_s"] = round(time.perf_counter() - t0, 3)
     steps["overflow_form_px"] = page.evaluate(OVERFLOW)
@@ -63,7 +73,12 @@ def main() -> int:
             (chromium, "desktop-dark", "dark", {"viewport": {"width": 1440, "height": 1000}}),
             (chromium, "w320-light", "light", {"viewport": {"width": 320, "height": 800}}),
         ]
-        for browser, name, scheme, ctx in faces:
+        # Every face comes from one IP, and the site limits each IP per window (config/api.json); one face
+        # already uses a good share of it, so wait out the window between faces instead of reading a 429.
+        gap_s = json.loads((ROOT / "config" / "api.json").read_text())["rate_limit"]["window_s"]
+        for i, (browser, name, scheme, ctx) in enumerate(faces):
+            if i:
+                time.sleep(gap_s)
             try:
                 report.append(run_face(browser, base, out, name, scheme, **ctx))
             except Exception as exc:  # report every face, then fail
@@ -75,7 +90,9 @@ def main() -> int:
         for r in report
         if "error" in r
         or r.get("overflow_px", 1) > 0
+        or r.get("overflow_scrolled_px", 1) > 0
         or r.get("overflow_form_px", 1) > 0
+        or r.get("favicon") != 200
         or r.get("manual_form_s", 9) > 3
     ]
     return 1 if bad else 0

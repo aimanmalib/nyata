@@ -1,7 +1,9 @@
 """The demo video script stays tied to the product (ADR 0019).
 
-Every caption number comes from docs/TEST-RESULTS.md, the README (event name) or the engine's own output on
-the demo's example listings; the voice timeline matches the script and stays inside the length the PRD sets.
+Each caption's numbers, digits and number words alike, must equal the numbers its own labelled source gives:
+a bold value on a named line of docs/TEST-RESULTS.md, a value or formula output from the engine on the demo's
+example listings, the recorded MCP run, or the README (event name). A number that merely appears somewhere
+else in those files does not count. The voice timeline matches the script and stays inside the PRD length.
 """
 
 from __future__ import annotations
@@ -10,50 +12,164 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from nyata import bench, config, engine
 
 ROOT = Path(__file__).resolve().parents[1]
 VIDEO = ROOT / "video"
 LENGTH_S = (185, 205)  # PRD 9.1 target length
 NUM = re.compile(r"\d+(?:\.\d+)?")
-
-
-def _numbers(text: str) -> set[float]:
-    return {float(n) for n in NUM.findall(text.replace(",", ""))}
-
-
-def _sources() -> set[float]:
-    found = _numbers((ROOT / "docs" / "TEST-RESULTS.md").read_text(encoding="utf-8"))
-    found |= _numbers((ROOT / "README.md").read_text(encoding="utf-8"))
-    ids = set(config.site()["examples"]["ids"])
-    for s in bench.seeded():
-        if s.id not in ids:
-            continue
-        found |= {float(c.value) for c in s.claims if isinstance(c.value, int | float)}
-        for f in engine.check_claims(s.claims):
-            found |= _numbers(f.substitution or "")
-    return found
-
-
-def _known(n: float, src: set[float]) -> bool:
-    return any(abs(n - v) < 0.5 if n >= 10 else abs(n - v) < 1e-9 for v in src) or any(
-        abs(n - 100 * v) < 0.05 for v in src if v < 1
+# Count words the captions may use. "one" is left out: the script uses it as a pronoun ("keeps the one").
+WORDS = {
+    w: i
+    for i, w in enumerate(
+        "zero _ two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen"
+        " seventeen eighteen nineteen twenty".split()
     )
+    if w != "_"
+}
+WORD = re.compile(r"\b(" + "|".join(WORDS) + r")\b", re.IGNORECASE)
+
+
+def _numbers(text: str) -> list[float]:
+    """Digits and count words in reading order, rounded to one decimal."""
+    text = text.replace(",", "")
+    found = [(m.start(), float(m.group())) for m in NUM.finditer(text)]
+    found += [(m.start(), float(WORDS[m.group().lower()])) for m in WORD.finditer(text)]
+    return sorted(round(n, 1) for _, n in found)
+
+
+def _sections() -> dict[str, str]:
+    """TEST-RESULTS split at every ## or ### heading, keyed by heading text (H10 blind ≠ H10 after fixes)."""
+    text = (ROOT / "docs" / "TEST-RESULTS.md").read_text(encoding="utf-8")
+    parts = re.split(r"^#{2,3} (.+)$", text, flags=re.MULTILINE)
+    return {parts[i].strip(): parts[i + 1] for i in range(1, len(parts), 2)}
+
+
+def _line(section: str, label: str) -> str:
+    """The one line of a section that starts with label."""
+    body = next(v for k, v in _sections().items() if k.startswith(section))
+    lines = [ln for ln in body.splitlines() if ln.lstrip("-| ").startswith(label)]
+    assert len(lines) == 1, (section, label, lines)
+    return lines[0]
+
+
+def _bold(section: str, label: str) -> list[str]:
+    """Bold values on the one line of a section that starts with label."""
+    return re.findall(r"\*\*([^*]+)\*\*", _line(section, label))
+
+
+def _num(s: str) -> float:
+    return float(NUM.search(s.replace(",", "")).group())
+
+
+def _pair(section: str, label: str) -> tuple[float, float]:
+    n, m = (float(x) for x in re.match(r"\s*(\d+) / (\d+)", _bold(section, label)[0]).groups())
+    return n, m
+
+
+def _example(sid: str) -> tuple[dict, dict]:
+    """Claim values and rule substitutions of one demo example listing."""
+    assert sid in config.site()["examples"]["ids"]
+    s = next(x for x in bench.seeded() if x.id == sid)
+    claims = {c.field: c.value for c in s.claims}
+    subs = {f.rule_id: f.substitution or "" for f in engine.check_claims(s.claims)}
+    return claims, subs
+
+
+def _find(pattern: str, text: str) -> list[float]:
+    m = re.search(pattern, text)
+    assert m, (pattern, text)
+    return [float(g) for g in m.groups()]
+
+
+def _expected() -> tuple[dict[str, list[float]], dict[str, list[tuple[str, bool]]]]:
+    """Numbers each caption must carry, and phrases that must appear when their source condition holds."""
+    kit, kit_sub = _example("seed-005")
+    pan, pan_sub = _example("seed-001")
+    inv, inv_sub = _example("seed-003")
+    ratio, limit = _find(r"= ([\d.]+) > ([\d.]+)$", pan_sub["PV-01"])
+    amps, socket = _find(r"= ([\d.]+) A > socket ([\d.]+) A", inv_sub["IN-02"])
+    (panels_w,) = _find(r"panels [\d.]+ W x [\d.]+ = ([\d.]+) W", kit_sub["KT-05"])
+    (need,) = _find(r"= ([\d.]+) Wh; yield", kit_sub["KT-03"])
+    (supply,) = _find(r"supply \(yield \+ battery\) = ([\d.]+) Wh", kit_sub["KT-03"])
+    h1 = _num(_bold("H1", "Rules implemented")[0])
+    products = _num(_bold("H2", "Products")[0])
+    false_alarms = _num(_bold("H2", "False alarms")[0])
+    listings = _num(_bold("H3", "Listings")[0])
+    h3 = _pair("H3", "Planted findings caught")
+    h4 = _pair("H4", "Planted findings caught end to end")
+    accuracy = _num(_bold("H4", "**all**")[-1])
+    places, median = (_num(v) for v in _bold("H6", "Horizontal peak sun hours"))
+    (max_cost,) = _find(r"max USD ([\d.]+)", _line("H8", "Model read per listing"))
+    h10 = _pair("H10 · Adversarial", "Caught (Impossible")
+    run = (ROOT / "docs" / "mcp-run.md").read_text(encoding="utf-8")
+    calls, drops = run.count("  call check_kit("), run.count("  -> drop")
+    sun = [k for k, v in config.load("sunlight").items() if isinstance(v, dict) and "url" in v]
+    event = _find(r"Agent Stack (\d+)", (ROOT / "README.md").read_text(encoding="utf-8"))
+    nums = {
+        "buka": [kit["headline_w"], kit["hours"]],
+        "kad": [kit["headline_w"], panels_w],
+        "panel": [pan["pmax_w"], 100 * ratio, 100 * limit],
+        "penyongsang": [inv["headline_w"], round(amps), socket],
+        "cara": [len(sun)],
+        "matahari": [places, len(sun), median],
+        "angka": [h1, products, false_alarms, listings, *h3],
+        "model": [accuracy, *h4],
+        "mcp": [calls, drops],
+        "had": list(h10),
+        "tutup": event,
+    }
+    phrases = {
+        "kad": [("less than half", supply < need / 2)],
+        "model": [("under a tenth of a US cent", max_cost < 0.001)],
+        "mcp": [("keeps the one", calls - drops == 1)],
+    }
+    return {k: sorted(round(float(n), 1) for n in v) for k, v in nums.items()}, phrases
 
 
 def _load(name: str) -> dict:
     return json.loads((VIDEO / name).read_text(encoding="utf-8"))
 
 
-def test_every_caption_number_has_a_source():
-    src = _sources()
-    missing = [
-        (b["id"], n)
-        for b in _load("skrip.json")["baris"]
-        for n in sorted(_numbers(b["sari"]))
-        if not _known(n, src)
+def _mismatches(lines: list[dict]) -> list[tuple]:
+    nums, phrases = _expected()
+    bad = [
+        (b["id"], _numbers(b["sari"]), nums.get(b["id"], []))
+        for b in lines
+        if _numbers(b["sari"]) != nums.get(b["id"], [])
     ]
-    assert missing == []
+    bad += [
+        (b["id"], p) for b in lines for p, holds in phrases.get(b["id"], []) if not (holds and p in b["sari"])
+    ]
+    return bad
+
+
+def test_every_caption_number_matches_its_labelled_source():
+    assert _mismatches(_load("skrip.json")["baris"]) == []
+
+
+@pytest.mark.parametrize(
+    ("line", "old", "new"),
+    [
+        ("model", "36 of 41", "37 of 41"),
+        ("matahari", "3.4%", "4.4%"),
+        ("had", "only 2 of 12", "only 3 of 12"),
+        ("angka", "Seventeen", "Eighteen"),
+        ("buka", "eight hours", "nine hours"),
+        ("kad", "less than half", "less than a third"),
+        ("model", "95.7%", "96.7%"),
+        ("penyongsang", "139 A", "140 A"),
+        ("mcp", "Two fail", "Three fail"),
+    ],
+)
+def test_a_changed_caption_number_fails(line, old, new):
+    lines = _load("skrip.json")["baris"]
+    target = next(b for b in lines if b["id"] == line)
+    assert old in target["sari"]
+    target["sari"] = target["sari"].replace(old, new)
+    assert _mismatches(lines) != []
 
 
 def test_timeline_matches_script_and_length():

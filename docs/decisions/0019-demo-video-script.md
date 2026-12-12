@@ -22,7 +22,13 @@ an end card), a length of 185 to 205 s, English captions burned in, and the hous
   against 34.4 %, 139 A against 20 A, "less than half" of the air conditioner's need) are the engine's own output on those
   listings, so the captures will show them. Read cost is said as "under a tenth of a US cent" (H8 mean USD 0.0004), because
   "four hundredths of a cent" was heard as "four hundred" in the local transcription check.
-- **Length.** 17 voice lines, 155.6 s of speech; `video/filem.json` places them with a 1.2 s gap and holds after the read
+- **Checked by a test.** `tests/test_video_script.py` gives each caption the exact list of numbers it must say, digits and
+  count words alike ("Seventeen", "eight hours"), each read from its own labelled source: the bold value on a named
+  `docs/TEST-RESULTS.md` line (H10 blind, not after fixes), the engine output on the example listing, the recorded MCP
+  run in `docs/mcp-run.md`, or the README event name. Phrases that stand for a number ("less than half", "under a tenth
+  of a US cent", "keeps the one") are checked against their source condition. A number found elsewhere in those files
+  does not count, and a test changes nine caption numbers one at a time to prove each change fails.
+- **Length.** 17 voice lines, 155.1 s of speech (sum of the voice file lengths); `video/filem.json` places them with a 1.2 s gap and holds after the read
   trace, the verdict cards, the slider and the MCP run, for a total of 191.3 s. The product is on screen from 8.8 s.
 - **Wording.** Captions name the sun sources as "two public data sets, one from the European Commission and one from
   NASA" (the house style check rejects all-caps words in captions). The voice reads the product name as "Nyah-tah" so the

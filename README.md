@@ -5,7 +5,7 @@
 <p align="center"><a href="https://github.com/aimanmalib/nyata/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/nyata/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"> <img src="https://img.shields.io/badge/MCP-3%20tools-ff2f00" alt="MCP: 3 tools"> <img src="https://img.shields.io/badge/Agent%20Stack%2048-Track%2001-181818" alt="Agent Stack 48, track 01"></p>
 
 <p align="center"><b>Real watts only: a physics check for solar kit listings.</b> · <i>Hanya watt yang nyata: semakan fizik untuk iklan set solar.</i><br>
-<a href="https://nyata.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF, 12)</a> · <a href="#judges-path-2-minutes">judge's path</a> · <a href="#run-it">run it</a> · <a href="#for-agents-mcp-and-http">MCP tools</a> · <a href="docs/TEST-RESULTS.md">test results</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://nyata.sasateguh.com"><b>live demo</b></a> · <a href="docs/deck.pdf">slides (PDF, 12)</a> · <a href="#judges-in-2-minutes">judges in 2 minutes</a> · <a href="#run-it">run it</a> · <a href="#for-agents-mcp-and-http">MCP tools</a> · <a href="docs/TEST-RESULTS.md">test results</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 On 30 real products from maker datasheets, Nyata raised 0 false alarms. On 41 recreated listings, it caught 41 of 41 planted false claims ([test results](docs/TEST-RESULTS.md)).
@@ -27,7 +27,7 @@ three MCP tools and an HTTP API.
 Built during **Agent Stack 48: AI Agents & Tools Hackathon** (lablab.build, 11 to 13 December 2026) for track 01, Specialized AI Agents. Every
 commit is inside the official build window.
 
-## Judge's path (2 minutes)
+## Judges in 2 minutes
 
 1. Open <https://nyata.sasateguh.com>. No sign-up.
 2. On the first recreated listing, press **Read this listing**. Watch the read, look at the values it found (each one is

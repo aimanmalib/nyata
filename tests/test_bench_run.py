@@ -67,3 +67,32 @@ def test_adversarial_score_uses_committed_readings_for_every_listing():
         prefix = run.RULE_PREFIX[r["target"]]
         assert all(f.rule_id.startswith(prefix) for f in r["on_target"])
         assert r["caught"] == any(f.status in run.FLAGS for f in r["on_target"])
+
+
+def test_after_fixes_score_is_a_separate_labelled_section_and_never_replaces_the_blind_one(tmp_path):
+    run = _module("run")
+    blind = run.score_adversarial()
+    assert run.h10_after_section(blind, None) == []
+    if not run.ADV_AFTER.exists():
+        return
+    after = run.score_adversarial(run.ADV_AFTER)
+    assert [r["id"] for r in after["rows"]] == [r["id"] for r in blind["rows"]]
+    lines = run.h10_after_section(blind, after)
+    assert "### H10 after fixes (not blind)" in lines
+    assert any("**not blind**" in line for line in lines)
+    head = run.h10_section(blind)
+    assert not any("after fixes" in line for line in head)
+
+
+def test_after_fixes_notes_name_real_listings_and_wrong_reason_catches_are_caught_rows():
+    run = _module("run")
+    if not run.ADV_AFTER.exists():
+        return
+    notes = json.loads(run.ADV_AFTER_NOTES.read_text(encoding="utf-8"))
+    after = {r["id"]: r for r in run.score_adversarial(run.ADV_AFTER)["rows"]}
+    for listing, note in notes.items():
+        if listing.startswith("_"):
+            continue
+        assert listing in after, listing
+        if note.startswith("Caught for the wrong reason"):
+            assert after[listing]["caught"], listing

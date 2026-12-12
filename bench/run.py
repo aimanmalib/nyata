@@ -6,6 +6,7 @@ Offline by default: it reruns the engine on the committed sets and reuses the co
 (bench/readings.json) and sun-hour lookups (bench/sunlight.json). On the host with the model key:
   uv run python bench/run.py --read   # read every seeded listing with the model again (spend -> ledger)
   uv run python bench/run.py --adversarial  # read the H10 adversarial listings again (spend -> ledger)
+  uv run python bench/run.py --adversarial-after  # the same, saved as the non-blind "after fixes" score
   uv run python bench/run.py --sun    # look the bench places up in PVGIS and NASA POWER again
 """
 
@@ -32,6 +33,8 @@ SUNLIGHT = HERE / "sunlight.json"
 IMAGES = HERE / "seeded" / "images"
 ADVERSARIAL = HERE / "adversarial"
 ADV_READINGS = ADVERSARIAL / "readings.json"
+ADV_AFTER = ADVERSARIAL / "readings-after-fixes.json"  # read with the ADR 0016 notes: not blind
+ADV_AFTER_NOTES = ADVERSARIAL / "after-notes.json"  # reviewer caveats per listing, shown in the table
 RULE_PREFIX = {"panel": "PV", "battery": "BT", "inverter": "IN", "controller": "CC", "kit": "KT"}
 OUT = config.ROOT / "docs" / "TEST-RESULTS.md"
 FLAGS = {Status.IMPOSSIBLE, Status.INCONSISTENT}
@@ -261,7 +264,7 @@ def adversarial() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ADVERSARIAL.glob("adv-*.json"))]
 
 
-def read_adversarial() -> None:
+def read_adversarial(path: Path = ADV_READINGS) -> None:
     """H10: read each adversarial listing with the model, as the demo does (text only, no confirmation)."""
     from nyata import llm
 
@@ -275,14 +278,14 @@ def read_adversarial() -> None:
         out[a["id"]]["dropped"] = r.dropped
         print(f"{a['id']}: {r.mode} {len(claims)} claims {r.usd:.5f} USD {ms:.0f} ms")
     meta = {"model": config.llm()["model"], "read_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")}
-    ADV_READINGS.write_text(json.dumps({"meta": meta, "listings": out}, indent=1) + "\n", encoding="utf-8")
+    path.write_text(json.dumps({"meta": meta, "listings": out}, indent=1) + "\n", encoding="utf-8")
 
 
-def score_adversarial() -> dict | None:
+def score_adversarial(path: Path = ADV_READINGS) -> dict | None:
     """Caught = an Impossible or Inconsistent finding from a rule on the component the adversary targeted."""
-    if not ADV_READINGS.exists():
+    if not path.exists():
         return None
-    data = json.loads(ADV_READINGS.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
     rows = []
     for a in adversarial():
         r = data["listings"].get(a["id"])
@@ -461,13 +464,55 @@ def report(ctl: dict, seed: dict, reads: dict | None, sun: dict | None, h1: tupl
             f" p95 {quantile(m, 0.95) / 1000:.1f} s.",
         ]
     L += h10_section(score_adversarial())
+    L += h10_after_section(score_adversarial(), score_adversarial(ADV_AFTER))
     return "\n".join(L) + "\n"
+
+
+def h10_after_section(blind: dict | None, after: dict | None) -> list[str]:
+    """Second H10 score, read with the ADR 0016 reading notes. Not blind: the notes came from the misses."""
+    if not blind or not after:
+        return []
+    caught = sum(r["caught"] for r in after["rows"])
+    was = {r["id"]: r["caught"] for r in blind["rows"]}
+    notes = json.loads(ADV_AFTER_NOTES.read_text(encoding="utf-8")) if ADV_AFTER_NOTES.exists() else {}
+    wrong = [i for i, n in notes.items() if n.startswith("Caught for the wrong reason")]
+    table = [
+        [
+            r["id"],
+            r["target"],
+            "caught" if was.get(r["id"]) else "missed",
+            ", ".join(f"{f.rule_id} {f.status.value}" for f in r["on_target"]) or "no rule ran",
+            "**caught**" if r["caught"] else "missed",
+            notes.get(r["id"], ""),
+        ]
+        for r in after["rows"]
+    ]
+    meta = after["meta"]
+    return [
+        "",
+        "### H10 after fixes (not blind)",
+        "",
+        "- The same 12 listings, read again after reading notes were added to the reader prompt"
+        " (`config/llm.json` `reader.reading_notes`, [ADR 0016](decisions/0016-reader-notes-after-h10.md)).",
+        "  The notes were written from the blind misses, so this score is **not blind**."
+        " No rule or limit was changed. The blind score above is the H10 number.",
+        f"- Read by `{meta['model']}` ({meta['read_at']}; total USD {after['usd']:.4f}).",
+        f"- Caught after fixes: **{caught} / {len(after['rows'])} ({pct(caught, len(after['rows']))})**"
+        + (f", of which {len(wrong)} for the wrong reason (see note)." if wrong else "."),
+        "",
+        *_table(["listing", "target", "blind", "rules on target after fixes", "after fixes", "note"], table),
+    ]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--read", action="store_true", help="read every seeded listing with the model again")
     ap.add_argument("--adversarial", action="store_true", help="read the H10 adversarial listings again")
+    ap.add_argument(
+        "--adversarial-after",
+        action="store_true",
+        help="read them with today's reader as the non-blind score",
+    )
     ap.add_argument(
         "--sun", action="store_true", help="look the bench places up in PVGIS and NASA POWER again"
     )
@@ -478,6 +523,8 @@ def main() -> int:
         look_up_sun()
     if args.adversarial:
         read_adversarial()
+    if args.adversarial_after:
+        read_adversarial(ADV_AFTER)
     ctl, seed = run_controls(), run_seeded()
     sun = json.loads(SUNLIGHT.read_text(encoding="utf-8")) if SUNLIGHT.exists() else None
     OUT.write_text(report(ctl, seed, score_readings(), sun, h1_counts()), encoding="utf-8")

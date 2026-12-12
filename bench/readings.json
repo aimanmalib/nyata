@@ -1,15 +1,15 @@
 {
  "meta": {
   "model": "claude-haiku-5-5",
-  "read_at": "2026-12-11 21:46 UTC"
+  "read_at": "2026-12-12 00:24 UTC"
  },
  "listings": {
   "seed-001": {
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00042110000000000004,
-   "ms": 3016,
+   "usd": 0.0004646,
+   "ms": 2911,
    "claims": [
     [
      "panel",
@@ -58,8 +58,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003523,
-   "ms": 2375,
+   "usd": 0.00041830000000000003,
+   "ms": 2497,
    "claims": [
     [
      "battery",
@@ -98,18 +98,13 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.00042530000000000004,
-   "ms": 2374,
+   "usd": 0.0004908,
+   "ms": 2685,
    "claims": [
     [
      "inverter",
      "headline_w",
      3000.0
-    ],
-    [
-     "inverter",
-     "battery_v",
-     12.0
     ],
     [
      "inverter",
@@ -120,6 +115,16 @@
      "inverter",
      "peak_w",
      3000.0
+    ],
+    [
+     "inverter",
+     "battery_v",
+     12.0
+    ],
+    [
+     "inverter",
+     "connection",
+     "accessory_socket"
     ]
    ],
    "dropped": []
@@ -128,8 +133,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004136,
-   "ms": 2946,
+   "usd": 0.00045860000000000003,
+   "ms": 2414,
    "claims": [
     [
      "panel",
@@ -178,8 +183,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0005162999999999999,
-   "ms": 3661,
+   "usd": 0.0005543,
+   "ms": 2890,
    "claims": [
     [
      "kit",
@@ -240,8 +245,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003968,
-   "ms": 2680,
+   "usd": 0.0004358,
+   "ms": 2330,
    "claims": [
     [
      "panel",
@@ -270,8 +275,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0002703,
-   "ms": 1838,
+   "usd": 0.0003083,
+   "ms": 1885,
    "claims": [
     [
      "panel",
@@ -295,8 +300,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0002752,
-   "ms": 2071,
+   "usd": 0.00031420000000000005,
+   "ms": 1998,
    "claims": [
     [
      "panel",
@@ -320,8 +325,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004243,
-   "ms": 2484,
+   "usd": 0.0004633,
+   "ms": 2398,
    "claims": [
     [
      "panel",
@@ -355,8 +360,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003255,
-   "ms": 2221,
+   "usd": 0.0003645,
+   "ms": 2189,
    "claims": [
     [
      "panel",
@@ -390,8 +395,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00032520000000000004,
-   "ms": 2240,
+   "usd": 0.00036420000000000007,
+   "ms": 2099,
    "claims": [
     [
      "panel",
@@ -425,8 +430,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004243,
-   "ms": 2654,
+   "usd": 0.0004633,
+   "ms": 2298,
    "claims": [
     [
      "panel",
@@ -460,8 +465,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00032510000000000004,
-   "ms": 2216,
+   "usd": 0.0003641,
+   "ms": 2196,
    "claims": [
     [
      "panel",
@@ -495,8 +500,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00032770000000000005,
-   "ms": 2374,
+   "usd": 0.00036370000000000006,
+   "ms": 2410,
    "claims": [
     [
      "panel",
@@ -530,8 +535,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004243,
-   "ms": 2300,
+   "usd": 0.0004633,
+   "ms": 2196,
    "claims": [
     [
      "panel",
@@ -565,8 +570,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00035039999999999995,
-   "ms": 3455,
+   "usd": 0.00036389999999999995,
+   "ms": 2103,
    "claims": [
     [
      "panel",
@@ -594,16 +599,14 @@
      4.65
     ]
    ],
-   "dropped": [
-    "panel.pmax_w:duplicate"
-   ]
+   "dropped": []
   },
   "seed-017": {
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00032460000000000003,
-   "ms": 2146,
+   "usd": 0.0003636,
+   "ms": 2106,
    "claims": [
     [
      "panel",
@@ -637,8 +640,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.00046730000000000003,
-   "ms": 3118,
+   "usd": 0.0005113,
+   "ms": 2392,
    "claims": [
     [
      "panel",
@@ -677,8 +680,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003539,
-   "ms": 2589,
+   "usd": 0.00039289999999999996,
+   "ms": 2822,
    "claims": [
     [
      "panel",
@@ -717,8 +720,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003525,
-   "ms": 2491,
+   "usd": 0.0003915,
+   "ms": 2299,
    "claims": [
     [
      "panel",
@@ -757,8 +760,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.00039630000000000004,
-   "ms": 2409,
+   "usd": 0.0004353,
+   "ms": 2087,
    "claims": [
     [
      "battery",
@@ -787,8 +790,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0002889,
-   "ms": 2189,
+   "usd": 0.00033039999999999995,
+   "ms": 1634,
    "claims": [
     [
      "battery",
@@ -817,8 +820,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0002889,
-   "ms": 1899,
+   "usd": 0.0003279,
+   "ms": 2669,
    "claims": [
     [
      "battery",
@@ -847,8 +850,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004368,
-   "ms": 2403,
+   "usd": 0.0004758,
+   "ms": 2280,
    "claims": [
     [
      "battery",
@@ -882,8 +885,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003209,
-   "ms": 1908,
+   "usd": 0.00035989999999999997,
+   "ms": 2107,
    "claims": [
     [
      "battery",
@@ -917,8 +920,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003191,
-   "ms": 2003,
+   "usd": 0.00035810000000000003,
+   "ms": 1911,
    "claims": [
     [
      "battery",
@@ -952,8 +955,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003948,
-   "ms": 2301,
+   "usd": 0.00043380000000000003,
+   "ms": 2081,
    "claims": [
     [
      "battery",
@@ -982,18 +985,23 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00026660000000000003,
-   "ms": 1691,
+   "usd": 0.00034510000000000004,
+   "ms": 1802,
    "claims": [
     [
      "battery",
-     "capacity_ah",
-     200.0
+     "chemistry",
+     "lead_acid"
     ],
     [
      "battery",
      "nominal_v",
      12.0
+    ],
+    [
+     "battery",
+     "capacity_ah",
+     200.0
     ],
     [
      "battery",
@@ -1007,8 +1015,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00028920000000000004,
-   "ms": 2195,
+   "usd": 0.00033670000000000005,
+   "ms": 2106,
    "claims": [
     [
      "battery",
@@ -1037,8 +1045,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004013,
-   "ms": 2998,
+   "usd": 0.0004378,
+   "ms": 2888,
    "claims": [
     [
      "inverter",
@@ -1067,18 +1075,13 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003041,
-   "ms": 2126,
+   "usd": 0.0003456,
+   "ms": 2106,
    "claims": [
     [
      "inverter",
      "headline_w",
      4000.0
-    ],
-    [
-     "inverter",
-     "battery_v",
-     12.0
     ],
     [
      "inverter",
@@ -1089,6 +1092,11 @@
      "inverter",
      "peak_w",
      4000.0
+    ],
+    [
+     "inverter",
+     "battery_v",
+     12.0
     ]
    ],
    "dropped": []
@@ -1097,8 +1105,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003024,
-   "ms": 2182,
+   "usd": 0.00033989999999999997,
+   "ms": 1899,
    "claims": [
     [
      "inverter",
@@ -1127,8 +1135,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003638,
-   "ms": 2394,
+   "usd": 0.0004078,
+   "ms": 2004,
    "claims": [
     [
      "inverter",
@@ -1142,8 +1150,8 @@
     ],
     [
      "inverter",
-     "battery_v",
-     12.0
+     "connection",
+     "accessory_socket"
     ]
    ],
    "dropped": []
@@ -1152,8 +1160,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00030620000000000007,
-   "ms": 2002,
+   "usd": 0.00034070000000000004,
+   "ms": 1996,
    "claims": [
     [
      "inverter",
@@ -1182,8 +1190,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00030120000000000006,
-   "ms": 1898,
+   "usd": 0.00034020000000000003,
+   "ms": 1705,
    "claims": [
     [
      "inverter",
@@ -1212,8 +1220,8 @@
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0005727999999999999,
-   "ms": 3224,
+   "usd": 0.0006117999999999999,
+   "ms": 2992,
    "claims": [
     [
      "kit",
@@ -1267,8 +1275,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00042270000000000003,
-   "ms": 2473,
+   "usd": 0.00046370000000000005,
+   "ms": 2618,
    "claims": [
     [
      "kit",
@@ -1317,9 +1325,14 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00042770000000000004,
-   "ms": 2595,
+   "usd": 0.0004737,
+   "ms": 2902,
    "claims": [
+    [
+     "kit",
+     "headline_w",
+     100.0
+    ],
     [
      "kit",
      "panel_count",
@@ -1361,16 +1374,14 @@
      12.0
     ]
    ],
-   "dropped": [
-    "kit.headline_w:bad_number"
-   ]
+   "dropped": []
   },
   "seed-039": {
    "input": "image",
    "mode": "live",
    "reason": null,
-   "usd": 0.0004918,
-   "ms": 3104,
+   "usd": 0.0004998,
+   "ms": 2612,
    "claims": [
     [
      "controller",
@@ -1388,11 +1399,6 @@
      100.0
     ],
     [
-     "kit",
-     "panel_count",
-     3.0
-    ],
-    [
      "panel",
      "pmax_w",
      400.0
@@ -1404,7 +1410,7 @@
     ],
     [
      "kit",
-     "series_count",
+     "panel_count",
      3.0
     ]
    ],
@@ -1414,8 +1420,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.00041289999999999995,
-   "ms": 2703,
+   "usd": 0.0004319,
+   "ms": 2389,
    "claims": [
     [
      "controller",
@@ -1443,11 +1449,6 @@
      2.0
     ],
     [
-     "kit",
-     "series_count",
-     2.0
-    ],
-    [
      "panel",
      "pmax_w",
      300.0
@@ -1464,8 +1465,8 @@
    "input": "text",
    "mode": "live",
    "reason": null,
-   "usd": 0.0003825,
-   "ms": 2696,
+   "usd": 0.0004235,
+   "ms": 2690,
    "claims": [
     [
      "controller",

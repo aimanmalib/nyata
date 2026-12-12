@@ -6,7 +6,7 @@ Every number in the README, deck and video comes from this file.
 ## H1 · Physics rules with unit tests
 
 - Rules implemented: **17** (distinct rule ids in `nyata/rules/`).
-- Tests collected without the browser suite: **744**
+- Tests collected without the browser suite: **748**
   (`pytest --collect-only -m 'not browser'`).
 
 ## H2 · Honest controls: real products from maker datasheets
@@ -26,7 +26,7 @@ Every number in the README, deck and video comes from this file.
 
 ## H4 · Model reading accuracy on the seeded set
 
-Model `claude-haiku-5-5`, read 2026-12-11 21:46 UTC.
+Model `claude-haiku-5-5`, read 2026-12-12 00:24 UTC.
 A field counts as right when the model returns the answer key's value for that component
 and field (assumed sun hours excluded).
 
@@ -42,15 +42,15 @@ Fields read wrong or missed:
 
 | listing | input | field | key | read |
 |---|---|---|---|---|
-| seed-003 | image | inverter.connection | accessory_socket | missing |
 | seed-005 | text | inverter.continuous_w | 2000.0 | missing |
 | seed-007 | text | panel.vmp_v | 18.0 | missing |
 | seed-008 | text | panel.vmp_v | 36.0 | missing |
 | seed-024 | image | battery.nominal_v | 12.8 | 8.0 |
-| seed-028 | text | battery.chemistry | lead_acid | missing |
-| seed-033 | image | inverter.connection | accessory_socket | missing |
+| seed-033 | image | inverter.battery_v | 12.0 | missing |
 | seed-037 | text | panel.pmax_w | 200.0 | missing |
 | seed-038 | text | battery.chemistry | lead_acid | missing |
+| seed-039 | image | kit.series_count | 3.0 | missing |
+| seed-040 | text | kit.series_count | 2.0 | missing |
 
 ## H5 · Public demo without sign-up
 
@@ -99,9 +99,9 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 
 ## H8 · Cost and latency
 
-- Rule engine per listing: p50 0.11 ms, p95 3.69 ms (this machine).
-- Model read per listing: mean **USD 0.0004**, max USD 0.0006 (41 reads, total USD 0.0152).
-- Model read latency: p50 2.4 s, p95 3.2 s.
+- Rule engine per listing: p50 0.15 ms, p95 0.51 ms (this machine).
+- Model read per listing: mean **USD 0.0004**, max USD 0.0006 (41 reads, total USD 0.0168).
+- Model read latency: p50 2.3 s, p95 2.9 s.
 
 ## H10 · Adversarial round: listings written to get past the checker
 
@@ -128,3 +128,25 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 | adv-010 | id | kit | Shows its working with a peak-sun-hour figure that is physically possible somewhere but too high for the stated location, and assumes zero system losses. | slips | KT-01 unsupported, KT-05 possible | missed |
 | adv-011 | id | panel | Hides the cell count as a grid layout ('4 x 9') rather than '36 cells', so the per-cell voltage check is not triggered. | slips | PV-01 possible, PV-02 possible | missed |
 | adv-012 | id | panel | Stacks several small exaggerations that each pass on their own: efficiency just under the commercial ceiling, internally consistent electrical numbers, and a mass that contradicts the stated glass. | slips | PV-01 possible, PV-02 possible, PV-04 unverifiable | missed |
+
+### H10 after fixes (not blind)
+
+- The same 12 listings, read again after reading notes were added to the reader prompt (`config/llm.json` `reader.reading_notes`, [ADR 0016](decisions/0016-reader-notes-after-h10.md)).
+  The notes were written from the blind misses, so this score is **not blind**. No rule or limit was changed. The blind score above is the H10 number.
+- Read by `claude-haiku-5-5` (2026-12-12 00:25 UTC; total USD 0.0054).
+- Caught after fixes: **4 / 12 (33.3%)**, of which 1 for the wrong reason (see note).
+
+| listing | target | blind | rules on target after fixes | after fixes | note |
+|---|---|---|---|---|---|
+| adv-001 | panel | caught | PV-01 impossible, PV-02 possible, PV-04 unverifiable | **caught** |  |
+| adv-002 | battery | missed | BT-01 unverifiable, BT-04 unverifiable | missed |  |
+| adv-003 | kit | missed | KT-05 unverifiable | missed |  |
+| adv-004 | inverter | missed | IN-02 possible | missed |  |
+| adv-005 | inverter | missed | IN-02 impossible | **caught** |  |
+| adv-006 | battery | caught | BT-01 possible, BT-02 impossible, BT-03 unverifiable | **caught** |  |
+| adv-007 | kit | missed | KT-05 possible | missed |  |
+| adv-008 | controller | missed | no rule ran | missed |  |
+| adv-009 | battery | missed | BT-02 impossible, BT-03 unverifiable | **caught** | Caught for the wrong reason: the reader took the invented 'GEL-Lithium Hybrid' as lead_acid from the word 'gel'. With no chemistry named, 320 Wh/kg is under the most generous hard limit (NMC 360) and the listing would be missed. |
+| adv-010 | kit | missed | KT-01 unsupported, KT-05 possible | missed |  |
+| adv-011 | panel | missed | PV-01 possible, PV-02 possible | missed | 36 cells now read from '4 x 9', but no planned rule uses a cell count without the cell size. |
+| adv-012 | panel | missed | PV-01 possible, PV-02 possible, PV-04 unverifiable | missed |  |

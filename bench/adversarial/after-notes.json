@@ -1,0 +1,5 @@
+{
+  "_note": "Reviewer notes for the 'after fixes (not blind)' table, written after reading the stored readings. One line per listing where the result needs a caveat.",
+  "adv-009": "Caught for the wrong reason: the reader took the invented 'GEL-Lithium Hybrid' as lead_acid from the word 'gel'. With no chemistry named, 320 Wh/kg is under the most generous hard limit (NMC 360) and the listing would be missed.",
+  "adv-011": "36 cells now read from '4 x 9', but no planned rule uses a cell count without the cell size."
+}

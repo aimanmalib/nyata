@@ -1,0 +1,26 @@
+name: Bug report
+description: Something does not work, or a verdict looks wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Listing values
+      description: The numbers you checked (watts, size, Ah, voltage and so on). Please leave out seller names.
+  - type: input
+    id: source
+    attributes:
+      label: Source for the right answer
+      description: A maker datasheet or other primary source, if the verdict looks wrong.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Live demo, demo/run.sh, API or MCP; browser and device if it is the page.

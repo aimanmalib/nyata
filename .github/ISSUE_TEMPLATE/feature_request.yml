@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a rule, a limit, a load or a change to the page.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The listing claim you want checked, or the change you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources
+      description: Any datasheet, standard or paper that sets the limit.

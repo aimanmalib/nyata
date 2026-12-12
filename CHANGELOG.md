@@ -1,0 +1,73 @@
+# Changelog
+
+All notable changes to Nyata are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
+(11 to 13 December 2026); times are UTC.
+
+## [1.0.0] - 2026-12-12
+
+### Added
+- README for judges and users, in English with a Malay section: the judge's path, how to run it, the rules and their
+  sources, the measured results and the limits.
+- `demo/run.sh`: one command that builds and starts Nyata in Docker from a fresh clone, with no model key (manual form,
+  limit slider and recorded reads work).
+- Community files: contributing guide, code of conduct, security policy, issue and pull request templates.
+
+## [0.5.2] - 2026-12-12 00:31
+
+### Fixed
+- The version string matches the deployed tag.
+
+## [0.5.1] - 2026-12-12 00:29
+
+### Added
+- Reader notes for cell grids ("4 x 9"), the lighter socket and a bare "lithium", sent with every listing read.
+- A second, non-blind score for the adversarial round, shown next to the blind score with a note for each caveat.
+
+## [0.5.0] - 2026-12-11 22:06
+
+### Added
+- MCP server at `/mcp` with `check_panel`, `check_battery` and `check_kit`, and an example shopping agent that calls them
+  before it recommends a listing.
+- `make bench`: 30 control products from maker datasheets, 41 recreated listings with planted false claims, model reading
+  accuracy, two sun-hour sources, cost and latency, written to `docs/TEST-RESULTS.md`.
+
+## [0.4.0] - 2026-12-11 21:26
+
+### Added
+- Limit slider on each verdict card: drag a watt, amp-hour or size value and the status changes exactly at the limit.
+- Appliance loads from maker datasheets (fan, fridge, TV, LED bulb, water pump, rice cooker, laptop).
+
+## [0.3.0] - 2026-12-11 20:28
+
+### Added
+- Sun hours for the buyer's place from `PVGIS`, cross-checked with `NASA POWER`; 62 places in Southeast Asia from GeoNames.
+- Usage claims ("runs a fridge 24 hours") checked against the panels, battery and local sun.
+- Questions to ask the seller, in English, Malay and Indonesian.
+
+## [0.2.0] - 2026-12-11 19:53
+
+### Added
+- Listing reader: paste text or upload screenshots, watch the read, confirm or edit each value, then the rules decide.
+- Spending limits for the model and a replay mode with recorded reads when no key is set or the limit is reached.
+
+## [0.1.0] - 2026-12-11 18:45
+
+### Added
+- Rule engine for panels, batteries, inverters, controllers and whole kits, each limit with a source and access date.
+- HTTP API, share links and the home page with three recreated example listings, English and Malay.
+
+## [0.0.1] - 2026-12-11 16:47
+
+### Added
+- First deploy: health check and a placeholder page.
+
+[1.0.0]: https://github.com/aimanmalib/nyata/compare/v0.5.2...v1.0.0
+[0.5.2]: https://github.com/aimanmalib/nyata/compare/v0.5.1...v0.5.2
+[0.5.1]: https://github.com/aimanmalib/nyata/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/aimanmalib/nyata/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/aimanmalib/nyata/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/aimanmalib/nyata/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/aimanmalib/nyata/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/aimanmalib/nyata/compare/v0.0.1...v0.1.0
+[0.0.1]: https://github.com/aimanmalib/nyata/releases/tag/v0.0.1

@@ -22,3 +22,9 @@ htmlcov/
 # OS / editor
 .DS_Store
 *.swp
+
+# Video work files (generated; final video goes to FILE DROP)
+video/work/
+video/out/
+video/*.mp4
+video/.hyperframes/

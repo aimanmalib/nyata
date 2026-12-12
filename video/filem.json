@@ -1,0 +1,86 @@
+{
+ "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start times = previous line end + 1.2 s gap + a visual hold after the read trace, the verdict cards, the slider and the MCP run; 3 s end card. Rebuild: python3 -P -E ~/hackathon/pakej video bina <repo>",
+ "tempoh": 191.29,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "tutup"
+  ]
+ },
+ "suara": [
+  {
+   "id": "buka",
+   "mula": 0.5
+  },
+  {
+   "id": "baca",
+   "mula": 8.78
+  },
+  {
+   "id": "sahkan",
+   "mula": 18.94
+  },
+  {
+   "id": "kad",
+   "mula": 26.9
+  },
+  {
+   "id": "panel",
+   "mula": 41.15
+  },
+  {
+   "id": "penyongsang",
+   "mula": 53.22
+  },
+  {
+   "id": "jujur",
+   "mula": 66.34
+  },
+  {
+   "id": "cara",
+   "mula": 79.35
+  },
+  {
+   "id": "matahari",
+   "mula": 93.3
+  },
+  {
+   "id": "geser",
+   "mula": 101.89
+  },
+  {
+   "id": "angka",
+   "mula": 112.2
+  },
+  {
+   "id": "model",
+   "mula": 124.32
+  },
+  {
+   "id": "mcp",
+   "mula": 137.33
+  },
+  {
+   "id": "siapa",
+   "mula": 151.09
+  },
+  {
+   "id": "had",
+   "mula": 159.84
+  },
+  {
+   "id": "seterus",
+   "mula": 174.29
+  },
+  {
+   "id": "tutup",
+   "mula": 183.84
+  }
+ ],
+ "teks": {
+  "tajuk": "Nyata",
+  "slogan": "Check the claim before you pay.",
+  "url": "nyata.sasateguh.com",
+  "label_ai": ""
+ }
+}

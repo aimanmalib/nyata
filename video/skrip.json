@@ -1,0 +1,90 @@
+{
+ "_nota": "Demo video script (PRD 9.1 order). sari = burned-in caption; baca = what the voice reads when it differs (numbers, units, the name). Product numbers come from the live demo's own example listings (bench/seeded seed-005, seed-001) as the engine computes them; set-level numbers come only from docs/TEST-RESULTS.md (H2 30 controls 0 false alarms, H3 41/41, H4 95.7% and 36/41, H8 USD 0.0004, H10 2/12, H1 17 rules). Brands are invented; every listing is labelled recreated listing. Decisions: docs/decisions/0019-demo-video-script.md.",
+ "baris": [
+  {
+   "id": "buka",
+   "sari": "A solar kit listing. 2000 W, and an air conditioner for eight hours every night. A buyer has no quick way to check that.",
+   "baca": "A solar kit listing. Two thousand watts, and an air conditioner for eight hours every night. A buyer has no quick way to check that."
+  },
+  {
+   "id": "baca",
+   "sari": "This is Nyata. Paste the listing text or a screenshot. A model reads it and marks where each number came from.",
+   "baca": "This is Nyah-tah. Paste the listing text or a screenshot. A model reads it and marks where each number came from."
+  },
+  {
+   "id": "sahkan",
+   "sari": "The buyer confirms or fixes each value. Then plain code checks them. The model never decides a verdict.",
+   "baca": "The buyer confirms or fixes each value. Then plain code checks them. The model never decides a verdict."
+  },
+  {
+   "id": "kad",
+   "sari": "The 2000 W is the inverter. The panels add up to 200 W. And for the buyer's town, panels plus battery give less than half of what the air conditioner needs. Unsupported.",
+   "baca": "The two thousand watts is the inverter. The panels add up to two hundred watts. And for the buyer's town, panels plus battery give less than half of what the air conditioner needs. Unsupported."
+  },
+  {
+   "id": "panel",
+   "sari": "Another listing: a 300 W panel the size of a door mat. That needs 60% efficiency. The best certified module on record is 34.4%. Impossible.",
+   "baca": "Another listing: a three hundred watt panel the size of a door mat. That needs sixty percent efficiency. The best certified module on record is thirty-four point four percent. Impossible."
+  },
+  {
+   "id": "penyongsang",
+   "sari": "A third: a 3000 W inverter that runs from a car's lighter socket. At its own continuous rating it would pull 139 A through a socket rated for 20 A. Impossible.",
+   "baca": "A third: a three thousand watt inverter that runs from a car's lighter socket. At its own continuous rating it would pull a hundred and thirty-nine amps through a socket rated for twenty amps. Impossible."
+  },
+  {
+   "id": "jujur",
+   "sari": "When a number is missing, Nyata does not guess. The check says Unverifiable and drafts questions for the seller, in English, Malay or Indonesian. The buyer sends them. Nyata never contacts anyone.",
+   "baca": "When a number is missing, Nyah-tah does not guess. The check says Unverifiable and drafts questions for the seller, in English, Malay or Indonesian. The buyer sends them. Nyah-tah never contacts anyone."
+  },
+  {
+   "id": "cara",
+   "sari": "Every verdict shows its working: the formula, the numbers put in, and the limit with its source and access date. Sunlight for the buyer's place comes from two public data sets, one from the European Commission and one from NASA.",
+   "baca": "Every verdict shows its working: the formula, the numbers put in, and the limit with its source and access date. Sunlight for the buyer's place comes from two public data sets, one from the European Commission and one from NASA."
+  },
+  {
+   "id": "matahari",
+   "sari": "Across 24 places in Malaysia, Singapore and Brunei, the two sources differ by a median of 3.4%.",
+   "baca": "Across twenty-four places in Malaysia, Singapore and Brunei, the two sources differ by a median of three point four percent."
+  },
+  {
+   "id": "geser",
+   "sari": "Drag the slider and the verdict changes exactly at the sourced limit. No model call, no new request.",
+   "baca": "Drag the slider, and the verdict changes exactly at the sourced limit. No model call, no new request."
+  },
+  {
+   "id": "angka",
+   "sari": "Seventeen physics rules. On 30 real products from maker datasheets: 0 false alarms. On 41 recreated listings: 41 of 41 planted claims caught.",
+   "baca": "Seventeen physics rules. On thirty real products from maker datasheets: zero false alarms. On forty-one recreated listings: forty-one of forty-one planted claims caught."
+  },
+  {
+   "id": "model",
+   "sari": "Reading with Claude Haiku got 95.7% of fields right. From the raw listing to the verdict, with no human edits: 36 of 41. A read costs under a tenth of a US cent.",
+   "baca": "Reading with Claude Haiku got ninety-five point seven percent of fields right. From the raw listing to the verdict, with no human edits: thirty-six of forty-one. A read costs under a tenth of a US cent."
+  },
+  {
+   "id": "mcp",
+   "sari": "Agents can use the same checks. Here, a plain MCP client asks Nyata about three kits before it recommends one. Two fail their own numbers. It keeps the one that holds.",
+   "baca": "Agents can use the same checks. Here, a plain M C P client asks Nyah-tah about three kits before it recommends one. Two fail their own numbers. It keeps the one that holds."
+  },
+  {
+   "id": "siapa",
+   "sari": "It is for buyers before they pay, for small solar shops answering will it run my aircond, and for marketplaces as a listing-check API.",
+   "baca": "It is for buyers before they pay, for small solar shops answering, will it run my aircond, and for marketplaces, as a listing-check A P I."
+  },
+  {
+   "id": "had",
+   "sari": "The limits are honest. Nyata judges what the listing says, not the hardware. Listings written to slip past it got through: only 2 of 12 were caught blind. That is why a person confirms every value.",
+   "baca": "The limits are honest. Nyah-tah judges what the listing says, not the hardware. Listings written to slip past it got through: only two of twelve were caught blind. That is why a person confirms every value."
+  },
+  {
+   "id": "seterus",
+   "sari": "Next: sources for the limits that still say Unverifiable, more appliance profiles, and a reader that asks when a unit is unclear.",
+   "baca": "Next: sources for the limits that still say Unverifiable, more appliance profiles, and a reader that asks when a unit is unclear."
+  },
+  {
+   "id": "tutup",
+   "sari": "Nyata. Check the claim before you pay. Built during Agent Stack 48.",
+   "baca": "Nyah-tah. Check the claim before you pay. Built during Agent Stack forty-eight."
+  }
+ ]
+}

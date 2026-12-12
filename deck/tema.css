@@ -1,0 +1,2 @@
+/* Deck-only alias: the deck engine reads the display face from --font-display; the product uses one family. */
+:root { --font-display: "Figtree", system-ui, sans-serif; }

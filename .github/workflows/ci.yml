@@ -15,3 +15,11 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen ruff check .
       - run: uv run --frozen pytest -q
+  run-sh-bash32:
+    # demo/run.sh is what judges run; macOS ships bash 3.2, so test it there (stub docker, no build).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD":/w:ro -w /w bash:3.2 bash scripts/check-run-sh.sh
+      - run: bash scripts/check-run-sh.sh

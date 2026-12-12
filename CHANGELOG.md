@@ -4,6 +4,15 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.3] - 2026-12-12
+
+### Fixed
+- "Show the math" on a card now follows the slider: the substitution, the slid number, the limit and the ratio are the
+  engine's own values at the slider's step (`/api/sweep` returns them for every step). Before, the panel kept the
+  listing's numbers after the verdict had changed. Reset brings the listing's math back.
+- A second "Read this listing" click while a reading is still streaming is ignored, so two readings cannot race for
+  the result area.
+
 ## [1.2.2] - 2026-12-12
 
 ### Changed
@@ -97,6 +106,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Every version be
 ### Added
 - First deploy: health check and a placeholder page.
 
+[1.2.3]: https://github.com/aimanmalib/nyata/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/aimanmalib/nyata/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/aimanmalib/nyata/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aimanmalib/nyata/compare/v1.1.0...v1.2.0

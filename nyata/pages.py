@@ -51,6 +51,7 @@ def examples() -> list[dict[str, Any]]:
     """The recreated listings named in config/site.json, with their claims as API values."""
     spec = config.site()["examples"]
     folder = config.ROOT / spec["dir"]
+    pictures = config.ROOT / "nyata" / "static" / spec.get("image_dir", "")
     out = []
     for sid in spec["ids"]:
         listing = SeededListing.model_validate_json((folder / f"{sid}.json").read_text(encoding="utf-8"))
@@ -64,6 +65,7 @@ def examples() -> list[dict[str, Any]]:
                 "title": listing.title,
                 "text": marked(listing.text, quotes),
                 "raw_text": listing.text,
+                "image": f"{spec['image_dir']}/{sid}.png" if (pictures / f"{sid}.png").is_file() else None,
                 "claims_json": json.dumps({"claims": claims}, ensure_ascii=False),
             }
         )

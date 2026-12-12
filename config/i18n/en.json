@@ -249,7 +249,8 @@
     "slide_flip": "Changes at {v}",
     "slide_note": "Every step reruns the same rules. No model is involved.",
     "slide_loading": "Running the rules across the range…",
-    "slide_none": "This rule says nothing at this number."
+    "slide_none": "This rule says nothing at this number.",
+    "listing_image_alt": "Listing picture, recreated: not a real product"
   },
   "option": {
     "lifepo4": "LiFePO4 (lithium iron phosphate)",

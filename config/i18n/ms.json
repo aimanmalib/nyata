@@ -249,7 +249,8 @@
     "slide_flip": "Berubah pada {v}",
     "slide_note": "Setiap langkah menjalankan semula peraturan yang sama. Tiada model terlibat.",
     "slide_loading": "Menjalankan peraturan merentas julat…",
-    "slide_none": "Peraturan ini tidak menilai pada nombor ini."
+    "slide_none": "Peraturan ini tidak menilai pada nombor ini.",
+    "listing_image_alt": "Gambar iklan, dicipta semula: bukan produk sebenar"
   },
   "option": {
     "lifepo4": "LiFePO4 (litium ferum fosfat)",

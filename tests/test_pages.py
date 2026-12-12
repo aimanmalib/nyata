@@ -18,6 +18,20 @@ def test_examples_are_recreated_listings_named_in_config():
     assert config.messages("en")["home"]["recreated"] in page
 
 
+def test_each_example_shows_its_listing_picture_and_the_file_is_served():
+    """The home page carries real media: one recreated listing card per example (bench/render_cards.py --examples)."""
+    client = TestClient(app)
+    page = client.get("/?lang=ms").text
+    shown = pages.examples()
+    assert all(ex["image"] for ex in shown)
+    assert page.count('class="sheet-img"') == len(shown)
+    assert config.messages("ms")["home"]["listing_image_alt"] in page
+    for ex in shown:
+        res = client.get(f"/static/{ex['image']}")
+        assert res.status_code == 200
+        assert res.content[:8] == b"\x89PNG\r\n\x1a\n"
+
+
 def test_example_claims_run_through_the_api():
     client = TestClient(app)
     for ex in pages.examples():

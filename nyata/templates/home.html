@@ -107,9 +107,17 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2z M2 6h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           {{ t.home.recreated }}
         </p>
-        <h3 lang="{{ ex.language }}">{{ ex.title }}</h3>
-        <p class="sheet-text" lang="{{ ex.language }}">{{ ex.text }}</p>
-        <p class="hint">{{ t.home.quote_hint }}</p>
+        <div class="sheet-body">
+          {% if ex.image %}
+          <img class="sheet-img" src="{{ url_for('static', path=ex.image).path }}?v={{ version }}" width="800" height="800"
+            loading="{{ 'eager' if loop.first else 'lazy' }}" alt="{{ t.home.listing_image_alt }}">
+          {% endif %}
+          <div>
+            <h3 lang="{{ ex.language }}">{{ ex.title }}</h3>
+            <p class="sheet-text" lang="{{ ex.language }}">{{ ex.text }}</p>
+            <p class="hint">{{ t.home.quote_hint }}</p>
+          </div>
+        </div>
         <button type="button" class="btn btn-main run-example" data-text="{{ ex.raw_text }}">{{ t.read.run }}</button>
       </article>
       {% endfor %}

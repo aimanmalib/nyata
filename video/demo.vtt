@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:01.714
+A solar kit listing.
+
+00:00:01.714 --> 00:00:03.534
+2000 W, and an air conditioner
+
+00:00:03.534 --> 00:00:05.234
+for eight hours every night.
+
+00:00:05.234 --> 00:00:06.448
+A buyer has no quick
+
+00:00:06.448 --> 00:00:07.540
+way to check that.
+
+00:00:08.780 --> 00:00:09.555
+This is Nyata.
+
+00:00:09.555 --> 00:00:11.712
+Paste the listing text or a screenshot.
+
+00:00:11.712 --> 00:00:13.151
+A model reads it and marks
+
+00:00:13.151 --> 00:00:14.700
+where each number came from.
+
+00:00:18.940 --> 00:00:21.535
+The buyer confirms or fixes each value.
+
+00:00:21.535 --> 00:00:23.398
+Then plain code checks them.
+
+00:00:23.398 --> 00:00:25.660
+The model never decides a verdict.
+
+00:00:26.900 --> 00:00:28.797
+The 2000 W is the inverter.
+
+00:00:28.797 --> 00:00:30.693
+The panels add up to 200 W.
+
+00:00:30.693 --> 00:00:32.941
+And for the buyer's town, panels
+
+00:00:32.941 --> 00:00:35.189
+plus battery give less than half
+
+00:00:35.189 --> 00:00:37.577
+of what the air conditioner needs.
+
+00:00:37.577 --> 00:00:38.420
+Unsupported.
+
+00:00:41.150 --> 00:00:43.353
+Another listing: a 300 W panel
+
+00:00:43.353 --> 00:00:45.042
+the size of a door mat.
+
+00:00:45.042 --> 00:00:46.951
+That needs 60% efficiency.
+
+00:00:46.951 --> 00:00:48.787
+The best certified module
+
+00:00:48.787 --> 00:00:50.182
+on record is 34.4%.
+
+00:00:50.182 --> 00:00:50.990
+Impossible.
+
+00:00:53.220 --> 00:00:55.410
+A third: a 3000 W inverter that
+
+00:00:55.410 --> 00:00:57.742
+runs from a car's lighter socket.
+
+00:00:57.742 --> 00:00:59.932
+At its own continuous rating it
+
+00:00:59.932 --> 00:01:01.769
+would pull 139 A through a
+
+00:01:01.769 --> 00:01:03.323
+socket rated for 20 A.
+
+00:01:03.323 --> 00:01:04.100
+Impossible.
+
+00:01:06.340 --> 00:01:07.887
+When a number is missing,
+
+00:01:07.887 --> 00:01:09.187
+Nyata does not guess.
+
+00:01:09.187 --> 00:01:11.106
+The check says Unverifiable and
+
+00:01:11.106 --> 00:01:13.087
+drafts questions for the seller,
+
+00:01:13.087 --> 00:01:15.067
+in English, Malay or Indonesian.
+
+00:01:15.067 --> 00:01:16.367
+The buyer sends them.
+
+00:01:16.367 --> 00:01:18.100
+Nyata never contacts anyone.
+
+00:01:19.350 --> 00:01:21.917
+Every verdict shows its working: the formula,
+
+00:01:21.917 --> 00:01:23.799
+the numbers put in, and the limit
+
+00:01:23.799 --> 00:01:25.624
+with its source and access date.
+
+00:01:25.624 --> 00:01:27.963
+Sunlight for the buyer's place comes from
+
+00:01:27.963 --> 00:01:29.902
+two public data sets, one from the
+
+00:01:29.902 --> 00:01:32.070
+European Commission and one from NASA.
+
+00:01:33.300 --> 00:01:36.386
+Across 24 places in Malaysia, Singapore
+
+00:01:36.386 --> 00:01:39.077
+and Brunei, the two sources differ
+
+00:01:39.077 --> 00:01:40.660
+by a median of 3.4%.
+
+00:01:41.890 --> 00:01:43.813
+Drag the slider and the verdict
+
+00:01:43.813 --> 00:01:46.109
+changes exactly at the sourced limit.
+
+00:01:46.109 --> 00:01:47.970
+No model call, no new request.
+
+00:01:52.200 --> 00:01:54.106
+Seventeen physics rules.
+
+00:01:54.106 --> 00:01:56.012
+On 30 real products from
+
+00:01:56.012 --> 00:01:58.633
+maker datasheets: 0 false alarms.
+
+00:01:58.633 --> 00:02:00.856
+On 41 recreated listings: 41
+
+00:02:00.856 --> 00:02:03.080
+of 41 planted claims caught.
+
+00:02:04.320 --> 00:02:06.417
+Reading with Claude Haiku got
+
+00:02:06.417 --> 00:02:08.008
+95.7% of fields right.
+
+00:02:08.008 --> 00:02:10.611
+From the raw listing to the verdict,
+
+00:02:10.611 --> 00:02:12.780
+with no human edits: 36 of 41.
+
+00:02:12.780 --> 00:02:14.226
+A read costs under a
+
+00:02:14.226 --> 00:02:15.600
+tenth of a US cent.
+
+00:02:17.330 --> 00:02:19.141
+Agents can use the same checks.
+
+00:02:19.141 --> 00:02:21.185
+Here, a plain MCP client asks Nyata
+
+00:02:21.185 --> 00:02:23.638
+about three kits before it recommends one.
+
+00:02:23.638 --> 00:02:25.215
+Two fail their own numbers.
+
+00:02:25.215 --> 00:02:26.850
+It keeps the one that holds.
+
+00:02:31.090 --> 00:02:32.697
+It is for buyers before they
+
+00:02:32.697 --> 00:02:34.764
+pay, for small solar shops answering
+
+00:02:34.764 --> 00:02:36.314
+will it run my aircond, and
+
+00:02:36.314 --> 00:02:38.610
+for marketplaces as a listing-check API.
+
+00:02:39.840 --> 00:02:41.313
+The limits are honest.
+
+00:02:41.313 --> 00:02:43.254
+Nyata judges what the listing
+
+00:02:43.254 --> 00:02:44.794
+says, not the hardware.
+
+00:02:44.794 --> 00:02:46.736
+Listings written to slip past
+
+00:02:46.736 --> 00:02:48.208
+it got through: only 2
+
+00:02:48.208 --> 00:02:49.815
+of 12 were caught blind.
+
+00:02:49.815 --> 00:02:50.685
+That is why a
+
+00:02:50.685 --> 00:02:52.560
+person confirms every value.
+
+00:02:54.290 --> 00:02:56.469
+Next: sources for the limits that
+
+00:02:56.469 --> 00:02:59.639
+still say Unverifiable, more appliance profiles,
+
+00:02:59.639 --> 00:03:01.421
+and a reader that asks when
+
+00:03:01.421 --> 00:03:02.610
+a unit is unclear.
+
+00:03:03.840 --> 00:03:04.246
+Nyata.
+
+00:03:04.246 --> 00:03:06.345
+Check the claim before you pay.
+
+00:03:06.345 --> 00:03:08.240
+Built during Agent Stack 48.

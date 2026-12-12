@@ -272,3 +272,41 @@ def test_recordings_are_well_formed():
         if rec["kind"] == "read":
             claims, _ = llm.claims_from_raw(rec["raw"], rec["request"]["text"], [])
             assert claims
+
+
+def test_reading_notes_reach_the_model_and_name_only_real_fields_and_options(ledger):
+    """ADR 0016: notes live in config, go out with every read, and name only fields the rules have."""
+    notes = config.llm()["reader"]["reading_notes"]
+    listing = _seed("seed-001")
+    fake = FakeClient(_recorded_raw(listing["text"]))
+    llm.read_listing(listing["text"], ledger=ledger, model_client=fake)
+    system = fake.calls[0]["system"]
+    assert system.startswith(config.llm()["reader"]["system"])
+    assert all(n in system for n in notes)
+    cat = json.loads((config.ROOT / "config" / "fields.json").read_text(encoding="utf-8"))["components"]
+    for note in notes:
+        component, _, rest = note.partition(".")
+        field = rest.split(":", 1)[0].split(" ", 1)[0]
+        assert field in cat[component], note
+        for word in cat[component][field].get("options", []):
+            assert word in note, (note, word)
+
+
+def test_grid_layout_note_lets_the_cell_count_keep_its_layout_quote(ledger):
+    """A '4 x 9' grid read as 36 cells keeps the layout as evidence: the quote check is on text only."""
+    text = "Panel 150Wp. Konfigurasi sel 4 x 9, mono grade A."
+    raw = {
+        "claims": [
+            {
+                "field": "panel.cells",
+                "value_number": 36,
+                "value_text": None,
+                "quote": "Konfigurasi sel 4 x 9",
+                "image_index": None,
+                "box_px": None,
+            },
+        ]
+    }
+    claims, dropped = llm.claims_from_raw(raw, text, [])
+    assert dropped == [] and claims[0].value == 36
+    assert claims[0].provenance.quote == "Konfigurasi sel 4 x 9"

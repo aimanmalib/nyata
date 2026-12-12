@@ -252,6 +252,15 @@ def _squash(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 
+def reader_system() -> str:
+    """The reader's system prompt: the base text plus the reading notes from config/llm.json (ADR 0016)."""
+    rcfg = config.llm()["reader"]
+    notes = rcfg.get("reading_notes") or []
+    if not notes:
+        return rcfg["system"]
+    return rcfg["system"] + "\n\nReading notes:\n" + "\n".join(f"- {n}" for n in notes)
+
+
 def reader_tool() -> dict[str, Any]:
     """Tool schema built from config/fields.json, so the model can only name fields the rules read."""
     cat = inputs.catalogue()
@@ -372,7 +381,7 @@ def read_listing(
         kwargs={
             "model": cfg["model"],
             "max_tokens": rcfg["max_tokens"],
-            "system": rcfg["system"],
+            "system": reader_system(),
             "tools": [tool],
             "tool_choice": {"type": "tool", "name": tool["name"]},
             "output_config": {"effort": cfg["effort"]},

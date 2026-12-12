@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -43,7 +43,7 @@ async def rate_limit(request: Request, call_next):
     return await call_next(request)
 
 
-@app.get("/healthz")
+@app.api_route("/healthz", methods=["GET", "HEAD"])
 def healthz() -> dict[str, str]:
     return {"status": "ok", "name": config.site()["name"], "version": __version__}
 
@@ -60,6 +60,23 @@ def deck_pdf() -> FileResponse:
     return FileResponse(
         path, media_type="application/pdf", filename=path.name, content_disposition_type="inline"
     )
+
+
+_robots = config.site()["robots"]
+
+
+@app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
+def robots_txt() -> PlainTextResponse:
+    """Crawler rules from config/site.json: pages open to search and preview bots, machine routes closed."""
+    return PlainTextResponse(
+        "\n".join(_robots["lines"]) + "\n", headers={"Cache-Control": "public, max-age=3600"}
+    )
+
+
+@app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
+def favicon() -> FileResponse:
+    """Browsers and preview bots ask the site root for this file whatever the page links."""
+    return FileResponse(HERE / "static" / "favicon.ico", media_type="image/x-icon")
 
 
 # Last: the MCP app answers only its own path (config/mcp.json); everything else falls through to 404 there.

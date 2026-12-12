@@ -126,12 +126,12 @@ def render(request: Request, share_id: str | None = None, share_found: bool = Fa
     return templates.TemplateResponse(request, "home.html", context, status_code=status, headers=headers)
 
 
-@router.get("/", response_class=HTMLResponse)
+@router.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def home(request: Request) -> HTMLResponse:
     return render(request)
 
 
-@router.get("/s/{sid}", response_class=HTMLResponse)
+@router.api_route("/s/{sid}", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def shared(sid: str, request: Request) -> HTMLResponse:
     """A shared check: the page loads its values from /api/share/<id> and runs them again."""
     return render(request, share_id=sid, share_found=shares.load(sid) is not None)

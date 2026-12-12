@@ -10,7 +10,7 @@
     "ms"
   ],
   "default_locale": "en",
-  "noindex": true,
+  "noindex": false,
   "event": {
     "name": "Agent Stack 48",
     "host": "lablab.build",
@@ -26,7 +26,7 @@
     ]
   },
   "og_image": {
-    "_note": "Share preview image, absolute on the public URL. A product capture until the event card replaces it (P10).",
+    "_note": "Share preview image, absolute on the public URL: a capture of the real product (ADR 0021).",
     "path": "/static/og.jpg",
     "width": 1200,
     "height": 630
@@ -35,5 +35,14 @@
     "_note": "The judges' slide deck served at /deck.pdf; the same file as docs/deck.pdf in the repo (PRD 9.2 D5).",
     "route": "/deck.pdf",
     "file": "docs/deck.pdf"
+  },
+  "robots": {
+    "_note": "Served as /robots.txt. Pages stay open so search and link-preview bots (WhatsApp, Facebook, Slack, X) can read them; API and MCP routes are for programs, not crawlers.",
+    "lines": [
+      "User-agent: *",
+      "Allow: /",
+      "Disallow: /api/",
+      "Disallow: /mcp"
+    ]
   }
 }

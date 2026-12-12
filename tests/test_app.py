@@ -86,3 +86,58 @@ def test_deck_record_matches_pdf():
     pdf = config.ROOT / record["pdf"]
     assert hashlib.sha256(pdf.read_bytes()).hexdigest() == record["sha256_pdf"]
     assert record["slaid"] <= 12
+
+
+def test_head_answers_on_pages_and_health():
+    """Uptime checkers and link-preview bots send HEAD first; a 405 there reads as a dead site."""
+    client = TestClient(app)
+    for path in ("/", "/healthz", "/robots.txt", "/favicon.ico"):
+        r = client.head(path)
+        assert r.status_code == 200, path
+        assert r.content == b""
+
+
+def test_robots_lets_preview_bots_read_pages():
+    from nyata import config
+
+    r = TestClient(app).get("/robots.txt")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/plain")
+    lines = r.text.splitlines()
+    assert lines == config.site()["robots"]["lines"]
+    assert "Disallow: /" not in lines
+    assert "Allow: /" in lines
+
+
+def test_favicon_is_an_ico_with_the_small_sizes():
+    import struct
+
+    r = TestClient(app).get("/favicon.ico")
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "image/x-icon"
+    reserved, kind, count = struct.unpack("<HHH", r.content[:6])
+    assert (reserved, kind) == (0, 1)
+    sizes = {r.content[6 + 16 * i] for i in range(count)}
+    assert {16, 32} <= sizes
+
+
+def test_pack_ico_offsets_point_at_each_png():
+    import struct
+
+    from scripts.make_favicon import pack_ico
+
+    blobs = [(16, b"\x89PNG-a"), (32, b"\x89PNG-bb")]
+    ico = pack_ico(blobs)
+    for i, (_size, png) in enumerate(blobs):
+        length, offset = struct.unpack("<II", ico[6 + 16 * i + 8 : 6 + 16 * i + 16])
+        assert ico[offset : offset + length] == png
+
+
+def test_public_site_is_indexable():
+    """The site went public at P10: no noindex header or tag on the home page."""
+    from nyata import config
+
+    assert config.site()["noindex"] is False
+    r = TestClient(app).get("/")
+    assert "x-robots-tag" not in r.headers
+    assert 'content="noindex"' not in r.text

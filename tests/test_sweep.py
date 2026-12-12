@@ -67,6 +67,18 @@ def test_every_step_is_the_engine_and_flips_sit_between_the_two_verdicts(seed, v
         assert (before, after) == (flip["from"], flip["to"]), flip
 
 
+@pytest.mark.parametrize("seed,values,rule_id,target", CASES[:4])
+def test_every_step_carries_the_engine_math_for_the_card(seed, values, rule_id, target):
+    """The card's "Show the math" panel follows the slider: each grid step has the engine's own
+    substitution and ratio at that value (JR1: the panel stayed on the listing's 300 W)."""
+    comp, _, field = target.partition(".")
+    out = sweep.run(values, api._kit, rule_id, target, _render)
+    assert len(out["points"]) == round((out["max"] - out["min"]) / out["step"]) + 1
+    for p in out["points"][:: max(1, len(out["points"]) // 7)]:
+        f = next(f for f in api._kit(sweep._with(values, comp, field, p["x"])) if f.rule_id == rule_id)
+        assert (p["substitution"], p["margin"]) == (f.substitution, f.margin), p
+
+
 def test_panel_efficiency_flip_sits_on_the_sourced_record():
     out = sweep.run(PANEL, api._kit, "PV-01", "panel.pmax_w", _render)
     b = config.bounds()

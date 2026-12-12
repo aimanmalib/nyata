@@ -245,6 +245,7 @@ def test_card_slider_flips_the_verdict_at_the_sourced_limit(base_url, engine, de
         page.wait_for_selector(sel)
         card = page.locator(".finding", has=page.locator(sel))
         assert "is-impossible" in card.get_attribute("class")
+        listed_sub = card.locator(".math-sub").text_content()
         page.focus(sel)
         page.wait_for_selector('.slide[data-state="ready"]:has(input[data-rule="PV-01"])')
         step = float(page.get_attribute(sel, "step"))
@@ -257,11 +258,18 @@ def test_card_slider_flips_the_verdict_at_the_sourced_limit(base_url, engine, de
         assert "is-impossible" not in page.evaluate(SET, [sel, below])
         assert "is-impossible" in page.evaluate(SET, [sel, below + step])
         assert card.locator(".finding-msg").inner_text()
+        page.evaluate(SET, [sel, below])
+        assert (
+            card.locator('.math [data-input="panel.pmax_w"]').text_content()
+            == card.locator(".slide-val").inner_text()
+        )
+        assert card.locator(".math-sub").text_content() != listed_sub
         page.keyboard.press("Home")
         assert "is-impossible" not in card.get_attribute("class")
         assert card.locator(".slide-flip").count() >= 1
         card.locator(".slide-reset").click()
         assert "is-impossible" in card.get_attribute("class")
+        assert card.locator(".math-sub").text_content() == listed_sub
         assert checks == []
         assert (
             page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0

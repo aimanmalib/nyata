@@ -58,6 +58,27 @@ export function slider(f, card, ctx) {
   const stamp = card.querySelector(".finding-head .stamp");
   const msg = card.querySelector(".finding-msg");
   const original = { status: f.status, label: f.status_label, message: f.message };
+  // "Show the math" follows the slider: the server's own substitution, limit and ratio at this step.
+  const cell = (sel) => card.querySelector(sel);
+  const math = {
+    sub: () => cell(".math-sub"), ratio: () => cell(".math-ratio"), limit: () => cell(".math-limit"),
+    source: () => cell(".math-source"), input: () => cell(`.math [data-input="${t.comp}.${t.field}"]`),
+  };
+  const asBound = (b) => b && `${b.name} = ${num(b.value)} ${b.unit}`;
+  const first = { sub: f.substitution, margin: f.margin, bound: f.bound };
+
+  function mathAt(v, seg) {
+    const i = Math.round((v - sweep.min) / sweep.step);
+    const p = reset.hidden ? null : sweep.points && sweep.points[i];
+    const now = p && p.substitution ? { sub: p.substitution, margin: p.margin, bound: (seg && seg.bound) || first.bound } : first;
+    const set = (node, value) => { if (node && value != null) node.textContent = value; };
+    set(math.sub(), now.sub);
+    set(math.input(), unit(reset.hidden ? t.value : v));
+    set(math.ratio(), now.margin != null ? `${num(now.margin)}×` : null);
+    set(math.limit(), asBound(now.bound));
+    const link = math.source();
+    if (link && now.bound) { link.href = now.bound.source_url; link.textContent = now.bound.source_url; }
+  }
   let sweep = null;
   let pending = null;
 
@@ -74,6 +95,7 @@ export function slider(f, card, ctx) {
     stamp.hidden = !now.status;
     stamp.textContent = now.label;
     msg.textContent = now.message;
+    mathAt(v, seg);
     input.setAttribute("aria-valuetext", `${unit(v)}${now.label ? `, ${now.label}` : ""}`);
   }
 

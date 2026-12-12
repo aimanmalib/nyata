@@ -117,21 +117,22 @@ function finding(f) {
   const math = el("dl", { class: "math" });
   const row = (term, ...desc) => math.append(el("dt", {}, term), el("dd", {}, ...desc));
   row(S.home.formula, el("code", {}, f.formula));
-  row(S.home.substitution, el("code", {}, f.substitution));
+  row(S.home.substitution, el("code", { class: "math-sub" }, f.substitution));
   if (f.inputs_used.length) {
     const used = el("ul", { class: "used" });
     for (const u of f.inputs_used) {
       const [comp, field] = (u.claim_id || "").split(".");
-      used.append(el("li", {}, field ? label(comp, field) : u.name, " ", el("b", {}, `${num(u.value)} ${u.unit}`.trim())));
+      used.append(el("li", {}, field ? label(comp, field) : u.name, " ", el("b", { "data-input": u.claim_id || "" }, `${num(u.value)} ${u.unit}`.trim())));
     }
     row(S.home.inputs, used);
   }
   if (f.bound) {
-    row(S.home.limit, el("code", {}, `${f.bound.name} = ${num(f.bound.value)} ${f.bound.unit}`));
-    const link = el("a", { href: f.bound.source_url, rel: "noopener", target: "_blank" }, f.bound.source_url);
+    row(S.home.limit, el("code", { class: "math-limit" }, `${f.bound.name} = ${num(f.bound.value)} ${f.bound.unit}`));
+    const link = el("a", { class: "math-source", href: f.bound.source_url, rel: "noopener", target: "_blank" }, f.bound.source_url);
     row(S.home.source, link);
   }
-  if (f.margin != null) row(S.home.ratio, el("code", {}, `${num(f.margin)}×`));
+  if (f.margin != null) row(S.home.ratio, el("code", { class: "math-ratio" }, `${num(f.margin)}×`));
+  // The slider (slider.js) appends itself here and rewrites the marked math cells as it moves.
   const card = el(
     "li",
     { class: `finding is-${f.status}` },
@@ -252,7 +253,12 @@ reader.addEventListener("submit", (e) => {
   readListing($("#listing-text").value, files);
 });
 
+// One reading at a time: a second click while the first still streams would race it for the result area.
+let reading = false;
+
 async function readListing(text, imgs) {
+  if (reading) return;
+  reading = true;
   resetTrace();
   shareEl.hidden = true;
   lastValues = null;
@@ -285,6 +291,7 @@ async function readListing(text, imgs) {
     stage("reason", "waiting");
     showError(S.home.network_error);
   } finally {
+    reading = false;
     resultEl.setAttribute("aria-busy", "false");
   }
 }

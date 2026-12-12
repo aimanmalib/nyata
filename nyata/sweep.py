@@ -88,6 +88,11 @@ def run(values: Values, check: Check, rule_id: str, target: str, render: Callabl
     xs = [_round(lo + i * step) for i in range(n + 1)]
     found = [at(x) for x in xs]
     key = [_key(f) for f in found]
+    # The math at every grid step, so the card's "Show the math" panel follows the slider exactly.
+    points = [
+        {"x": x, "substitution": f.substitution, "margin": f.margin} if f is not None else {"x": x}
+        for x, f in zip(xs, found, strict=True)
+    ]
     segments: list[dict[str, Any]] = []
     flips: list[dict[str, Any]] = []
     for i, x in enumerate(xs):
@@ -125,6 +130,7 @@ def run(values: Values, check: Check, rule_id: str, target: str, render: Callabl
         "max": _round(hi),
         "step": step,
         "segments": segments,
+        "points": points,
         "flips": flips,
         "ms": round((time.perf_counter() - started) * 1000, 1),
     }

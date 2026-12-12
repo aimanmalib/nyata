@@ -4,6 +4,14 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.0] - 2026-12-12
+
+### Added
+- Each example listing on the home page shows its listing picture, a recreated product card made by
+  `bench/render_cards.py --examples` from the repo's own template.
+- `assets/cover.jpg` (1920 x 1080), the submission cover, built by `scripts/make_cover.py` from the live-page screenshots.
+- `docs/submission.md`: the submission form text, numbers taken from `docs/TEST-RESULTS.md`.
+
 ## [1.1.0] - 2026-12-12
 
 ### Added

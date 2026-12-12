@@ -4,6 +4,12 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.2] - 2026-12-12
+
+### Changed
+- The demo film (`video/demo.mp4`) is rendered again from screenshots of the live v1.2.1 page, so the example listing
+  scene shows the listing picture that 1.2.0 added. Voice, timing and captions are unchanged.
+
 ## [1.2.1] - 2026-12-12
 
 ### Added
@@ -91,6 +97,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Every version be
 ### Added
 - First deploy: health check and a placeholder page.
 
+[1.2.2]: https://github.com/aimanmalib/nyata/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/aimanmalib/nyata/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/aimanmalib/nyata/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/aimanmalib/nyata/compare/v1.0.0...v1.1.0

@@ -3,6 +3,8 @@
 These are the "screenshot" half of the bench: for listings in IMAGE_IDS the reader gets only the title as text
 and must take the numbers from the picture. Run on the host: `uv run python bench/render_cards.py`.
 Writes bench/seeded/images/<id>.png; commit them. No marketplace page or real brand is used.
+`--examples` instead writes the cards for the home-page examples (config/site.json examples.ids) to
+nyata/static/<examples.image_dir>/<id>.png, so the page shows each recreated listing as a buyer would see it.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SEEDED = HERE / "seeded"
 OUT = SEEDED / "images"
+ROOT = HERE.parent
 STEP = 3  # every third seeded listing is read from its image
 
 PALETTE = [("#0f3d3e", "#f2c14e"), ("#3d1f0f", "#7fd1b9"), ("#1d2b53", "#ff8c42"), ("#2e2e2e", "#a3e635")]
@@ -59,15 +62,20 @@ def card_html(listing: dict, n: int) -> str:
 def main() -> int:
     from playwright.sync_api import sync_playwright
 
-    OUT.mkdir(exist_ok=True)
+    out = OUT
     ids = image_ids()
+    if "--examples" in sys.argv[1:]:
+        spec = json.loads((ROOT / "config" / "site.json").read_text(encoding="utf-8"))["examples"]
+        out = ROOT / "nyata" / "static" / spec["image_dir"]
+        ids = spec["ids"]
+    out.mkdir(exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 800, "height": 800})
         for n, sid in enumerate(ids):
             listing = json.loads((SEEDED / f"{sid}.json").read_text(encoding="utf-8"))
             page.set_content(card_html(listing, n))
-            page.screenshot(path=str(OUT / f"{sid}.png"))
+            page.screenshot(path=str(out / f"{sid}.png"))
         browser.close()
     print(f"rendered {len(ids)} cards")
     return 0

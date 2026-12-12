@@ -23,7 +23,9 @@
       "seed-001",
       "seed-005",
       "seed-003"
-    ]
+    ],
+    "image_dir": "examples",
+    "_note_image": "image_dir: folder under nyata/static with one card picture per id, made by `uv run python bench/render_cards.py --examples`."
   },
   "og_image": {
     "_note": "Share preview image, absolute on the public URL: a capture of the real product (ADR 0021).",
@@ -44,5 +46,10 @@
       "Disallow: /api/",
       "Disallow: /mcp"
     ]
+  },
+  "cover": {
+    "line": "Check the claim before you pay.",
+    "sub": "Physics checks for solar kit claims, with the math shown.",
+    "out": "assets/cover.jpg"
   }
 }

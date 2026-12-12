@@ -19,7 +19,10 @@ def test_examples_are_recreated_listings_named_in_config():
 
 
 def test_each_example_shows_its_listing_picture_and_the_file_is_served():
-    """The home page carries real media: one recreated listing card per example (bench/render_cards.py --examples)."""
+    """The home page carries real media: one recreated listing card per example.
+
+    The cards come from `bench/render_cards.py --examples`.
+    """
     client = TestClient(app)
     page = client.get("/?lang=ms").text
     shown = pages.examples()

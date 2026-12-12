@@ -1,0 +1,173 @@
+{
+  "tajuk": "Nyata: real watts only",
+  "bahasa": "en",
+  "label": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents",
+  "sumber": [
+    "docs/TEST-RESULTS.md",
+    "config/bounds.json",
+    "README.md"
+  ],
+  "tema": [
+    "nyata/static/site.css",
+    "deck/tema.css"
+  ],
+  "slaid": [
+    {
+      "jenis": "kulit",
+      "tajuk": "Nyata",
+      "lead": "Real watts only: a physics check for solar kit listings.",
+      "kaki": [
+        "Agent Stack 48: AI Agents & Tools Hackathon, lablab.build, 11 to 13 December 2026. Track 01, Specialized AI Agents.",
+        "Aiman Malib, Malaysia. Live demo, no sign-up: https://nyata.sasateguh.com"
+      ],
+      "gambar": "img/devices.png",
+      "kapsyen": "The live page on desktop (light) and iPhone 13 (dark)"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Listings sell watts the physics does not allow",
+      "poin": [
+        "A 300 W panel the size of a door mat. A battery that holds more energy per kilogram than any cell on record.",
+        "A \"3000 W\" kit whose 3000 W is the inverter, and which \"runs a fridge 24 hours\".",
+        "A buyer has no quick way to check. A shopping agent that reads the listing believes it."
+      ],
+      "gambar": "img/listing.png",
+      "kapsyen": "Recreated listing from the test set: invented brand, not a real product",
+      "kaki": [
+        "Public write-up: https://www.thecooldown.com/green-tech/solar-panel-wattage-claims-bargain-market/"
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Paste the listing, get a verdict you can check",
+      "poin": [
+        "Paste the text or add screenshots. Nyata reads every number and shows where it came from.",
+        "You confirm or fix the values. Then plain code checks them against sourced limits and the sun where you live.",
+        "Each card shows the formula, the numbers put into it and the source of the limit."
+      ],
+      "gambar": "img/verdict.png",
+      "kapsyen": "The live page: a 300 W panel on a 1000 × 500 mm frame is Impossible under rule PV-01"
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "The model reads. Code decides.",
+      "kriteria": "Technical quality",
+      "gambar": "img/architecture.png",
+      "kapsyen": "From listing to verdict, and the same rules offered to other agents",
+      "poin": [
+        "A model turns text and screenshots into values, each with its evidence: a quote, a box on the image, or a labelled assumption.",
+        "The buyer confirms. Then 17 rules in plain code check the values against sourced limits and the sun where the buyer lives.",
+        "The model may explain a finding. If its sentence has a number the rules did not produce, a fixed template replaces it.",
+        "Agents get the same rules: check_panel, check_battery and check_kit over MCP, and an HTTP API."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "17 rules, every limit with a source",
+      "kriteria": "Technical quality",
+      "poin": [
+        "Panels, batteries, inverters, charge controllers and whole kits, as pure functions with unit and property tests.",
+        "PV-01 holds a panel's power to its area against the best commercial module, 25%, and the certified record, 34.4%.",
+        "Each limit sits in config/bounds.json with a value, unit, source link and access date. No physics numbers in code.",
+        "No sourced limit means Unverifiable. Missing data is never a pass."
+      ],
+      "kaki": [
+        "Five verdicts: Possible, Impossible, Inconsistent, Unsupported, Unverifiable."
+      ]
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Measured, not promised",
+      "kriteria": "Demonstrated functionality",
+      "angka": [
+        {
+          "nilai": "0",
+          "label": "false alarms on 30 real products from maker datasheets"
+        },
+        {
+          "nilai": "41 / 41",
+          "label": "planted false claims caught in recreated listings, English, Malay, Indonesian"
+        },
+        {
+          "nilai": "95.7%",
+          "label": "fields read right by the model, 202 / 211"
+        },
+        {
+          "nilai": "USD 0.0004",
+          "label": "mean model cost per listing read"
+        }
+      ],
+      "kaki": [
+        "End to end with no edits: 36 / 41. Adversarial round, blind: 2 / 12. Every number: docs/TEST-RESULTS.md, written by make bench."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Try it in two minutes",
+      "kriteria": "Demonstrated functionality",
+      "poin": [
+        "Open https://nyata.sasateguh.com. No sign-up.",
+        "Press Read this listing on the first example, then Check these values.",
+        "Drag the slider on the Impossible card: it flips at 125 W and 172 W, with no model call.",
+        "Agents: MCP at https://nyata.sasateguh.com/mcp with check_panel, check_battery, check_kit.",
+        "Run it yourself without a key: ./demo/run.sh (Docker) plays the recorded reads."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Physics as the judge, for people and for agents",
+      "kriteria": "Innovation",
+      "poin": [
+        "Calculators size a system from numbers they assume are true. Nyata starts from the listing and asks whether its numbers can be true together.",
+        "A shopping agent can call the check before it recommends a product. Our example agent does, and drops the listing that fails.",
+        "The model never passes or fails a claim. It reads and explains; a rule with a cited limit decides."
+      ],
+      "kaki": [
+        "I did not find another tool that reads a listing and audits its claims."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Who it helps and how it pays",
+      "kriteria": "Practical utility",
+      "poin": [
+        "Buyers of off-grid kits: a check before paying, and questions to send the seller in English, Malay or Indonesian.",
+        "Shops and marketplaces: a listing-check API that catches impossible numbers before a listing goes live.",
+        "A \"checked against physics\" badge for listings that pass, linking to the card.",
+        "Shopping agents: the MCP tools, so a recommendation is checked before a person sees it."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Honest limits",
+      "poin": [
+        "Nyata judges what the listing says, not the hardware.",
+        "The adversarial score is low: 2 / 12 blind. Unit tricks and claims with no matching field slip past; the confirmation step is where a person catches them.",
+        "17 rules, not 20. Three return Unverifiable until a sourced limit exists.",
+        "No real listings in the test sets. Nothing is scraped; no real seller is named."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Built in 48 hours",
+      "poin": [
+        "Every commit inside the official build window, 11 to 13 December 2026.",
+        "Rules and sourced limits first, then the page, the model reader, local sunlight, the slider, the test sets, MCP and the adversarial round.",
+        "Next: sourced limits for the three Unverifiable rules, more load profiles, and a reader that asks when a unit is unclear."
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "Links",
+      "poin": [
+        "Live demo: https://nyata.sasateguh.com",
+        "MCP server: https://nyata.sasateguh.com/mcp",
+        "Code: https://github.com/aimanmalib/nyata",
+        "Test results: https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md"
+      ],
+      "kaki": [
+        "MIT licence. Built during Agent Stack 48."
+      ]
+    }
+  ]
+}

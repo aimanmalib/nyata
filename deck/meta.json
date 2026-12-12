@@ -1,0 +1,110 @@
+[
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nNyata\n\nReal watts only: a physics check for solar kit listings.\n\nThe live page on desktop (light) and iPhone 13 (dark)\n\nAgent Stack 48: AI Agents & Tools Hackathon, lablab.build, 11 to 13 December 2026. Track 01, Specialized AI Agents.\n\nAiman Malib, Malaysia. Live demo, no sign-up: https://nyata.sasateguh.com",
+  "links": [
+   {
+    "href": "https://nyata.sasateguh.com/",
+    "x": 625,
+    "y": 930.40625,
+    "w": 313,
+    "h": 31
+   }
+  ]
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nListings sell watts the physics does not allow\nA 300 W panel the size of a door mat. A battery that holds more energy per kilogram than any cell on record.\nA \"3000 W\" kit whose 3000 W is the inverter, and which \"runs a fridge 24 hours\".\nA buyer has no quick way to check. A shopping agent that reads the listing believes it.\nRecreated listing from the test set: invented brand, not a real product\n\nPublic write-up: https://www.thecooldown.com/green-tech/solar-panel-wattage-claims-bargain-market/",
+  "links": [
+   {
+    "href": "https://www.thecooldown.com/green-tech/solar-panel-wattage-claims-bargain-market/",
+    "x": 306,
+    "y": 930.40625,
+    "w": 962,
+    "h": 31
+   }
+  ]
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nPaste the listing, get a verdict you can check\nPaste the text or add screenshots. Nyata reads every number and shows where it came from.\nYou confirm or fix the values. Then plain code checks them against sourced limits and the sun where you live.\nEach card shows the formula, the numbers put into it and the source of the limit.\nThe live page: a 300 W panel on a 1000 × 500 mm frame is Impossible under rule PV-01",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nTechnical quality\nThe model reads. Code decides.\nA model turns text and screenshots into values, each with its evidence: a quote, a box on the image, or a labelled assumption.\nThe buyer confirms. Then 17 rules in plain code check the values against sourced limits and the sun where the buyer lives.\nThe model may explain a finding. If its sentence has a number the rules did not produce, a fixed template replaces it.\nAgents get the same rules: check_panel, check_battery and check_kit over MCP, and an HTTP API.\nFrom listing to verdict, and the same rules offered to other agents",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nTechnical quality\n17 rules, every limit with a source\nPanels, batteries, inverters, charge controllers and whole kits, as pure functions with unit and property tests.\nPV-01 holds a panel's power to its area against the best commercial module, 25%, and the certified record, 34.4%.\nEach limit sits in config/bounds.json with a value, unit, source link and access date. No physics numbers in code.\nNo sourced limit means Unverifiable. Missing data is never a pass.\n\nFive verdicts: Possible, Impossible, Inconsistent, Unsupported, Unverifiable.",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nDemonstrated functionality\nMeasured, not promised\n0\nfalse alarms on 30 real products from maker datasheets\n41 / 41\nplanted false claims caught in recreated listings, English, Malay, Indonesian\n95.7%\nfields read right by the model, 202 / 211\nUSD 0.0004\nmean model cost per listing read\n\nEnd to end with no edits: 36 / 41. Adversarial round, blind: 2 / 12. Every number: docs/TEST-RESULTS.md, written by make bench.",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nDemonstrated functionality\nTry it in two minutes\nOpen https://nyata.sasateguh.com. No sign-up.\nPress Read this listing on the first example, then Check these values.\nDrag the slider on the Impossible card: it flips at 125 W and 172 W, with no model call.\nAgents: MCP at https://nyata.sasateguh.com/mcp with check_panel, check_battery, check_kit.\nRun it yourself without a key: ./demo/run.sh (Docker) plays the recorded reads.",
+  "links": [
+   {
+    "href": "https://nyata.sasateguh.com/",
+    "x": 260,
+    "y": 232.078125,
+    "w": 435,
+    "h": 43
+   },
+   {
+    "href": "https://nyata.sasateguh.com/mcp",
+    "x": 411,
+    "y": 435.75,
+    "w": 515,
+    "h": 43
+   }
+  ]
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nInnovation\nPhysics as the judge, for people and for agents\nCalculators size a system from numbers they assume are true. Nyata starts from the listing and asks whether its numbers can be true together.\nA shopping agent can call the check before it recommends a product. Our example agent does, and drops the listing that fails.\nThe model never passes or fails a claim. It reads and explains; a rule with a cited limit decides.\n\nI did not find another tool that reads a listing and audits its claims.",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nPractical utility\nWho it helps and how it pays\nBuyers of off-grid kits: a check before paying, and questions to send the seller in English, Malay or Indonesian.\nShops and marketplaces: a listing-check API that catches impossible numbers before a listing goes live.\nA \"checked against physics\" badge for listings that pass, linking to the card.\nShopping agents: the MCP tools, so a recommendation is checked before a person sees it.",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nHonest limits\nNyata judges what the listing says, not the hardware.\nThe adversarial score is low: 2 / 12 blind. Unit tricks and claims with no matching field slip past; the confirmation step is where a person catches them.\n17 rules, not 20. Three return Unverifiable until a sourced limit exists.\nNo real listings in the test sets. Nothing is scraped; no real seller is named.",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nBuilt in 48 hours\nEvery commit inside the official build window, 11 to 13 December 2026.\nRules and sourced limits first, then the page, the model reader, local sunlight, the slider, the test sets, MCP and the adversarial round.\nNext: sourced limits for the three Unverifiable rules, more load profiles, and a reader that asks when a unit is unclear.",
+  "links": []
+ },
+ {
+  "text": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents\nLinks\nLive demo: https://nyata.sasateguh.com\nMCP server: https://nyata.sasateguh.com/mcp\nCode: https://github.com/aimanmalib/nyata\nTest results: https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md\n\nMIT licence. Built during Agent Stack 48.",
+  "links": [
+   {
+    "href": "https://nyata.sasateguh.com/",
+    "x": 338,
+    "y": 232.078125,
+    "w": 435,
+    "h": 43
+   },
+   {
+    "href": "https://nyata.sasateguh.com/mcp",
+    "x": 359,
+    "y": 299.96875,
+    "w": 515,
+    "h": 43
+   },
+   {
+    "href": "https://github.com/aimanmalib/nyata",
+    "x": 265,
+    "y": 367.859375,
+    "w": 563,
+    "h": 43
+   },
+   {
+    "href": "https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md",
+    "x": 358,
+    "y": 435.75,
+    "w": 1116,
+    "h": 43
+   }
+  ]
+ }
+]

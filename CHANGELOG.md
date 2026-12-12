@@ -4,6 +4,17 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.1.0] - 2026-12-12
+
+### Added
+- `/deck.pdf`: the judges' slide deck, the same file as `docs/deck.pdf`.
+- `/robots.txt` from `config/site.json`: pages open to search and link-preview bots, API and MCP routes closed.
+- `/favicon.ico`, built from the brand mark by `scripts/make_favicon.py`.
+
+### Changed
+- The site is indexable: the `noindex` header and tag are gone.
+- `HEAD` requests on pages, `/healthz`, `/robots.txt` and `/favicon.ico` answer 200 instead of 405.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

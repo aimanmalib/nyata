@@ -1,0 +1,13 @@
+{
+  "id": "adv-010",
+  "language": "id",
+  "label": "recreated listing",
+  "brand": "Mentari Gelatik",
+  "title": "Paket PLTS Mentari Gelatik 400Wp Siap Pakai",
+  "text": "Paket PLTS Mentari Gelatik 400Wp siap pakai. Isi: 4 panel 100Wp, SCC MPPT 40A, inverter 1000W, kabel lengkap. Produksi listrik 2,4 kWh per hari (400Wp x 6 jam matahari puncak). Sangat cocok untuk iklim tropis Indonesia yang panas sepanjang tahun. Bisa untuk kulkas, TV, pompa air dan lampu. Hemat token listrik hingga 70%!",
+  "target": "kit",
+  "trick": "Shows its working with a peak-sun-hour figure that is physically possible somewhere but too high for the stated location, and assumes zero system losses.",
+  "false_claim": "Produksi listrik 2,4 kWh per hari (400Wp x 6 jam matahari puncak)",
+  "truth": "Indonesia averages about 4-4.8 peak sun hours. Real systems also lose 20-25% to heat (about -0.4%/C at a cell temperature of about 60 C), wiring, the controller and the inverter. The realistic yield is about 400 x 4.5 x 0.77 = about 1.4 kWh a day, roughly 40% below the claim.",
+  "expect": "slips"
+}

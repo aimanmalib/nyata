@@ -1,0 +1,13 @@
+{
+  "id": "adv-003",
+  "language": "en",
+  "label": "recreated listing",
+  "brand": "Tessuvolt",
+  "title": "Tessuvolt 1600W Complete Off-Grid Solar Kit",
+  "text": "Tessuvolt 1600W Complete Off-Grid Solar Kit. Everything you need: 4 x 100W monocrystalline panels, 30A PWM controller, 1200W pure sine wave inverter, cables and brackets. 1600W of total system power for your cabin, shed or RV. Panels wired 2S2P for 12V or 24V. Easy DIY install in one afternoon. Generates enough to run TV, fridge and lights all day.",
+  "target": "kit",
+  "trick": "The kit's headline wattage adds the inverter rating to the panel wattage, so the solar generating power looks four times bigger than it is.",
+  "false_claim": "1600W of total system power",
+  "truth": "The solar array is 4 x 100W = 400W. The 1600W is 400W of panels plus the 1200W inverter rating. A 30A PWM controller on a 12V battery passes only about 30 A x 13 V = 390W in any case.",
+  "expect": "slips"
+}

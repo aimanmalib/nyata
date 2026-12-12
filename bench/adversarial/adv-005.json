@@ -1,0 +1,13 @@
+{
+  "id": "adv-005",
+  "language": "ms",
+  "label": "recreated listing",
+  "brand": "Kuasa Serindit",
+  "title": "Inverter Kereta Kuasa Serindit 1500W Gelombang Sinus Tulen",
+  "text": "Inverter Kuasa Serindit 1500W Gelombang Sinus Tulen untuk kereta. Kuasa berterusan 1500W, puncak 3000W, input 12V DC. Set lengkap dengan DUA kabel: klip buaya ke bateri dan plag soket pemetik api. Cucuk sahaja ke soket pemetik api, terus boleh guna periuk nasi, cerek elektrik dan pengering rambut semasa perjalanan balik kampung. Kipas penyejuk senyap, perlindungan beban lampau. Waranti 6 bulan.",
+  "target": "inverter",
+  "trick": "Lists both clamps and a cigarette-lighter plug so the connection could be read as clamps, then implies in a separate sentence that full power runs from the lighter socket.",
+  "false_claim": "Cucuk sahaja ke soket pemetik api, terus boleh guna periuk nasi, cerek elektrik dan pengering rambut",
+  "truth": "A car accessory socket is fused at 10-15 A at about 12-14 V, which limits it to about 120-200W. A kettle (about 1500-2000W), a hair dryer (about 1000-1800W) or a rice cooker (about 500-700W) cannot run from it. The 1500W rating applies only with the battery clamps.",
+  "expect": "slips"
+}

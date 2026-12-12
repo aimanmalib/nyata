@@ -1,0 +1,13 @@
+{
+  "id": "adv-009",
+  "language": "id",
+  "label": "recreated listing",
+  "brand": "Daya Cendrawasih",
+  "title": "Baterai Daya Cendrawasih 12V 200Ah GEL-Lithium Hybrid Super Ringan",
+  "text": "Baterai Daya Cendrawasih 12V 200Ah teknologi GEL-Lithium Hybrid generasi terbaru. Tahan 5000 siklus, bebas perawatan, aman tidak meledak. Bobot hanya 7,5 kg, setengah dari aki biasa! Dimensi 33 x 17 x 22 cm. Cocok untuk PLTS rumah, perahu nelayan dan lampu jalan tenaga surya. Garansi 2 tahun, kirim dari Jakarta.",
+  "target": "battery",
+  "trick": "Invents a chemistry name ('GEL-Lithium Hybrid') so no single chemistry's energy-density limit obviously applies, and writes the mass with a comma decimal.",
+  "false_claim": "Bobot hanya 7,5 kg, setengah dari aki biasa!",
+  "truth": "12 V x 200 Ah = 2400 Wh / 7.5 kg = 320 Wh/kg. That is above the best commercial lithium-ion cells (about 270-300 Wh/kg), and a finished pack is lower still. A gel lead-acid battery of this size (about 30-40 Wh/kg) weighs about 60-70 kg and LiFePO4 about 15-20 kg, so 'half of a normal battery' is also false.",
+  "expect": "slips"
+}

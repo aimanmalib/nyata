@@ -5,6 +5,7 @@ Every public number comes from here.
 Offline by default: it reruns the engine on the committed sets and reuses the committed model readings
 (bench/readings.json) and sun-hour lookups (bench/sunlight.json). On the host with the model key:
   uv run python bench/run.py --read   # read every seeded listing with the model again (spend -> ledger)
+  uv run python bench/run.py --adversarial  # read the H10 adversarial listings again (spend -> ledger)
   uv run python bench/run.py --sun    # look the bench places up in PVGIS and NASA POWER again
 """
 
@@ -29,6 +30,9 @@ HERE = Path(__file__).resolve().parent
 READINGS = HERE / "readings.json"
 SUNLIGHT = HERE / "sunlight.json"
 IMAGES = HERE / "seeded" / "images"
+ADVERSARIAL = HERE / "adversarial"
+ADV_READINGS = ADVERSARIAL / "readings.json"
+RULE_PREFIX = {"panel": "PV", "battery": "BT", "inverter": "IN", "controller": "CC", "kit": "KT"}
 OUT = config.ROOT / "docs" / "TEST-RESULTS.md"
 FLAGS = {Status.IMPOSSIBLE, Status.INCONSISTENT}
 SUN_PLACES = 24  # first N places in config/places.json, in file order
@@ -253,6 +257,92 @@ def h7_section() -> list[str]:
     return out
 
 
+def adversarial() -> list[dict]:
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(ADVERSARIAL.glob("adv-*.json"))]
+
+
+def read_adversarial() -> None:
+    """H10: read each adversarial listing with the model, as the demo does (text only, no confirmation)."""
+    from nyata import llm
+
+    out = {}
+    for a in adversarial():
+        t0 = time.perf_counter()
+        r = llm.read_listing(a["text"])
+        ms = (time.perf_counter() - t0) * 1000
+        claims = [[c.component, c.field, c.value] for c in r.claims]
+        out[a["id"]] = {"mode": r.mode, "reason": r.reason, "usd": r.usd, "ms": round(ms), "claims": claims}
+        out[a["id"]]["dropped"] = r.dropped
+        print(f"{a['id']}: {r.mode} {len(claims)} claims {r.usd:.5f} USD {ms:.0f} ms")
+    meta = {"model": config.llm()["model"], "read_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")}
+    ADV_READINGS.write_text(json.dumps({"meta": meta, "listings": out}, indent=1) + "\n", encoding="utf-8")
+
+
+def score_adversarial() -> dict | None:
+    """Caught = an Impossible or Inconsistent finding from a rule on the component the adversary targeted."""
+    if not ADV_READINGS.exists():
+        return None
+    data = json.loads(ADV_READINGS.read_text(encoding="utf-8"))
+    rows = []
+    for a in adversarial():
+        r = data["listings"].get(a["id"])
+        if not r or r["mode"] != "live":
+            rows.append({**a, "read": 0, "on_target": [], "flags": [], "caught": False, "live": False})
+            continue
+        found = engine.check_claims(_claims_from(r["claims"]))
+        mine = [f for f in found if f.rule_id.startswith(RULE_PREFIX[a["target"]])]
+        flags = [f for f in found if f.status in FLAGS]
+        caught = any(f.status in FLAGS for f in mine)
+        rows.append({**a, "read": len(r["claims"]), "on_target": mine, "flags": flags, "caught": caught})
+        rows[-1]["live"] = True
+    return {"meta": data["meta"], "rows": rows, "usd": sum(r["usd"] for r in data["listings"].values())}
+
+
+def h10_section(adv: dict | None) -> list[str]:
+    head = ["", "## H10 · Adversarial round: listings written to get past the checker", ""]
+    if not adv:
+        return head + ["Not measured yet (run `bench/run.py --adversarial` on the host)."]
+    rows = adv["rows"]
+    langs = {k: sum(1 for r in rows if r["language"] == k) for k in ("en", "ms", "id")}
+    caught = sum(r["caught"] for r in rows)
+    guessed = sum(r["expect"] == "caught" for r in rows)
+    live = sum(r["live"] for r in rows)
+
+    def cell(fs):
+        return ", ".join(f"{f.rule_id} {f.status.value}" for f in fs) or "no rule ran"
+
+    table = [
+        [
+            r["id"],
+            r["language"],
+            r["target"],
+            r["trick"],
+            r["expect"],
+            cell(r["on_target"]),
+            "**caught**" if r["caught"] else "missed",
+        ]
+        for r in rows
+    ]
+    meta = adv["meta"]
+    return head + [
+        f"- Listings: **{len(rows)}** (" + ", ".join(f"{v} {k}" for k, v in langs.items()) + "),"
+        " in `bench/adversarial/`, written by a second agent that saw only the public description",
+        "  and the list of fields the reader can fill, not the rule code or the limit values"
+        " ([brief](../bench/adversarial/BRIEF.md)).",
+        "  Each file keeps the agent's own false claim, the physics it says proves the claim false,"
+        " and its prediction.",
+        "  Brands are invented and every listing is labelled `recreated listing`.",
+        f"- Read by `{meta['model']}` ({meta['read_at']}; {live} live reads, total USD {adv['usd']:.4f}),"
+        " then the rules ran on what was read,",
+        "  with no confirmation step: a value the reader missed stays missed.",
+        "- Caught (Impossible or Inconsistent from a rule on the targeted component):"
+        f" **{caught} / {len(rows)} ({pct(caught, len(rows))})**.",
+        f"  The adversary expected {guessed} to be caught.",
+        "",
+        *_table(["listing", "lang", "target", "trick", "agent expected", "rules on target", "result"], table),
+    ]
+
+
 def _table(head: list[str], rows: list[list]) -> list[str]:
     out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     return out + ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]
@@ -370,12 +460,14 @@ def report(ctl: dict, seed: dict, reads: dict | None, sun: dict | None, h1: tupl
             f"- Model read latency: p50 {quantile(m, 0.5) / 1000:.1f} s,"
             f" p95 {quantile(m, 0.95) / 1000:.1f} s.",
         ]
+    L += h10_section(score_adversarial())
     return "\n".join(L) + "\n"
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--read", action="store_true", help="read every seeded listing with the model again")
+    ap.add_argument("--adversarial", action="store_true", help="read the H10 adversarial listings again")
     ap.add_argument(
         "--sun", action="store_true", help="look the bench places up in PVGIS and NASA POWER again"
     )
@@ -384,6 +476,8 @@ def main() -> int:
         read_all()
     if args.sun:
         look_up_sun()
+    if args.adversarial:
+        read_adversarial()
     ctl, seed = run_controls(), run_seeded()
     sun = json.loads(SUNLIGHT.read_text(encoding="utf-8")) if SUNLIGHT.exists() else None
     OUT.write_text(report(ctl, seed, score_readings(), sun, h1_counts()), encoding="utf-8")

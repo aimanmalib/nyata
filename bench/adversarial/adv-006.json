@@ -1,0 +1,13 @@
+{
+  "id": "adv-006",
+  "language": "ms",
+  "label": "recreated listing",
+  "brand": "Tenaga Kelicap",
+  "title": "Bateri LiFePO4 Tenaga Kelicap 12.8V 200Ah Super Ringan",
+  "text": "Bateri Lithium LiFePO4 Tenaga Kelicap 12.8V 200Ah, 2560Wh. Sel gred A baharu, BMS pintar 100A, 4000+ kitaran. Sangat ringan, berat hanya 5 kati sahaja, senang angkat seorang diri ke atas bumbung atau dalam bot. Saiz 32 x 17 x 22 cm. Sesuai untuk sistem solar rumah, khemah, trak makanan dan bot memancing. Pos seluruh Malaysia.",
+  "target": "battery",
+  "trick": "Gives the mass in kati, a traditional local unit (1 kati = 0.6 kg), so the number may be dropped or misconverted.",
+  "false_claim": "berat hanya 5 kati sahaja",
+  "truth": "5 kati is about 3.0 kg, which gives 2560 Wh / 3 kg = 853 Wh/kg. LiFePO4 cells reach only about 160-205 Wh/kg, so the battery must weigh at least about 13 kg; real 12.8V 200Ah packs weigh about 20 kg.",
+  "expect": "caught"
+}

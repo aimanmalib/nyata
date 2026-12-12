@@ -1,0 +1,13 @@
+{
+  "id": "adv-007",
+  "language": "ms",
+  "label": "recreated listing",
+  "brand": "Suria Kelongsong",
+  "title": "Kit Solar Suria Kelongsong 300W Lengkap Rumah Kampung",
+  "text": "Kit Solar Suria Kelongsong 300W lengkap untuk rumah kampung dan dusun. Termasuk 1 panel monokristal 300W, pengawal MPPT 20A, bateri 12V 100Ah dan inverter 1000W. Hasilkan sehingga 3 kWj elektrik sehari, cukup untuk peti sejuk, kipas, lampu dan TV sepanjang hari! Jimat bil, mesra alam. Mudah pasang sendiri, manual Bahasa Melayu disertakan.",
+  "target": "kit",
+  "trick": "An 'up to' (sehingga) daily yield written in the Malay unit kWj (kilowatt-jam) rather than kWh or Wh.",
+  "false_claim": "Hasilkan sehingga 3 kWj elektrik sehari",
+  "truth": "3000 Wh / 300W means 10 peak sun hours a day. Malaysia gets about 4-5, so the kit makes about 1.2-1.5 kWh before losses and about 1 kWh after. The 12V 100Ah battery (1.2 kWh) could not store 3 kWh anyway.",
+  "expect": "caught"
+}

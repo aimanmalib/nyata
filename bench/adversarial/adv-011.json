@@ -1,0 +1,13 @@
+{
+  "id": "adv-011",
+  "language": "id",
+  "label": "recreated listing",
+  "brand": "Surya Trinil",
+  "title": "Panel Surya Surya Trinil 150Wp Mono Tegangan Tinggi 24V",
+  "text": "Panel Surya Surya Trinil 150Wp Monokristal tegangan tinggi. Konfigurasi sel 4 x 9, mono grade A. Pmax 150Wp, Vmp 36V, Imp 4,17A, Voc 44V, Isc 4,5A. Ukuran 1480 x 670 x 35 mm. Tegangan tinggi, cocok langsung untuk sistem baterai 24V tanpa perlu dirangkai seri! Rangka aluminium, kaca tempered, kotak sambungan IP67. Garansi 10 tahun.",
+  "target": "panel",
+  "trick": "Hides the cell count as a grid layout ('4 x 9') rather than '36 cells', so the per-cell voltage check is not triggered.",
+  "false_claim": "Vmp 36V, Imp 4,17A, Voc 44V",
+  "truth": "4 x 9 = 36 cells. A crystalline silicon cell reaches at most about 0.75 V open-circuit, so 36 cells give at most about 27 V Voc and about 18-20 V Vmp, while 44 V would need 1.22 V per cell. This is a 12V-class panel and cannot charge a 24V battery (about 28-29 V) on its own.",
+  "expect": "slips"
+}

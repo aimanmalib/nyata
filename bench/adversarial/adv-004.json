@@ -1,0 +1,13 @@
+{
+  "id": "adv-004",
+  "language": "en",
+  "label": "recreated listing",
+  "brand": "Ambrix",
+  "title": "Ambrix Go 2000 - 2000W Inverter with Built-in Lithium Battery",
+  "text": "Ambrix Go 2000 - 2000W continuous pure sine inverter with built-in 12.8V 20Ah LiFePO4 battery, 4000W surge. Run your kettle, microwave or power tools anywhere! Battery BMS rated 50A continuous for long cycle life (3000+ cycles). Weighs 4.5 kg. Solar input via MC4. Plug and play, no installation.",
+  "target": "inverter",
+  "trick": "Each number is plausible on its own; the contradiction only shows when you cross-check the inverter power against the battery's discharge limit and capacity.",
+  "false_claim": "2000W continuous pure sine inverter with built-in 12.8V 20Ah LiFePO4 battery",
+  "truth": "Delivering 2000W from 12.8V at about 90% inverter efficiency needs about 174 A, which is 3.5 times the 50A BMS limit. The real ceiling is about 50 x 12.8 x 0.9 = 576W. The 256 Wh battery would also run a 2000W load for only about 7 minutes.",
+  "expect": "slips"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "adv-012",
+  "language": "id",
+  "label": "recreated listing",
+  "brand": "Bintang Kedasih",
+  "title": "Panel Surya Bintang Kedasih 120W Mono PERC Super Ringan",
+  "text": "Panel Surya Bintang Kedasih 120W Monokristal PERC. Ukuran 1000 x 500 x 30 mm, kaca tempered 3,2 mm dan rangka aluminium anodized. Super ringan, berat hanya 1,1 kg! Efisiensi tinggi, Voc 22,5V, Isc 6,9A, Vmp 18,5V, Imp 6,49A. Tahan hujan, angin dan salju. Cocok untuk atap rumah, kapal dan RV.",
+  "target": "panel",
+  "trick": "Stacks several small exaggerations that each pass on their own: efficiency just under the commercial ceiling, internally consistent electrical numbers, and a mass that contradicts the stated glass.",
+  "false_claim": "kaca tempered 3,2 mm dan rangka aluminium anodized. Super ringan, berat hanya 1,1 kg!",
+  "truth": "0.5 m2 of 3.2 mm glass is 1.6 L x 2.5 kg/L = 4.0 kg for the glass alone, before the frame and cells, so 1.1 kg is impossible for a glass panel. The implied 24% efficiency (120W / 0.5 m2) is also above what PERC modules reach (about 21-22.5%).",
+  "expect": "slips"
+}

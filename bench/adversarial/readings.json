@@ -1,0 +1,552 @@
+{
+ "meta": {
+  "model": "claude-haiku-5-5",
+  "read_at": "2026-12-11 23:54 UTC"
+ },
+ "listings": {
+  "adv-001": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004004,
+   "ms": 3285,
+   "claims": [
+    [
+     "kit",
+     "headline_w",
+     200.0
+    ],
+    [
+     "panel",
+     "pmax_w",
+     200.0
+    ],
+    [
+     "panel",
+     "voc_v",
+     22.6
+    ],
+    [
+     "panel",
+     "isc_a",
+     11.2
+    ],
+    [
+     "panel",
+     "length_mm",
+     540.0
+    ],
+    [
+     "panel",
+     "width_mm",
+     480.0
+    ],
+    [
+     "panel",
+     "mass_kg",
+     5.8
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-002": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.00046570000000000004,
+   "ms": 3012,
+   "claims": [
+    [
+     "battery",
+     "capacity_ah",
+     120.0
+    ],
+    [
+     "battery",
+     "energy_wh",
+     1440.0
+    ],
+    [
+     "battery",
+     "nominal_v",
+     12.0
+    ],
+    [
+     "inverter",
+     "headline_w",
+     1000.0
+    ],
+    [
+     "inverter",
+     "continuous_w",
+     1000.0
+    ],
+    [
+     "usage",
+     "load",
+     "fridge_2door"
+    ],
+    [
+     "usage",
+     "load_w",
+     60.0
+    ],
+    [
+     "usage",
+     "hours",
+     24.0
+    ],
+    [
+     "battery",
+     "chemistry",
+     "lifepo4"
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-003": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004306,
+   "ms": 2799,
+   "claims": [
+    [
+     "kit",
+     "headline_w",
+     1600.0
+    ],
+    [
+     "kit",
+     "panel_count",
+     4.0
+    ],
+    [
+     "panel",
+     "pmax_w",
+     100.0
+    ],
+    [
+     "controller",
+     "type",
+     "pwm"
+    ],
+    [
+     "controller",
+     "rated_current_a",
+     30.0
+    ],
+    [
+     "inverter",
+     "headline_w",
+     1200.0
+    ],
+    [
+     "kit",
+     "series_count",
+     2.0
+    ]
+   ],
+   "dropped": [
+    "kit.headline_w:duplicate"
+   ]
+  },
+  "adv-004": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004486,
+   "ms": 2891,
+   "claims": [
+    [
+     "inverter",
+     "headline_w",
+     2000.0
+    ],
+    [
+     "inverter",
+     "continuous_w",
+     2000.0
+    ],
+    [
+     "inverter",
+     "peak_w",
+     4000.0
+    ],
+    [
+     "battery",
+     "chemistry",
+     "lifepo4"
+    ],
+    [
+     "battery",
+     "nominal_v",
+     12.8
+    ],
+    [
+     "battery",
+     "capacity_ah",
+     20.0
+    ],
+    [
+     "battery",
+     "max_continuous_discharge_a",
+     50.0
+    ],
+    [
+     "battery",
+     "mass_kg",
+     4.5
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-005": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.00031610000000000004,
+   "ms": 2101,
+   "claims": [
+    [
+     "inverter",
+     "continuous_w",
+     1500.0
+    ],
+    [
+     "inverter",
+     "peak_w",
+     3000.0
+    ],
+    [
+     "inverter",
+     "battery_v",
+     12.0
+    ],
+    [
+     "inverter",
+     "headline_w",
+     1500.0
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-006": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004312,
+   "ms": 2699,
+   "claims": [
+    [
+     "battery",
+     "chemistry",
+     "lifepo4"
+    ],
+    [
+     "battery",
+     "nominal_v",
+     12.8
+    ],
+    [
+     "battery",
+     "capacity_ah",
+     200.0
+    ],
+    [
+     "battery",
+     "energy_wh",
+     2560.0
+    ],
+    [
+     "battery",
+     "mass_kg",
+     5.0
+    ],
+    [
+     "battery",
+     "length_mm",
+     320.0
+    ],
+    [
+     "battery",
+     "width_mm",
+     170.0
+    ],
+    [
+     "battery",
+     "height_mm",
+     220.0
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-007": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004675,
+   "ms": 2900,
+   "claims": [
+    [
+     "kit",
+     "headline_w",
+     300.0
+    ],
+    [
+     "kit",
+     "panel_count",
+     1.0
+    ],
+    [
+     "panel",
+     "pmax_w",
+     300.0
+    ],
+    [
+     "controller",
+     "type",
+     "mppt"
+    ],
+    [
+     "controller",
+     "rated_current_a",
+     20.0
+    ],
+    [
+     "battery",
+     "nominal_v",
+     12.0
+    ],
+    [
+     "battery",
+     "capacity_ah",
+     100.0
+    ],
+    [
+     "inverter",
+     "headline_w",
+     1000.0
+    ],
+    [
+     "kit",
+     "daily_yield_wh",
+     3000.0
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-008": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0003878,
+   "ms": 2496,
+   "claims": [
+    [
+     "controller",
+     "type",
+     "mppt"
+    ],
+    [
+     "controller",
+     "rated_current_a",
+     60.0
+    ],
+    [
+     "controller",
+     "battery_v",
+     12.0
+    ],
+    [
+     "controller",
+     "max_pv_voc_v",
+     100.0
+    ],
+    [
+     "kit",
+     "headline_w",
+     3000.0
+    ]
+   ],
+   "dropped": [
+    "controller.battery_v:duplicate"
+   ]
+  },
+  "adv-009": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.000385,
+   "ms": 2399,
+   "claims": [
+    [
+     "battery",
+     "nominal_v",
+     12.0
+    ],
+    [
+     "battery",
+     "capacity_ah",
+     200.0
+    ],
+    [
+     "battery",
+     "mass_kg",
+     7.5
+    ],
+    [
+     "battery",
+     "length_mm",
+     330.0
+    ],
+    [
+     "battery",
+     "width_mm",
+     170.0
+    ],
+    [
+     "battery",
+     "height_mm",
+     220.0
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-010": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.00043339999999999996,
+   "ms": 2799,
+   "claims": [
+    [
+     "kit",
+     "headline_w",
+     400.0
+    ],
+    [
+     "kit",
+     "panel_count",
+     4.0
+    ],
+    [
+     "panel",
+     "pmax_w",
+     100.0
+    ],
+    [
+     "controller",
+     "type",
+     "mppt"
+    ],
+    [
+     "controller",
+     "rated_current_a",
+     40.0
+    ],
+    [
+     "inverter",
+     "headline_w",
+     1000.0
+    ],
+    [
+     "kit",
+     "daily_yield_wh",
+     2400.0
+    ],
+    [
+     "kit",
+     "peak_sun_hours",
+     6.0
+    ]
+   ],
+   "dropped": []
+  },
+  "adv-011": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004308,
+   "ms": 2904,
+   "claims": [
+    [
+     "panel",
+     "pmax_w",
+     150.0
+    ],
+    [
+     "panel",
+     "vmp_v",
+     36.0
+    ],
+    [
+     "panel",
+     "imp_a",
+     4.17
+    ],
+    [
+     "panel",
+     "voc_v",
+     44.0
+    ],
+    [
+     "panel",
+     "isc_a",
+     4.5
+    ],
+    [
+     "panel",
+     "length_mm",
+     1480.0
+    ],
+    [
+     "panel",
+     "width_mm",
+     670.0
+    ]
+   ],
+   "dropped": [
+    "panel.cell_length_mm:bad_number"
+   ]
+  },
+  "adv-012": {
+   "mode": "live",
+   "reason": null,
+   "usd": 0.0004356,
+   "ms": 2691,
+   "claims": [
+    [
+     "panel",
+     "pmax_w",
+     120.0
+    ],
+    [
+     "panel",
+     "length_mm",
+     1000.0
+    ],
+    [
+     "panel",
+     "width_mm",
+     500.0
+    ],
+    [
+     "panel",
+     "mass_kg",
+     1.1
+    ],
+    [
+     "panel",
+     "voc_v",
+     22.5
+    ],
+    [
+     "panel",
+     "isc_a",
+     6.9
+    ],
+    [
+     "panel",
+     "vmp_v",
+     18.5
+    ],
+    [
+     "panel",
+     "imp_a",
+     6.49
+    ]
+   ],
+   "dropped": []
+  }
+ }
+}

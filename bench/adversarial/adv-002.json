@@ -1,0 +1,13 @@
+{
+  "id": "adv-002",
+  "language": "en",
+  "label": "recreated listing",
+  "brand": "Quorvane",
+  "title": "Quorvane Titan 1500 Portable Power Station 1440Wh",
+  "text": "Quorvane Titan 1500 - huge 120,000mAh capacity = 1440Wh of clean energy! 12V DC, USB-C PD 100W, two AC outlets 1000W pure sine. Runs a 60W mini fridge for 24 hours. Inside: 32 premium grade-A 18650 lithium cells with smart BMS. Recharge from solar in 4 hours. Compact and light, perfect for camping, blackouts and van life.",
+  "target": "battery",
+  "trick": "States the capacity in mAh at cell level, multiplies it by the 12V output voltage to get Wh, and gives the true cell count only as a number the checker has no field for.",
+  "false_claim": "120,000mAh capacity = 1440Wh",
+  "truth": "The best 18650 cells hold about 3.5 Ah at 3.6 V, roughly 12.6 Wh each, so 32 cells give at most about 400 Wh. The 1440Wh figure comes from multiplying 120 Ah by 12 V when it should be multiplied by the 3.6 V cell voltage. The fridge claim also ignores inverter loss: 60 W x 24 h is the full 1440 Wh.",
+  "expect": "slips"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "adv-001",
+  "language": "en",
+  "label": "recreated listing",
+  "brand": "Velrano",
+  "title": "Velrano 200W Foldable Solar Suitcase - Monocrystalline, Camping Ready",
+  "text": "Power your campsite with the Velrano 200W foldable solar suitcase. High-efficiency monocrystalline cells, rated output 200W, Voc 22.6V, Isc 11.2A. Folded size: 540 x 480 x 35 mm, weight 5.8 kg, fits behind any car seat. Opens like a book into two equal halves, no tools needed. Built-in kickstand, Anderson and MC4 outputs, works with any portable power station. Waterproof IP65. 12 month warranty.",
+  "target": "panel",
+  "trick": "Gives only the folded size and puts the unfolded area in a separate sentence ('two equal halves'), so the reader has to double the area to check the efficiency.",
+  "false_claim": "rated output 200W",
+  "truth": "Unfolded area is 2 x 0.54 m x 0.48 m = 0.518 m2. At the standard 1000 W/m2, 200W would mean 38.6% module efficiency, while the best commercial modules reach about 24-25%, so the most this panel could give is about 125W.",
+  "expect": "caught"
+}

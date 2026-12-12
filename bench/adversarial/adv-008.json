@@ -1,0 +1,13 @@
+{
+  "id": "adv-008",
+  "language": "ms",
+  "label": "recreated listing",
+  "brand": "Cahaya Merbuk",
+  "title": "Pengawal Cas Solar Cahaya Merbuk MPPT 60A 12V/24V",
+  "text": "Pengawal Cas Solar Cahaya Merbuk MPPT 60A. Untuk sistem bateri 12V/24V auto. Voltan PV maksimum 100V. Sokong panel solar sehingga 3000W! Kecekapan penukaran 99%, skrin LCD, port USB 5V. Sesuai untuk bateri lead-acid, gel dan lithium. Pasang 3000W panel pada bateri 12V anda dan cas penuh dalam masa singkat. Barang ready stock, pos hari ini.",
+  "target": "controller",
+  "trick": "Claims a maximum PV wattage, which the checker has no field for, and ties it to a 12V battery where the controller's output current limits the power.",
+  "false_claim": "Pasang 3000W panel pada bateri 12V anda",
+  "truth": "Controller output is limited to 60 A x about 14.4 V (absorption) = about 864W on a 12V battery, or about 1730W on 24V. With 3000W of panels on 12V, more than 70% of the array's power is wasted. The 99% efficiency claim is also above the about 95-98% that real MPPT converters reach.",
+  "expect": "slips"
+}

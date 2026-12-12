@@ -3,7 +3,8 @@
 #   ./demo/run.sh          build, start, wait for /healthz, print the URL
 #   ./demo/run.sh stop     stop and remove the demo container
 # Env: NYATA_PORT (default 8000; the next free port is used if it is taken),
-#      NYATA_BUILD (default "docker build"; any command that takes docker build arguments).
+#      NYATA_BUILD (default "docker build"; any command that takes docker build arguments),
+#      NYATA_RUN_ARGS (extra docker run arguments, for example "--cpus 1").
 # Works with bash 3.2 (macOS) and later.
 set -eu
 
@@ -45,7 +46,8 @@ ${NYATA_BUILD:-docker build} -q -f "$ROOT/deploy/Dockerfile" -t "$IMAGE" "$ROOT"
 cleanup_on_fail() { docker logs --tail 30 "$NAME" >&2 2>&1 || true; docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 
 # --tmpfs keeps the spend ledger and share links inside the container; nothing is written to your disk.
-docker run -d --name "$NAME" -p "127.0.0.1:$PORT:8000" --tmpfs /app/state:uid=10001 "$IMAGE" >/dev/null \
+# shellcheck disable=SC2086
+docker run -d --name "$NAME" ${NYATA_RUN_ARGS:-} -p "127.0.0.1:$PORT:8000" --tmpfs /app/state:uid=10001 "$IMAGE" >/dev/null \
   || die "could not start the container"
 
 i=0

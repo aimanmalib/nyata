@@ -8,7 +8,10 @@ recreated listing on frame 0 is the demo's own example listing. Scenes run back 
 
 from __future__ import annotations
 
+import html
 import json
+import math
+import re
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -108,3 +111,47 @@ def test_scenes_run_back_to_back_for_the_whole_film():
     for (_, s0, d0), (name, s1, _) in zip(scenes, scenes[1:], strict=False):
         assert round(s0 + d0, 2) == round(s1, 2), name
     assert round(scenes[-1][1] + scenes[-1][2], 2) == round(film["tempoh"], 2)
+
+
+# Advance width of the film's monospace face per em, measured on the 146 s still (474 px for 32 characters
+# at 24 px) and rounded up, so the estimate errs towards more wrapped rows.
+MONO_ADVANCE_EM = 0.62
+
+
+def _terminal_rows(text: str) -> tuple[float, float]:
+    """Rows the terminal text needs against rows its frame holds (white-space: pre-wrap, block spans)."""
+    css = re.search(r"\.terminal \{([^}]*)\}", text).group(1)
+    decl = re.findall(r"([\w-]+):\s*([^;]+);", css)
+    px = {k: [float(v) for v in re.findall(r"([\d.]+)px", val)] for k, val in decl}
+    size = px["font"][0]
+    line = size * float(re.search(r"\d+px/([\d.]+)", css).group(1))
+    pad_y, pad_x = px["padding"]
+    border = px["border"][0]
+    inner_w = px["width"][0] - 2 * (pad_x + border)
+    inner_h = px["height"][0] - 2 * (pad_y + border)
+    per_row = int(inner_w // (size * MONO_ADVANCE_EM))
+    body = re.search(r'id="mc-t">(.*?)</div>', text, re.S).group(1)
+    rows = body.count("\n")  # each bare newline between block spans renders as an empty row
+    for span in re.findall(r"<span[^>]*>(.*?)</span>", body, re.S):
+        rows += max(1, math.ceil(len(html.unescape(span)) / per_row))
+    return rows * line, inner_h
+
+
+def test_terminal_run_fits_inside_its_frame():
+    """The last line, the agent's recommendation, was once clipped below the frame (P9c)."""
+    need, have = _terminal_rows((VIDEO / "index.tmpl").read_text(encoding="utf-8"))
+    assert need <= have, (need, have)
+
+
+def test_the_old_terminal_size_is_caught():
+    text = (VIDEO / "index.tmpl").read_text(encoding="utf-8")
+    old = re.sub(r"\.terminal \{[^}]*\}", OLD_TERMINAL, text, count=1)
+    need, have = _terminal_rows(old)
+    assert need > have
+
+
+OLD_TERMINAL = (
+    ".terminal { position: absolute; left: 140px; top: 120px; width: 1640px; height: 760px; "
+    "border: 2px solid var(--gelap-garis); border-radius: 18px; padding: 40px 48px; "
+    "font: 400 26px/1.45 var(--fon-mono); white-space: pre-wrap; overflow: hidden; }"
+)

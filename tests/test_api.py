@@ -193,3 +193,22 @@ def test_every_seeded_claim_is_a_known_field():
             c = Claim.model_validate(raw)
             assert c.field in cat[c.component], f"{path.name}: {c.component}.{c.field}"
             assert cat[c.component][c.field]["unit"] == c.unit, f"{path.name}: {c.component}.{c.field}"
+
+
+def test_a_use_stated_in_days_is_cited_in_days_in_the_card_language():
+    """KT-03 runs on hours derived from days (ADR 0024); the card cites the stated days, localised."""
+    c = TestClient(app)
+    body = {"usage": {"load": "fridge_2door", "days": 2}, "battery": {"energy_wh": 1280}}
+    for lang, word in (("en", "days"), ("ms", "hari")):
+        kt = next(
+            f
+            for f in c.post(f"/api/check/kit?lang={lang}", json=body).json()["findings"]
+            if f["rule_id"] == "KT-03"
+        )
+        used = {i["claim_id"]: (i["value"], i["unit"]) for i in kt["inputs_used"]}
+        assert used["usage.days"] == (2, word)
+        assert " h " in kt["substitution"]
+        sw = c.post(
+            f"/api/sweep?lang={lang}", json={**body, "sweep": {"rule_id": "KT-03", "input": "usage.days"}}
+        )
+        assert sw.status_code == 200 and sw.json()["unit"] == word

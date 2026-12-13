@@ -275,3 +275,38 @@ def test_card_slider_flips_the_verdict_at_the_sourced_limit(base_url, engine, de
             page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0
         )
         browser.close()
+
+
+@pytest.mark.parametrize(
+    "engine,device,lang,word",
+    [("chromium", None, "en", "days"), ("webkit", "iPhone 13", "ms", "hari")],
+)
+def test_slider_on_a_use_stated_in_days_speaks_days(base_url, engine, device, lang, word):
+    """'Runs a fridge 2 days' (ADR 0024): the rules see 48 h, but the card's slider and its
+    'Values used' cell move the number the listing gave, in days, and the substitution shows hours.
+    Regression: the slider read the value from days and the unit from the derived hours ('2 h')."""
+    from nyata import config
+
+    hpd = float(config.llm()["usage_parser"]["hours_per_day"])
+    body = {"usage": {"load": "fridge_2door", "days": 2}, "battery": {"energy_wh": 1280}}
+    with sync_api.sync_playwright() as p:
+        browser = _launch(p, engine)
+        ctx = browser.new_context(**p.devices[device]) if device else browser.new_context()
+        page = ctx.new_page()
+        made = page.request.post(f"{base_url}/api/share?lang={lang}", data=body).json()
+        page.goto(f"{base_url}{made['path']}?lang={lang}", wait_until="networkidle")
+        sel = '.slide input[data-rule="KT-03"]'
+        page.wait_for_selector(sel)
+        card = page.locator(".finding", has=page.locator(sel))
+        cell = card.locator('.math [data-input="usage.days"]')
+        assert card.locator(".slide-val").inner_text() == f"2 {word}"
+        assert cell.text_content() == f"2 {word}"
+        assert f"{2 * hpd:g} h" in card.locator(".math-sub").text_content()
+        page.focus(sel)
+        page.wait_for_selector('.slide[data-state="ready"]:has(input[data-rule="KT-03"])')
+        assert word in card.locator(".slide-flips").inner_text()
+        page.evaluate(SET, [sel, 1])
+        assert card.locator(".slide-val").inner_text() == f"1 {word}"
+        assert cell.text_content() == f"1 {word}"
+        assert f"{hpd:g} h" in card.locator(".math-sub").text_content()
+        browser.close()

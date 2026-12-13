@@ -11,6 +11,9 @@
     "lang_label": "Bahasa",
     "home_label": "Laman utama Nyata"
   },
+  "unit": {
+    "day": "hari"
+  },
   "status": {
     "possible": "Mungkin",
     "impossible": "Mustahil",

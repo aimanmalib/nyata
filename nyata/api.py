@@ -16,7 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from nyata import __version__, config, engine, questions, shares, sunlight, sweep
 from nyata.engine import COMPONENTS
 from nyata.inputs import InputError, Values, parse, to_claims
-from nyata.locale import pick_locale, text
+from nyata.locale import lookup, pick_locale, text
 from nyata.rules.battery import check_battery
 from nyata.rules.common import Facts
 from nyata.rules.panel import check_panel
@@ -36,6 +36,8 @@ def render(findings: list[Finding], locale: str) -> list[dict[str, Any]]:
         row = f.model_dump(mode="json")
         row["status_label"] = text(locale, f"status.{f.status.value}")
         row["message"] = text(locale, f.message_key)
+        for i in row["inputs_used"]:  # a word unit ('day') reads in the card's language; symbols stay
+            i["unit"] = lookup(config.messages(locale), f"unit.{i['unit']}") or i["unit"]
         out.append(row)
     return out
 
@@ -154,6 +156,7 @@ async def sweep_route(request: Request) -> JSONResponse:
         )
     except sweep.SweepError as exc:
         return _error(locale, 422, exc.key)
+    out["unit"] = lookup(config.messages(locale), f"unit.{out['unit']}") or out["unit"]
     return JSONResponse(out)
 
 

@@ -11,6 +11,9 @@
     "lang_label": "Language",
     "home_label": "Nyata home"
   },
+  "unit": {
+    "day": "days"
+  },
   "status": {
     "possible": "Possible",
     "impossible": "Impossible",

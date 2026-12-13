@@ -163,7 +163,7 @@ it needs no key and does not call the model.
 
 | What | Result |
 |---|---|
-| Physics rules with tests | **17** rules; **803** tests (`pytest --collect-only -m 'not browser'`) |
+| Physics rules with tests | **17** rules; **806** tests (`pytest --collect-only -m 'not browser'`) |
 | Real products from maker datasheets | **30** (15 panels, 8 batteries, 4 inverters, 3 controllers): **0** false alarms over 74 findings |
 | Recreated listings with planted false claims (English, Malay, Indonesian) | **41 / 41** planted claims caught from the answer-key values; 6 / 6 honest values left alone; 0 extra alarms |
 | Model reading accuracy on the same listings | **95.7%** of fields (202 / 211); text 95.9%, image only 95.3% |

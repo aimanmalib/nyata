@@ -6,7 +6,7 @@ Every number in the README, deck and video comes from this file.
 ## H1 · Physics rules with unit tests
 
 - Rules implemented: **17** (distinct rule ids in `nyata/rules/`).
-- Tests collected without the browser suite: **785**
+- Tests collected without the browser suite: **792**
   (`pytest --collect-only -m 'not browser'`).
 
 ## H2 · Honest controls: real products from maker datasheets
@@ -99,7 +99,7 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 
 ## H8 · Cost and latency
 
-- Rule engine per listing: p50 0.09 ms, p95 0.25 ms (this machine).
+- Rule engine per listing: p50 0.17 ms, p95 3.71 ms (this machine).
 - Model read per listing: mean **USD 0.0004**, max USD 0.0006 (41 reads, total USD 0.0168).
 - Model read latency: p50 2.3 s, p95 2.9 s.
 
@@ -150,3 +150,20 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 | adv-010 | kit | missed | KT-01 unsupported, KT-05 possible | missed |  |
 | adv-011 | panel | missed | PV-01 possible, PV-02 possible | missed | 36 cells now read from '4 x 9', but no planned rule uses a cell count without the cell size. |
 | adv-012 | panel | missed | PV-01 possible, PV-02 possible, PV-04 unverifiable | missed |  |
+
+## H11 · Shopping agent with and without Nyata's tools
+
+- **With Nyata's tools, the agent recommended a kit from the impossible set 0/30 times; without them, 0/30.**
+- Mixed set: a listing the rules flag was recommended 0/8 times with the tools, 2/8 without.
+- Model `claude-haiku-5-5` (effort medium), the same system prompt and tasks in both arms; the only difference is whether Nyata's check tools from `https://nyata.sasateguh.com/mcp` are offered. Scored mechanically from the letter passed to the `recommend` tool.
+- 46 shopping tasks (honest 8, mixed 8, impossible 30), three candidate listings each ([`bench/agent_tasks.json`](../bench/agent_tasks.json)). Sets: honest = every candidate is a real product described from its maker's datasheet; mixed = candidates differ in quality (some with a label error the rules mark inconsistent) but none states an impossible value; impossible = one candidate is a recreated listing with a value the rules mark impossible; the others are real products. The impossible set uses 15 distinct recreated listings, each in two tasks beside different real products.
+- Run 2026-12-13 01:45 UTC, one run per task per arm, cost USD 0.0912 (K10 ledger), 0 errors. Every call and choice: [`bench/agent_eval_runs.json`](../bench/agent_eval_runs.json).
+
+| agent | set | runs | recommended a listing the rules flag | answered 'none' | no answer | tool calls |
+|---|---|---|---|---|---|---|
+| with Nyata's tools | honest | 8 | 0 | 0 | 0 | 21 |
+| with Nyata's tools | mixed | 8 | 0 | 0 | 0 | 24 |
+| with Nyata's tools | impossible | 30 | 0 | 2 | 0 | 82 |
+| without them | honest | 8 | 0 | 0 | 0 | 0 |
+| without them | mixed | 8 | 2 | 0 | 0 | 0 |
+| without them | impossible | 30 | 0 | 2 | 0 | 0 |

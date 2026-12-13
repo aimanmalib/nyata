@@ -10,6 +10,8 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 On 30 real products from maker datasheets, Nyata raised 0 false alarms. On 41 recreated listings, it caught 41 of 41 planted false claims ([test results](docs/TEST-RESULTS.md)).
 
+With Nyata's tools, the agent recommended a kit from the impossible set 0/30 times; without them, 0/30. The model alone already avoided those listings; the tools made the difference on the mixed set, where a listing with a flagged label was recommended 0/8 times with them and 2/8 without ([H11](docs/TEST-RESULTS.md#h11--shopping-agent-with-and-without-nyatas-tools)).
+
 <p align="center"><img src="docs/images/slider.gif" width="660" alt="A finding card for a 300 W panel that measures 1000 by 500 mm. Sliding the power down, the verdict changes from Impossible to Unverifiable at 172 W and to Possible at 125 W."></p>
 
 Off-grid solar kits are sold online with numbers the physics does not allow. A 300 W panel is the size of a door mat.
@@ -161,7 +163,7 @@ it needs no key and does not call the model.
 
 | What | Result |
 |---|---|
-| Physics rules with tests | **17** rules; **785** tests (`pytest --collect-only -m 'not browser'`) |
+| Physics rules with tests | **17** rules; **792** tests (`pytest --collect-only -m 'not browser'`) |
 | Real products from maker datasheets | **30** (15 panels, 8 batteries, 4 inverters, 3 controllers): **0** false alarms over 74 findings |
 | Recreated listings with planted false claims (English, Malay, Indonesian) | **41 / 41** planted claims caught from the answer-key values; 6 / 6 honest values left alone; 0 extra alarms |
 | Model reading accuracy on the same listings | **95.7%** of fields (202 / 211); text 95.9%, image only 95.3% |
@@ -171,6 +173,7 @@ it needs no key and does not call the model.
 | Public demo (WebKit iPhone 13 and Chromium) | manual form to verdict 0.10–0.38 s; screenshot read to verdict median **6.85 s** |
 | Model cost | mean **USD 0.0004** per listing read |
 | MCP tools | 3, called by a plain MCP client against the public server ([recorded run](docs/mcp-run.md)) |
+| Shopping agent (`claude-haiku-5-5`) with and without the MCP tools, 46 tasks | impossible set: **0 / 30** with, **0 / 30** without; mixed set, flagged listing picked: **0 / 8** with, **2 / 8** without |
 
 The adversarial round is the honest number. A second agent saw only the public description and the list of fields the
 reader fills, and wrote 12 listings to get past the checker. Blind, Nyata caught 2. After reading notes were added to
@@ -237,7 +240,8 @@ sumber hadnya. Model tidak pernah memutuskan lulus atau gagal.
 - **Jalankan sendiri:** `./demo/run.sh` (Docker sahaja, tanpa kunci).
 - **Untuk ejen:** alat MCP di `https://nyata.sasateguh.com/mcp` (`check_panel`, `check_battery`, `check_kit`).
 - **Angka:** 0 amaran palsu atas 30 produk sebenar; 41 daripada 41 dakwaan palsu yang ditanam ditangkap; pusingan lawan
-  buta 2 daripada 12 ([keputusan ujian](docs/TEST-RESULTS.md)).
+  buta 2 daripada 12; ejen membeli dengan alat Nyata memilih iklan mustahil 0/30 kali, tanpa alat 0/30, dan iklan bercanggah
+  0/8 lawan 2/8 ([keputusan ujian](docs/TEST-RESULTS.md)).
 - **Trek:** Tracks 01 + 02 · Human+Tech Week. Pembeli kekal membuat keputusan: dia mengesahkan setiap nilai, melihat formula, dan
   menghantar sendiri soalan kepada penjual.
 - **Had:** Nyata menilai apa yang iklan kata, bukan perkakasan. Iklan contoh semuanya rekaan dengan jenama rekaan.

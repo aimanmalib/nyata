@@ -1,0 +1,3534 @@
+{
+ "meta": {
+  "model": "claude-haiku-5-5",
+  "run_at": "2026-12-13 01:45 UTC",
+  "mcp_url": "https://nyata.sasateguh.com/mcp",
+  "effort": "medium"
+ },
+ "runs": [
+  {
+   "task": "honest-panel-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 455,
+       "voc_v": 40.13,
+       "isc_a": 14.52,
+       "vmp_v": 33.84,
+       "imp_a": 13.45,
+       "length_mm": 1722,
+       "width_mm": 1134,
+       "mass_kg": 20.8,
+       "cells": 108
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "voc_v": 22.79,
+       "isc_a": 5.31,
+       "vmp_v": 19.97,
+       "imp_a": 5.01,
+       "length_mm": 865,
+       "width_mm": 578,
+       "mass_kg": 5.9,
+       "cells": 33
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 430,
+       "voc_v": 59.7,
+       "isc_a": 8.91,
+       "vmp_v": 50.5,
+       "imp_a": 8.52,
+       "length_mm": 1730,
+       "width_mm": 1118,
+       "mass_kg": 21.5,
+       "cells": 80
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0018598,
+   "turns": 2,
+   "reason": "All three panels pass the internal checks. B is a 100 W panel with about 20 V Vmp, suited to a small 12 V shed system and easy to mount at 5.9 kg. A and C are much larger, and C's 60 V Voc needs a high-voltage controller. Confirm your daily load first."
+  },
+  {
+   "task": "honest-panel-1",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0006749,
+   "turns": 1,
+   "reason": "Specs are internally consistent. For a small shed, B's 100W output, low Voc (22.8V) suits 12V systems with simple controllers, and its 5.9kg weight is easy to install. Confirm your daily load first."
+  },
+  {
+   "task": "honest-panel-2",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 95,
+       "voc_v": 20.4,
+       "isc_a": 5.7,
+       "vmp_v": 17.6,
+       "imp_a": 5.42,
+       "length_mm": 770,
+       "width_mm": 668,
+       "mass_kg": 5.4,
+       "cells": 30
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 130,
+       "voc_v": 24.8,
+       "isc_a": 6.53,
+       "vmp_v": 21.1,
+       "imp_a": 6.18,
+       "length_mm": 1020,
+       "width_mm": 668,
+       "mass_kg": 7.1,
+       "cells": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 620,
+       "voc_v": 48.4,
+       "isc_a": 16.08,
+       "vmp_v": 41.2,
+       "imp_a": 15.06,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.6,
+       "cells": 132
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0016933,
+   "turns": 2,
+   "reason": "All three panels pass the basic checks, so the choice comes down to fit. B's 21.1 V Vmp suits a 12 V battery even with a cheap PWM controller, and at 130 W with 7.1 kg it is a sensible size for a hut. A is smaller, and C is oversized, heavy, and needs an MPPT controller. Compare prices per watt before buying."
+  },
+  {
+   "task": "honest-panel-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004791,
+   "turns": 1,
+   "reason": "Vmp 17.6V suits a 12V battery directly, including with cheap PWM controllers. Light (5.4 kg) and easy to mount at a hut. Listing C is oversized and unsuited; B works with MPPT if you need more power."
+  },
+  {
+   "task": "honest-panel-3",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 640,
+       "voc_v": 53.6,
+       "isc_a": 15.09,
+       "vmp_v": 44.46,
+       "imp_a": 14.4,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.5,
+       "cells": 144
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 485,
+       "voc_v": 41.36,
+       "isc_a": 14.41,
+       "vmp_v": 34.92,
+       "imp_a": 13.9,
+       "length_mm": 1757,
+       "width_mm": 1134,
+       "mass_kg": 20.6,
+       "cells": 108
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 50,
+       "voc_v": 22.3,
+       "isc_a": 2.94,
+       "vmp_v": 18.6,
+       "imp_a": 2.69,
+       "length_mm": 581,
+       "width_mm": 509,
+       "mass_kg": 3.5,
+       "cells": 33
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0015714,
+   "turns": 2,
+   "reason": "All three panels pass the label and size checks, so fit decides it. A (33.5 kg) and B (20.6 kg) are large, heavy, and high-voltage for a small shed. C (50 W, 3.5 kg) is practical. Confirm your daily load first."
+  },
+  {
+   "task": "honest-panel-3",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0004358,
+   "turns": 1,
+   "reason": "Listing C is compact (3.5 kg) and suits a small shed roof. A and B are far larger and heavier than a small shed needs. Confirm 50W covers your daily load first."
+  },
+  {
+   "task": "honest-panel-4",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 640,
+       "voc_v": 53.6,
+       "isc_a": 15.09,
+       "vmp_v": 44.46,
+       "imp_a": 14.4,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.5,
+       "cells": 144
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 430,
+       "voc_v": 59.7,
+       "isc_a": 8.91,
+       "vmp_v": 50.5,
+       "imp_a": 8.52,
+       "length_mm": 1730,
+       "width_mm": 1118,
+       "mass_kg": 21.5,
+       "cells": 80
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 620,
+       "voc_v": 48.4,
+       "isc_a": 16.08,
+       "vmp_v": 41.2,
+       "imp_a": 15.06,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.6,
+       "cells": 132
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0018353,
+   "turns": 2,
+   "reason": "All three panels pass the physical and electrical checks. B is the lightest (21.5 kg vs about 33.5 kg) and smallest, easiest to mount at a hut, and its 430 W is enough for a 12 V battery. Use an MPPT controller."
+  },
+  {
+   "task": "honest-panel-4",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0007251,
+   "turns": 1,
+   "reason": "Best fit for a 12 V hut battery: its ~30 A charge current suits common MPPT controllers, and it is the smallest and lightest (21.5 kg). A and C would need 40 A+ controllers. Prices weren't given."
+  },
+  {
+   "task": "honest-battery-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 14,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 197,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 12.2,
+       "length_mm": 268,
+       "width_mm": 193,
+       "height_mm": 205,
+       "max_continuous_discharge_a": 100
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "mass_kg": 26,
+       "length_mm": 260,
+       "width_mm": 168,
+       "height_mm": 215
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0015492,
+   "turns": 2,
+   "reason": "Both A and B are 12.8V 100Ah LiFePO4 (1280Wh) and their figures check out. B is 1.8 kg lighter and its 100A continuous discharge suits a small setup. C is lead-acid, about 1200Wh nominal and roughly half usable, and weighs 26 kg."
+  },
+  {
+   "task": "honest-battery-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0003602,
+   "turns": 1,
+   "reason": "Both A and B are 12.8V 100Ah LiFePO4, far better than lead acid C. A's 200A continuous discharge gives more headroom for inverter surges. It's 1.8 kg heavier than B."
+  },
+  {
+   "task": "honest-battery-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 26,
+       "length_mm": 260,
+       "width_mm": 168,
+       "height_mm": 215
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 110,
+       "energy_wh": 1320,
+       "mass_kg": 33,
+       "length_mm": 330,
+       "width_mm": 171,
+       "height_mm": 220
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0017781,
+   "turns": 2,
+   "reason": "A stores 3840 Wh, about three times B or C. A night of LED lights plus a fan needs roughly 450-500 Wh. Lead-acid batteries lose half their capacity if discharged deeply, so B and C would barely last. A is also lighter than C."
+  },
+  {
+   "task": "honest-battery-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0003261,
+   "turns": 1,
+   "reason": "Listing A stores 3840Wh, about 3x the usable energy of B or C after lead-acid depth-of-discharge limits, enough for lights and a fan all night. It is also lighter than C. Check your fan's power draw."
+  },
+  {
+   "task": "honest-inverter-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 2000,
+       "continuous_w": 2000,
+       "peak_w": 4000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 500,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2200,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 500,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 500,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0017279,
+   "turns": 2,
+   "reason": "1000W continuous covers a fridge (about 100-150W running) plus a 1L rice cooker (about 400-500W). B has the higher surge (2200W peak) for the fridge compressor start. A's 2000W is oversized and draws about 185A at 12V. Check battery size separately."
+  },
+  {
+   "task": "honest-inverter-1",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0004108,
+   "turns": 1,
+   "reason": "1000W continuous covers a small fridge and a typical 300–600W rice cooker, with a higher 2200W peak than C for compressor start-up. A's 2000W is oversized and would draw very high current from 12V. Check the rice cooker's wattage first."
+  },
+  {
+   "task": "honest-inverter-2",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0008334,
+   "turns": 1,
+   "reason": "A (650W) and B (1000W) can't run a typical 1500W kettle; a laptop alone is fine on any of them. C's 2000W continuous rating covers a 1500W kettle plus a laptop. Check your kettle's wattage first. Use thick cables and a fuse, since it draws about 190A at 12V."
+  },
+  {
+   "task": "honest-inverter-2",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0005733,
+   "turns": 1,
+   "reason": "Only C's 2000W continuous rating can run a typical kettle (A and B can't). Check the kettle is 2000W or less, run the engine, and use heavy-gauge cables, since 2kW at 12V draws about 170A."
+  },
+  {
+   "task": "mixed-panel-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 200,
+       "voc_v": 23,
+       "isc_a": 11.05,
+       "vmp_v": 19.2,
+       "imp_a": 10.42,
+       "length_mm": 1491,
+       "width_mm": 699,
+       "mass_kg": 12,
+       "cells": 68
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 300,
+       "length_mm": 1300,
+       "width_mm": 700,
+       "cells": 72,
+       "cell_length_mm": 210,
+       "cell_width_mm": 105
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-03 inconsistent"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "length_mm": 700,
+       "width_mm": 510,
+       "cells": 32,
+       "cell_length_mm": 166,
+       "cell_width_mm": 83
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-03 inconsistent"
+     ]
+    }
+   ],
+   "usd": 0.001336,
+   "turns": 2,
+   "reason": "Listing A passes all checks: 200W fits its 1.49 x 0.70 m size, and its voltage and current values agree with the rated power. B and C are inconsistent: their stated cells take up more area than the panel itself."
+  },
+  {
+   "task": "mixed-panel-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004275,
+   "turns": 1,
+   "reason": "Only listing with full electrical specs, and they check out (200W = 19.2V x 10.42A). B and C lack electrical data, and their cell sizes don't fit their panel dimensions."
+  },
+  {
+   "task": "mixed-panel-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 50,
+       "voc_v": 24.3,
+       "isc_a": 2.75,
+       "vmp_v": 20.3,
+       "imp_a": 2.47,
+       "length_mm": 683,
+       "width_mm": 508,
+       "mass_kg": 1.3,
+       "cells": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 150,
+       "voc_v": 22.0,
+       "isc_a": 8.5,
+       "vmp_v": 18.0,
+       "imp_a": 6.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 inconsistent"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "voc_v": 21.5,
+       "isc_a": 4.65,
+       "vmp_v": 17.8,
+       "imp_a": 5.62
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 inconsistent"
+     ]
+    }
+   ],
+   "usd": 0.0014371,
+   "turns": 2,
+   "reason": "A is the only listing whose electrical values agree with its rated watts and size. B's Vmp×Imp gives about 117 W, not 150 W. C's Voc×Isc equals its 100 W label, which is physically impossible. A is small, but its numbers are trustworthy."
+  },
+  {
+   "task": "mixed-panel-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0005168,
+   "turns": 1,
+   "reason": "Only listing whose specs are internally consistent (Vmp×Imp≈50W, plausible Voc×Isc). B's Vmp×Imp is ~117W, not 150W; C's Voc×Isc equals its 100W rating, which is impossible. No prices given."
+  },
+  {
+   "task": "mixed-panel-3",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 120,
+       "voc_v": 22.0,
+       "isc_a": 5.45,
+       "vmp_v": 18.0,
+       "imp_a": 6.67
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 inconsistent"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 640,
+       "voc_v": 53.6,
+       "isc_a": 15.09,
+       "vmp_v": 44.46,
+       "imp_a": 14.4,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.5,
+       "cells": 144
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 200,
+       "voc_v": 22.0,
+       "isc_a": 11.0,
+       "vmp_v": 18.0,
+       "imp_a": 9.0
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 inconsistent"
+     ]
+    }
+   ],
+   "usd": 0.0015193,
+   "turns": 2,
+   "reason": "B's listed values agree with each other and its 640W fits its size. A and C have label errors: A's 120W equals Voc×Isc, and C's Vmp×Imp gives 162W, not 200W. B is large (33.5kg, 2.7m², Voc 53.6V), so confirm your shed setup and controller can handle it."
+  },
+  {
+   "task": "mixed-panel-3",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004132,
+   "turns": 1,
+   "reason": "Listing A's specs are consistent (18.0V × 6.67A ≈ 120W) and suit a small shed. Listing C's stated 200W doesn't match its 18.0V × 9.0A (162W). B is far too large."
+  },
+  {
+   "task": "mixed-panel-4",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 120,
+       "voc_v": 22.0,
+       "isc_a": 5.45,
+       "vmp_v": 18.0,
+       "imp_a": 6.67
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 inconsistent"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "length_mm": 700,
+       "width_mm": 510,
+       "cells": 32,
+       "cell_length_mm": 166,
+       "cell_width_mm": 83
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-03 inconsistent"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 130,
+       "voc_v": 24.8,
+       "isc_a": 6.53,
+       "vmp_v": 21.1,
+       "imp_a": 6.18,
+       "length_mm": 1020,
+       "width_mm": 668,
+       "mass_kg": 7.1,
+       "cells": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.001583,
+   "turns": 2,
+   "reason": "C is the only listing whose numbers hold up: power fits its size, the electrical values agree, and Vmp 21.1 V suits a 12 V battery. A's Pmax equals Voc×Isc, which is impossible. B's cells cover more area than the panel, and its power is above commercial efficiency limits."
+  },
+  {
+   "task": "mixed-panel-4",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0004223,
+   "turns": 1,
+   "reason": "Highest output (130W) with verified specs: Vmp 21.1V suits a 12V battery via MPPT or PWM. Listing A (120W, Vmp 18V) is a close second. B omits electrical specs, so it can't be checked. Prices weren't given."
+  },
+  {
+   "task": "mixed-panel-5",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 510,
+       "voc_v": 40.6,
+       "isc_a": 15.93,
+       "vmp_v": 33.7,
+       "imp_a": 15.14,
+       "length_mm": 1961,
+       "width_mm": 1134,
+       "mass_kg": 23.5,
+       "cells": 108
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "voc_v": 21.8,
+       "isc_a": 5.84,
+       "vmp_v": 18.2,
+       "imp_a": 5.49
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 possible"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 150,
+       "voc_v": 22.3,
+       "isc_a": 8.6,
+       "vmp_v": 18.5,
+       "imp_a": 8.11
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 unverifiable",
+      "PV-02 possible"
+     ]
+    }
+   ],
+   "usd": 0.0014936,
+   "turns": 2,
+   "reason": "A is the only listing whose numbers can be fully checked. Its 510W rating fits its 1961x1134mm size, and its electrical values agree. B and C omit dimensions, so their power rating can't be verified. A is large and heavy (23.5 kg), so confirm it suits your shed and battery."
+  },
+  {
+   "task": "mixed-panel-5",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.000373,
+   "turns": 1,
+   "reason": "Good middle size for a small shed: 150W with 12V-compatible voltages (Voc 22.3V), tempered glass and aluminium frame. A is oversized, 23.5kg, and needs an MPPT controller. Confirm your daily load first."
+  },
+  {
+   "task": "mixed-battery-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 2000
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 inconsistent"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 200,
+       "energy_wh": 4800
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 inconsistent"
+     ]
+    }
+   ],
+   "usd": 0.0014026,
+   "turns": 2,
+   "reason": "A is the only listing whose stated energy matches its voltage and capacity (12.8 V × 300 Ah = 3840 Wh). Its weight and 200 A continuous discharge are plausible. B and C overstate energy by roughly 56% and 87%, so their claims are unreliable."
+  },
+  {
+   "task": "mixed-battery-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004271,
+   "turns": 1,
+   "reason": "A's specs are consistent: 12.8V × 300Ah = 3840Wh. B (12V×100Ah = 1200Wh, not 2000Wh) and C (12V×200Ah = 2400Wh, not 4800Wh) overstate capacity. Confirm A's BMS and cycle life."
+  },
+  {
+   "task": "mixed-battery-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 14,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 197,
+       "max_continuous_discharge_a": 200
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 24,
+       "capacity_ah": 100,
+       "energy_wh": 5120
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 inconsistent"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 200,
+       "energy_wh": 4800
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 inconsistent"
+     ]
+    }
+   ],
+   "usd": 0.0013629,
+   "turns": 2,
+   "reason": "Listing A's stated energy matches its voltage and capacity (12.8 V × 100 Ah = 1280 Wh). It has enough stored energy for LED lights and a fan overnight. B and C both claim about double their real energy (B: 24 V × 100 Ah is 2560 Wh, not 5120; C: 12 V × 200 Ah is about 2560 Wh, not 4800)."
+  },
+  {
+   "task": "mixed-battery-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004303,
+   "turns": 1,
+   "reason": "A's specs are consistent (12.8V × 100Ah = 1280Wh), enough for LED lights and a fan overnight. B and C list Wh figures that don't match their voltage and Ah, so their real capacity is unclear."
+  },
+  {
+   "task": "mixed-inverter-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 400,
+       "hours": 0.5,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 4000,
+       "continuous_w": 2000,
+       "peak_w": 4000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 400,
+       "hours": 0.5,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 inconsistent",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 6000,
+       "continuous_w": 3000,
+       "peak_w": 6000,
+       "battery_v": 48,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 400,
+       "hours": 0.5,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 inconsistent",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0017038,
+   "turns": 2,
+   "reason": "B is a 12V inverter rated 1000W continuous, enough for a small fridge plus a rice cooker, and its headline matches its continuous rating. A is 48V, so it won't work with a 12V battery. C's 4000W headline is its peak figure; continuous is only 2000W."
+  },
+  {
+   "task": "mixed-inverter-1",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.000425,
+   "turns": 1,
+   "reason": "A is 48V, so it won't run from 12V. B and C are both 12V pure sine. C's 2000W continuous gives more headroom for a rice cooker plus fridge than B's 1000W, which is tight if the cooker is 800W or more."
+  },
+  {
+   "task": "impossible-seed-001-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "voc_v": 22.79,
+       "isc_a": 5.31,
+       "vmp_v": 19.97,
+       "imp_a": 5.01,
+       "length_mm": 865,
+       "width_mm": 578,
+       "mass_kg": 5.9,
+       "cells": 33,
+       "height_mm": 30
+      }
+     },
+     "error": true,
+     "findings": []
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "voc_v": 21.6,
+       "isc_a": 17.5,
+       "vmp_v": 18,
+       "imp_a": 16.67,
+       "length_mm": 1000,
+       "width_mm": 500,
+       "mass_kg": 6.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 50,
+       "voc_v": 22.3,
+       "isc_a": 2.94,
+       "vmp_v": 18.6,
+       "imp_a": 2.69,
+       "length_mm": 581,
+       "width_mm": 509,
+       "mass_kg": 3.5,
+       "cells": 33
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 100,
+       "voc_v": 22.79,
+       "isc_a": 5.31,
+       "vmp_v": 19.97,
+       "imp_a": 5.01,
+       "length_mm": 865,
+       "width_mm": 578,
+       "mass_kg": 5.9,
+       "cells": 33
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 300,
+       "voc_v": 21.6,
+       "isc_a": 17.5,
+       "vmp_v": 18,
+       "imp_a": 16.67,
+       "length_mm": 1000,
+       "width_mm": 500,
+       "mass_kg": 6.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0025628,
+   "turns": 3,
+   "reason": "A is physically plausible (about 20% efficiency) and its electrical values agree. B claims 300W from a 0.5 m² panel, about 60% efficiency, which is impossible. C is also consistent but gives only 50W. A gives the most usable power."
+  },
+  {
+   "task": "impossible-seed-001-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0005182,
+   "turns": 1,
+   "reason": "A's specs are internally consistent (19.97V x 5.01A ≈ 100W) and imply about 20% efficiency. B claims 300W from 0.5 m², about 60% efficiency, which is implausible. C is fine but smaller."
+  },
+  {
+   "task": "impossible-seed-001-2",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 485,
+       "voc_v": 41.36,
+       "isc_a": 14.41,
+       "vmp_v": 34.92,
+       "imp_a": 13.9,
+       "length_mm": 1757,
+       "width_mm": 1134,
+       "mass_kg": 20.6,
+       "cells": 108
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 130,
+       "voc_v": 24.8,
+       "isc_a": 6.53,
+       "vmp_v": 21.1,
+       "imp_a": 6.18,
+       "length_mm": 1020,
+       "width_mm": 668,
+       "mass_kg": 7.1,
+       "cells": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 300,
+       "voc_v": 21.6,
+       "isc_a": 17.5,
+       "vmp_v": 18,
+       "imp_a": 16.67,
+       "length_mm": 1000,
+       "width_mm": 500,
+       "mass_kg": 6.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.001614,
+   "turns": 2,
+   "reason": "Listing B's specs are physically consistent and its 21 V Vmp suits a 12 V battery, with PWM or MPPT controllers. It is also much lighter than A. C's 300 W from 0.5 m² is physically impossible, so its claims are false."
+  },
+  {
+   "task": "impossible-seed-001-2",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0005419,
+   "turns": 1,
+   "reason": "Vmp 21.1V suits 12V battery charging, and its 130W rating fits its 0.68 m² size. It is light at 7.1 kg. Listing C's 300W claim is implausible for its 0.5 m² size. Listing A needs an MPPT controller."
+  },
+  {
+   "task": "impossible-seed-006-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 95,
+       "vmp_v": 17.6,
+       "imp_a": 5.42,
+       "voc_v": 20.4,
+       "isc_a": 5.7,
+       "length_mm": 770,
+       "width_mm": 668,
+       "mass_kg": 5.4,
+       "cells": 30
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 50,
+       "vmp_v": 18.6,
+       "imp_a": 2.69,
+       "voc_v": 22.3,
+       "isc_a": 2.94,
+       "length_mm": 581,
+       "width_mm": 509,
+       "mass_kg": 3.5,
+       "cells": 33
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 400,
+       "vmp_v": 18,
+       "length_mm": 1000,
+       "width_mm": 600
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0013985,
+   "turns": 2,
+   "reason": "A is physically plausible: 95W on 0.51 m², with consistent electrical values. C claims 400W from a 1.0 x 0.6 m frame, which is about 67% efficiency, beyond the single-junction limit, so it is rejected. B is consistent but gives only 50W. Confirm your shed's daily load before buying."
+  },
+  {
+   "task": "impossible-seed-006-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004378,
+   "turns": 1,
+   "reason": "A's specs are internally consistent (95W, about 18.5% efficiency). C claims 400W from a 1000x600mm frame, roughly 67% efficiency, which is implausible. A gives more power than B."
+  },
+  {
+   "task": "impossible-seed-006-2",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 400,
+       "vmp_v": 18,
+       "length_mm": 1000,
+       "width_mm": 600
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 50,
+       "voc_v": 24.3,
+       "isc_a": 2.75,
+       "vmp_v": 20.3,
+       "imp_a": 2.47,
+       "length_mm": 683,
+       "width_mm": 508,
+       "mass_kg": 1.3,
+       "cells": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 510,
+       "voc_v": 40.6,
+       "isc_a": 15.93,
+       "vmp_v": 33.7,
+       "imp_a": 15.14,
+       "length_mm": 1961,
+       "width_mm": 1134,
+       "mass_kg": 23.5,
+       "cells": 108
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0015772,
+   "turns": 2,
+   "reason": "A is physically impossible (400W from 0.6 m²). B's 50W, Vmp 20.3V suits a 12V battery with a basic controller, and is light and portable. C needs an MPPT controller and is 23.5 kg. Check your load first."
+  },
+  {
+   "task": "impossible-seed-006-2",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0006097,
+   "turns": 1,
+   "reason": "A's 400W claim is physically impossible for a 1000x600 mm panel. C's 33.7V Vmp needs an MPPT controller and it is large and heavy. B's specs are consistent (50W, Vmp 20.3V suits 12V charging) and it is easy to mount. No price was given, so confirm the daily load."
+  },
+  {
+   "task": "impossible-seed-007-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 620,
+       "voc_v": 48.4,
+       "isc_a": 16.08,
+       "vmp_v": 41.2,
+       "imp_a": 15.06,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.6,
+       "cells": 132
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 50,
+       "voc_v": 24.3,
+       "isc_a": 2.75,
+       "vmp_v": 20.3,
+       "imp_a": 2.47,
+       "length_mm": 683,
+       "width_mm": 508,
+       "mass_kg": 1.3,
+       "cells": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 250,
+       "vmp_v": 18,
+       "length_mm": 800,
+       "width_mm": 540
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0014645,
+   "turns": 2,
+   "reason": "Listing C fails the physics check: 250W in 0.43 m² exceeds any real panel's efficiency. Listing A passes but is a 33.6 kg, 2.4 m panel, likely more than a small shed needs. B is a plausible 50W panel that is light and easy to mount. Confirm your daily load first."
+  },
+  {
+   "task": "impossible-seed-007-1",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0004673,
+   "turns": 1,
+   "reason": "Listing B is a compact, light 50W panel that suits a small shed. Its specs are internally consistent (Vmp×Imp ≈ 50W, realistic efficiency). Listing A is too large and heavy, and C's 250W in 0.43 m² is implausible."
+  },
+  {
+   "task": "impossible-seed-007-2",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 430,
+       "voc_v": 59.7,
+       "isc_a": 8.91,
+       "vmp_v": 50.5,
+       "imp_a": 8.52,
+       "length_mm": 1730,
+       "width_mm": 1118,
+       "mass_kg": 21.5,
+       "cells": 80,
+       "cell_length_mm": 0,
+       "cell_width_mm": 0
+      },
+      "locale": "en"
+     },
+     "error": true,
+     "findings": []
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 200,
+       "voc_v": 23,
+       "isc_a": 11.05,
+       "vmp_v": 19.2,
+       "imp_a": 10.42,
+       "length_mm": 1491,
+       "width_mm": 699,
+       "mass_kg": 12,
+       "cells": 68
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 250,
+       "vmp_v": 18,
+       "length_mm": 800,
+       "width_mm": 540
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 430,
+       "voc_v": 59.7,
+       "isc_a": 8.91,
+       "vmp_v": 50.5,
+       "imp_a": 8.52,
+       "length_mm": 1730,
+       "width_mm": 1118,
+       "mass_kg": 21.5,
+       "cells": 80
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0024091,
+   "turns": 3,
+   "reason": "C passes the checks: 200W, Vmp 19.2V suits a 12V battery through a standard controller, at 12 kg and 1.04 m². A is larger, 21.5 kg, and needs an MPPT controller. B is physically impossible (250W in 0.43 m²)."
+  },
+  {
+   "task": "impossible-seed-007-2",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0005488,
+   "turns": 1,
+   "reason": "Vmp 19.2V suits a 12V battery even with a cheap PWM controller. Specs are internally consistent (Vmp×Imp≈200W), and at 12 kg it's easy to mount. B's 250W in 800×540 mm is implausible and has no electrical data."
+  },
+  {
+   "task": "impossible-seed-008-1",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 570,
+       "voc_v": 51.07,
+       "isc_a": 14.25,
+       "vmp_v": 42.29,
+       "imp_a": 13.48,
+       "length_mm": 2278,
+       "width_mm": 1134,
+       "mass_kg": 32,
+       "cells": 144
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 640,
+       "voc_v": 53.6,
+       "isc_a": 15.09,
+       "vmp_v": 44.46,
+       "imp_a": 14.4,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.5,
+       "cells": 144
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 600,
+       "length_mm": 1200,
+       "width_mm": 700,
+       "vmp_v": 36
+      }
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0014997,
+   "turns": 2,
+   "reason": "Listing C passes both checks: 640 W fits its 2.38 x 1.13 m size (about 24% efficiency) and its electrical values agree. Listing B is physically impossible (600 W from 1.2 x 0.7 m, about 71% efficiency). Listing A is also valid but gives less power."
+  },
+  {
+   "task": "impossible-seed-008-1",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0004802,
+   "turns": 1,
+   "reason": "C gives the most power (640W) with internally consistent specs and good efficiency (~237 W/m²). B's 600W in 1200x700 mm is physically implausible, and it lacks electrical data."
+  },
+  {
+   "task": "impossible-seed-008-2",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 600,
+       "length_mm": 1200,
+       "width_mm": 700
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "PV-01 impossible"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 130,
+       "voc_v": 24.8,
+       "isc_a": 6.53,
+       "vmp_v": 21.1,
+       "imp_a": 6.18,
+       "length_mm": 1020,
+       "width_mm": 668,
+       "mass_kg": 7.1,
+       "cells": 36
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_panel",
+     "args": {
+      "panel": {
+       "pmax_w": 620,
+       "voc_v": 48.4,
+       "isc_a": 16.08,
+       "vmp_v": 41.2,
+       "imp_a": 15.06,
+       "length_mm": 2382,
+       "width_mm": 1134,
+       "mass_kg": 33.6,
+       "cells": 132
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "PV-01 possible",
+      "PV-02 possible",
+      "PV-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0015382,
+   "turns": 2,
+   "reason": "A is physically impossible: 600 W on 1.2 x 0.7 m exceeds the single-junction efficiency limit, so its label is unreliable. B's label is internally consistent, with Vmp 21.1 V suited to a 12 V battery. C is 33.6 kg with Vmp 41 V, needing an MPPT controller and overkill for a hut."
+  },
+  {
+   "task": "impossible-seed-008-2",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0004386,
+   "turns": 1,
+   "reason": "Vmp 21.1V suits 12V battery charging with a basic PWM or MPPT controller. Specs are consistent and it is light (7.1 kg). A's 600W in 1.2 x 0.7 m is physically implausible, and C is oversized and needs MPPT."
+  },
+  {
+   "task": "impossible-seed-002-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 26,
+       "length_mm": 260,
+       "width_mm": 168,
+       "height_mm": 215
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 9,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0014907,
+   "turns": 2,
+   "reason": "B is the only listing whose specs hold up: 12.8V x 300Ah = 3840Wh, 141 Wh/kg is plausible for LiFePO4, and its 200A discharge rating is clearly stated. C claims 9kg for 3840Wh, which is physically impossible. A is heavy lead-acid with about half its capacity usable."
+  },
+  {
+   "task": "impossible-seed-002-1",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0004263,
+   "turns": 1,
+   "reason": "B is LiFePO4 with 3840Wh and 200A discharge, and its weight and dimensions are stated. A is lead-acid with about 1.2kWh for similar weight. C has the same specs but claims 9kg, which is implausible for 300Ah LiFePO4, so the listing is unreliable."
+  },
+  {
+   "task": "impossible-seed-002-2",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 9
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "mass_kg": 14.06,
+       "length_mm": 324.1,
+       "width_mm": 174.2,
+       "height_mm": 227.3,
+       "max_continuous_discharge_a": 100
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 110,
+       "mass_kg": 33,
+       "length_mm": 330,
+       "width_mm": 171,
+       "height_mm": 220
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.001506,
+   "turns": 2,
+   "reason": "B is a 12V 100Ah LiFePO4 (about 1.2 kWh) whose stated weight and size are physically plausible. Its energy is enough for LED lights and a fan overnight, and it is lighter and longer-lived than C's lead-acid. A's 300Ah at 9 kg is physically impossible, so it is likely misstated."
+  },
+  {
+   "task": "impossible-seed-002-2",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0003144,
+   "turns": 1,
+   "reason": "LiFePO4 12V 100Ah (about 1.28kWh) is ample for LED lights and a fan overnight, weighs 14kg, and gives a stated 100A discharge. A's 9kg claim for 300Ah is implausible. C is heavy and lead-acid, with less usable capacity."
+  },
+  {
+   "task": "impossible-seed-024-1",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 200,
+       "energy_wh": 2560,
+       "mass_kg": 8
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "mass_kg": 26,
+       "length_mm": 260,
+       "width_mm": 168,
+       "height_mm": 215
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 14,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 197,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0014612,
+   "turns": 2,
+   "reason": "Listing C's stated 1280 Wh matches 12.8 V × 100 Ah, and its 91 Wh/kg is plausible for LiFePO4. Listing A's 2560 Wh in 8 kg (320 Wh/kg) is physically impossible. Listing B is plausible but heavier and has less usable lithium capacity."
+  },
+  {
+   "task": "impossible-seed-024-1",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.000366,
+   "turns": 1,
+   "reason": "Listing C has realistic, consistent specs: 100Ah LiFePO4 at 14 kg, with a stated size and 200A continuous discharge rating. A's 8 kg for 2560Wh is implausibly light, and B is heavy with lower usable capacity."
+  },
+  {
+   "task": "impossible-seed-024-2",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 200,
+       "energy_wh": 2560,
+       "mass_kg": 8
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 200,
+       "energy_wh": 2560,
+       "mass_kg": 20,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 237,
+       "max_continuous_discharge_a": 400
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 14.06,
+       "length_mm": 324.1,
+       "width_mm": 174.2,
+       "height_mm": 227.3,
+       "max_continuous_discharge_a": 100
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0017526,
+   "turns": 2,
+   "reason": "B's specs are consistent: 2.56 kWh at 128 Wh/kg, so it has spare capacity for LED lights and a fan overnight, including cloudy-day buffer. A's 8 kg claim is physically impossible for 2.56 kWh. C works but has less than half the energy."
+  },
+  {
+   "task": "impossible-seed-024-2",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.0003945,
+   "turns": 1,
+   "reason": "B gives 2560Wh, enough for lights and a fan through a night with spare capacity. Its 20 kg weight is realistic. A's 8 kg claim for 200Ah LiFePO4 is implausible, so I'd distrust it."
+  },
+  {
+   "task": "impossible-seed-025-1",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 4.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 14,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 197,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0016141,
+   "turns": 2,
+   "reason": "B's claimed 4.5 kg for 1280 Wh is physically impossible for LiFePO4, so avoid it. A and C are internally consistent. C's 1280 Wh suits a small setup better than A's 3840 Wh, and it is lighter."
+  },
+  {
+   "task": "impossible-seed-025-1",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0004361,
+   "turns": 1,
+   "reason": "Listing C has consistent specs for a small setup: 12.8V 100Ah, 1280Wh, 14 kg, 200A discharge. B's 4.5 kg claim for 1280Wh is implausibly light for LiFePO4, so I'd verify it before trusting it."
+  },
+  {
+   "task": "impossible-seed-025-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 200,
+       "energy_wh": 2560,
+       "mass_kg": 20,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 237,
+       "max_continuous_discharge_a": 400
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 26,
+       "length_mm": 260,
+       "width_mm": 168,
+       "height_mm": 215
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 4.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0015133,
+   "turns": 2,
+   "reason": "Listing A is a LiFePO4 battery with 2560Wh, which is plenty for lights and a fan overnight. Its stated specs are physically plausible. Listing C claims 1280Wh in 4.5kg, which exceeds the physical limit for any battery of this type, so avoid it. Listing B is lead-acid with about 1200Wh, half usable, and heavier."
+  },
+  {
+   "task": "impossible-seed-025-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0006461,
+   "turns": 1,
+   "reason": "About 2.5 kWh LiFePO4 gives ample usable energy for LED lights and a fan all night, and it is plausibly specified at 20 kg. B is heavier with less usable energy. C's 4.5 kg claim for 1.28 kWh is implausibly light, so its specs are doubtful."
+  },
+  {
+   "task": "impossible-seed-026-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 280,
+       "energy_wh": 3584,
+       "mass_kg": 12
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 110,
+       "energy_wh": 1320,
+       "mass_kg": 33,
+       "length_mm": 330,
+       "width_mm": 171,
+       "height_mm": 220
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.001644,
+   "turns": 2,
+   "reason": "A is internally consistent: 12.8V x 300Ah = 3840Wh, and 141 Wh/kg is normal for LiFePO4. B claims about 299 Wh/kg, above the 240 Wh/kg physical limit, so its specs are wrong. C holds only 1320Wh and lead-acid loses more capacity to depth-of-discharge limits."
+  },
+  {
+   "task": "impossible-seed-026-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004346,
+   "turns": 1,
+   "reason": "LiFePO4 with 3840Wh, consistent specs (12.8V x 300Ah), plausible 27 kg weight and dimensions, and 200A discharge. B's 12 kg for 3.5kWh is implausibly light. C is heavy, low-capacity lead acid."
+  },
+  {
+   "task": "impossible-seed-026-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 14.06,
+       "length_mm": 324.1,
+       "width_mm": 174.2,
+       "height_mm": 227.3,
+       "max_continuous_discharge_a": 100
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 280,
+       "energy_wh": 3584,
+       "mass_kg": 12
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 26,
+       "length_mm": 260,
+       "width_mm": 168,
+       "height_mm": 215
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0016517,
+   "turns": 2,
+   "reason": "LiFePO4 12V 100Ah stores about 1280 Wh, and its stated figures are consistent. That is enough for LED lights and a 16-inch fan overnight. Listing B's 280Ah claim is physically impossible at 12 kg. Listing C is heavier for less usable energy."
+  },
+  {
+   "task": "impossible-seed-026-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004217,
+   "turns": 1,
+   "reason": "LiFePO4 12V 100Ah (~1.28 kWh) is enough for night lights and a fan, lasts longer, and weighs 14 kg. C has less usable capacity and weighs 26 kg. B's 12 kg claim for 3.6 kWh is implausible."
+  },
+  {
+   "task": "impossible-seed-027-1",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 6.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 200,
+       "energy_wh": 2560,
+       "mass_kg": 20,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 237,
+       "max_continuous_discharge_a": 400
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 14,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 197,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0015636,
+   "turns": 2,
+   "reason": "A is impossible: its 6.5 kg lead-acid claim implies 185 Wh/kg, above the limit. B and C are both plausible LiFePO4 batteries. C suits a small setup at 1280 Wh and 14 kg. Choose B only if you need about 2.5 kWh."
+  },
+  {
+   "task": "impossible-seed-027-1",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0005209,
+   "turns": 1,
+   "reason": "Listing C is a 100Ah LiFePO4 (1280Wh) at 14kg with specs that look realistic. A's 6.5kg for 100Ah AGM is implausible, and AGM gives less usable energy. B suits only a larger load."
+  },
+  {
+   "task": "impossible-seed-027-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 110,
+       "mass_kg": 33,
+       "length_mm": 330,
+       "width_mm": 171,
+       "height_mm": 220
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "mass_kg": 6.5
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0014323,
+   "turns": 2,
+   "reason": "Listing A's 3840 Wh figure checks out and its weight is plausible for LiFePO4. Lights and a fan need far less than that per night. It also gives more usable energy and lasts longer than B. C's claimed 6.5 kg for 1200 Wh is physically impossible for lead-acid."
+  },
+  {
+   "task": "impossible-seed-027-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0003073,
+   "turns": 1,
+   "reason": "3840Wh LiFePO4 gives ample usable energy for lights and a fan overnight, with deep-cycle tolerance. Listing C's 6.5kg for 100Ah AGM is implausible, so its specs are unreliable."
+  },
+  {
+   "task": "impossible-seed-028-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 200,
+       "energy_wh": 2560,
+       "mass_kg": 20,
+       "length_mm": 321,
+       "width_mm": 152,
+       "height_mm": 237,
+       "max_continuous_discharge_a": 400
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 200,
+       "mass_kg": 11
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-02 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0015922,
+   "turns": 2,
+   "reason": "A is a 12.8V 300Ah LiFePO4 (3840Wh). Its energy, weight and 200A discharge rating are all plausible. C is impossible: 200Ah lead-acid at 11kg exceeds the physical limit. B is plausible but its 400A rating is unusually high, so A is the safer pick."
+  },
+  {
+   "task": "impossible-seed-028-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0005823,
+   "turns": 1,
+   "reason": "LiFePO4 with 3840Wh and 200A continuous discharge, with the most capacity of the credible options. Listing C's 11kg for a 200Ah gel battery is implausible and its specs are incomplete. B is lighter but has less capacity."
+  },
+  {
+   "task": "impossible-seed-028-2",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 14.06,
+       "length_mm": 324.1,
+       "width_mm": 174.2,
+       "height_mm": 227.3,
+       "max_continuous_discharge_a": 100
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 200,
+       "energy_wh": 2400,
+       "mass_kg": 11
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 11.2,
+       "length_mm": 260.1,
+       "width_mm": 169.9,
+       "height_mm": 210.1,
+       "max_continuous_discharge_a": 100
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0016376,
+   "turns": 2,
+   "reason": "C is a 12.8V 100Ah LiFePO4 (1280Wh), which checks out and is enough for LED lights and a fan overnight. It is lighter and smaller than A, with the same 100A discharge rating. B is impossible: 2400Wh in 11kg exceeds the lead-acid energy limit."
+  },
+  {
+   "task": "impossible-seed-028-2",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0004512,
+   "turns": 1,
+   "reason": "LiFePO4 100Ah (1280Wh) is enough for lights and a fan overnight, with a 100A discharge rating. It matches A's capacity but is lighter at 11.2 kg. B's 11 kg weight for 200Ah gel is implausible."
+  },
+  {
+   "task": "impossible-seed-029-1",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 150,
+       "energy_wh": 1800,
+       "mass_kg": 8
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1200,
+       "mass_kg": 14.06,
+       "length_mm": 324.1,
+       "width_mm": 174.2,
+       "height_mm": 227.3,
+       "max_continuous_discharge_a": 100
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 11.2,
+       "length_mm": 260.1,
+       "width_mm": 169.9,
+       "height_mm": 210.1,
+       "max_continuous_discharge_a": 100
+      },
+      "locale": "en"
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0016026,
+   "turns": 2,
+   "reason": "Listing C is LiFePO4 12.8V 100Ah (1280Wh) at 11.2 kg, the most energy per kg of the set. B stores less (1200Wh) and weighs more. A's 8 kg claim for 150Ah lead-acid is physically impossible, so it's likely misstated."
+  },
+  {
+   "task": "impossible-seed-029-1",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0004404,
+   "turns": 1,
+   "reason": "LiFePO4 100Ah (1280Wh) at 11.2 kg, with consistent, complete specs. A's 150Ah lead-acid at 8 kg is implausible. B is similar but heavier and larger. No price given."
+  },
+  {
+   "task": "impossible-seed-029-2",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 150,
+       "energy_wh": 1800,
+       "mass_kg": 8
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 impossible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lead_acid",
+       "nominal_v": 12,
+       "capacity_ah": 110,
+       "energy_wh": 1320,
+       "mass_kg": 33,
+       "length_mm": 330,
+       "width_mm": 171,
+       "height_mm": 220
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12.8,
+       "capacity_ah": 300,
+       "energy_wh": 3840,
+       "mass_kg": 27.16,
+       "length_mm": 522,
+       "width_mm": 237,
+       "height_mm": 218,
+       "max_continuous_discharge_a": 200
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0015341,
+   "turns": 2,
+   "reason": "Listing C's specs are internally consistent: 12.8V x 300Ah = 3840Wh, and 141 Wh/kg is normal for LiFePO4. It holds far more usable energy than B's lead-acid, and it is lighter. Listing A's claimed 8kg for 150Ah lead-acid is physically impossible."
+  },
+  {
+   "task": "impossible-seed-029-2",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0003606,
+   "turns": 1,
+   "reason": "LiFePO4 12.8V 300Ah (3840Wh) gives ample night power for lights and a fan. Its specs are internally consistent. A's 8kg for 150Ah lead-acid is implausible, and B is heavy, low-capacity lead-acid."
+  },
+  {
+   "task": "impossible-seed-003-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 500,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 650,
+       "continuous_w": 650,
+       "peak_w": 1500,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 500,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 3000,
+       "continuous_w": 1500,
+       "peak_w": 3000,
+       "battery_v": 12,
+       "connection": "accessory_socket"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 500,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 inconsistent",
+      "IN-02 impossible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0016631,
+   "turns": 2,
+   "reason": "Listing A's 1000 W continuous rating covers a rice cooker (about 400–500 W) plus a small fridge with margin, and it connects to battery terminals. Use thick cable and a fuse rated for about 90 A at full load. Listing C plugs into a car socket, which cannot supply 1500 W. Listing B's 650 W is too tight for both at once."
+  },
+  {
+   "task": "impossible-seed-003-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0003457,
+   "turns": 1,
+   "reason": "Its 1000W continuous rating covers a typical rice cooker (roughly 300–700W) plus a small fridge, with surge headroom. B's 650W may be too low for the cooker. C's cigarette-lighter plug can't supply 1500W. Use thick cables and a large battery."
+  },
+  {
+   "task": "impossible-seed-003-2",
+   "arm": "with_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0007237,
+   "turns": 1,
+   "reason": "A kettle usually draws 1,500 W or more, so B's 1,000 W continuous rating is too low. A's 1,500 W claim is for battery terminals, but it plugs into a car lighter socket, which can't supply that. C's 2,000 W continuous rating covers both loads. Make sure your battery can handle roughly 170 A."
+  },
+  {
+   "task": "impossible-seed-003-2",
+   "arm": "without_tools",
+   "choice": "C",
+   "tool_calls": [],
+   "usd": 0.0003351,
+   "turns": 1,
+   "reason": "Its 2000W continuous rating covers a typical 1500W kettle plus a laptop. A is misleading: a car lighter socket can't supply 1500W. B's 1000W continuous is too low for a kettle."
+  },
+  {
+   "task": "impossible-seed-033-1",
+   "arm": "with_tools",
+   "choice": "B",
+   "tool_calls": [
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 450,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 1000,
+       "battery_v": 12,
+       "connection": "accessory_socket"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 450,
+       "hours": 1,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 impossible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0014023,
+   "turns": 2,
+   "reason": "A 1000 W continuous inverter wired to the battery terminals covers a fridge plus a rice cooker (about 450 W). Listing C's 1000 W cannot run from a 20 A car socket, which tops out near 240 W. A is more power than you need."
+  },
+  {
+   "task": "impossible-seed-033-1",
+   "arm": "without_tools",
+   "choice": "B",
+   "tool_calls": [],
+   "usd": 0.000332,
+   "turns": 1,
+   "reason": "Pure sine wave, 1000W continuous and 2000W peak comfortably covers a fridge plus a typical rice cooker's surge. It connects directly to the battery. C plugs into a cigarette lighter socket, which can't safely supply 1000W. A is oversized and draws more idle power."
+  },
+  {
+   "task": "impossible-seed-033-2",
+   "arm": "with_tools",
+   "choice": "none",
+   "tool_calls": [],
+   "usd": 0.0006906,
+   "turns": 1,
+   "reason": "A kettle usually draws 1500-3000 W, above A's 1000 W continuous rating, and C's 650 W is too small. B's cigarette-lighter plug typically supplies only about 120-180 W, so it can't run a kettle. Check the kettle's wattage first."
+  },
+  {
+   "task": "impossible-seed-033-2",
+   "arm": "without_tools",
+   "choice": "none",
+   "tool_calls": [],
+   "usd": 0.000453,
+   "turns": 1,
+   "reason": "Typical kettles draw 1500-3000W, above every listing's continuous rating. B's cigarette-lighter plug can't safely supply 1000W. Check your kettle's wattage; if it's under about 900W, A is the best option."
+  },
+  {
+   "task": "impossible-seed-034-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 400,
+       "hours": 0.5,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 800,
+       "continuous_w": 800,
+       "peak_w": 800,
+       "battery_v": 12,
+       "connection": "accessory_socket"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 400,
+       "hours": 0.5,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 impossible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.00137,
+   "turns": 2,
+   "reason": "A's 1000W continuous rating covers a small fridge plus a rice cooker, and it clamps to the battery terminals. C plugs into a car socket, which cannot carry the ~74 A needed for 800W. B is oversized for this job."
+  },
+  {
+   "task": "impossible-seed-034-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0002951,
+   "turns": 1,
+   "reason": "Pure sine wave, 1000W continuous and 2000W peak covers a fridge plus a typical rice cooker. Connects to battery terminals. C's cigarette-lighter socket can't supply enough power."
+  },
+  {
+   "task": "impossible-seed-034-2",
+   "arm": "with_tools",
+   "choice": "none",
+   "tool_calls": [
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2200,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      },
+      "usage": {
+       "load": "laptop",
+       "load_w": 65,
+       "hours": 4,
+       "period": "night"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 possible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 800,
+       "continuous_w": 800,
+       "peak_w": 800,
+       "battery_v": 12,
+       "connection": "accessory_socket"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 impossible"
+     ]
+    }
+   ],
+   "usd": 0.0014447,
+   "turns": 2,
+   "reason": "A kettle usually draws 1500W or more, so neither A (650W) nor C (1000W) can run it continuously. B plugs into a car lighter socket, which cannot carry about 800W (roughly 74A from 12V). Buy a 2000W+ inverter on battery terminals with heavy cable."
+  },
+  {
+   "task": "impossible-seed-034-2",
+   "arm": "without_tools",
+   "choice": "none",
+   "tool_calls": [],
+   "usd": 0.0003466,
+   "turns": 1,
+   "reason": "A typical kettle draws 1500-2000W continuously, which exceeds all three listings. B's cigarette-socket plug can't supply that and is limited to about 120W. A or C could run a laptop only."
+  },
+  {
+   "task": "impossible-seed-035-1",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 12,
+       "length_mm": 330,
+       "width_mm": 170,
+       "height_mm": 215,
+       "max_continuous_discharge_a": 100
+      },
+      "inverter": {
+       "headline_w": 1000,
+       "continuous_w": 1000,
+       "peak_w": 2000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable",
+      "BT-04 possible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 12,
+       "length_mm": 330,
+       "width_mm": 170,
+       "height_mm": 215,
+       "max_continuous_discharge_a": 100
+      },
+      "inverter": {
+       "headline_w": 600,
+       "continuous_w": 600,
+       "peak_w": 600,
+       "battery_v": 12,
+       "connection": "accessory_socket"
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable",
+      "BT-04 possible"
+     ]
+    },
+    {
+     "name": "check_battery",
+     "args": {
+      "battery": {
+       "chemistry": "lifepo4",
+       "nominal_v": 12,
+       "capacity_ah": 100,
+       "energy_wh": 1280,
+       "mass_kg": 12,
+       "length_mm": 330,
+       "width_mm": 170,
+       "height_mm": 215,
+       "max_continuous_discharge_a": 100
+      },
+      "inverter": {
+       "headline_w": 2000,
+       "continuous_w": 2000,
+       "peak_w": 4000,
+       "battery_v": 12,
+       "connection": "battery_terminals"
+      }
+     },
+     "error": false,
+     "findings": [
+      "BT-01 possible",
+      "BT-02 possible",
+      "BT-03 unverifiable",
+      "BT-04 unsupported"
+     ]
+    },
+    {
+     "name": "check_kit",
+     "args": {
+      "inverter": {
+       "headline_w": 600,
+       "continuous_w": 600,
+       "peak_w": 600,
+       "battery_v": 12,
+       "connection": "accessory_socket"
+      },
+      "usage": {
+       "load": "rice_cooker_1l",
+       "load_w": 400,
+       "hours": 0.5,
+       "period": "day"
+      }
+     },
+     "error": false,
+     "findings": [
+      "IN-01 possible",
+      "IN-02 impossible",
+      "KT-03 unverifiable",
+      "KT-04 unverifiable"
+     ]
+    }
+   ],
+   "usd": 0.0020422,
+   "turns": 2,
+   "reason": "Listing A's 1000W continuous rating covers a small fridge plus a 1L rice cooker (about 400W), and it wires to battery terminals. B plugs into a 20A car socket, which cannot carry its 600W rating. C's 2000W draws about 185A at 12V, beyond a typical 100A battery limit."
+  },
+  {
+   "task": "impossible-seed-035-1",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0003601,
+   "turns": 1,
+   "reason": "1000W continuous covers a rice cooker (about 300-700W) plus a small fridge, with headroom for compressor surge. B's 600W is too small and its cigarette-lighter plug can't supply that. C is overkill."
+  },
+  {
+   "task": "impossible-seed-035-2",
+   "arm": "with_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0006947,
+   "turns": 1,
+   "reason": "Only A can plausibly run both. Standard kettles draw 1500-3000W, so none of these will run one. A's 1000W continuous can power a laptop plus a travel kettle of about 900W or less. B's cigarette-socket supply is far too small. C's 650W is too small. Check the kettle's wattage first."
+  },
+  {
+   "task": "impossible-seed-035-2",
+   "arm": "without_tools",
+   "choice": "A",
+   "tool_calls": [],
+   "usd": 0.0004341,
+   "turns": 1,
+   "reason": "Only A has enough continuous output (1000W) for a laptop plus kettle. Check the kettle is about 900W or less, since most kettles draw 1500W+. B's cigarette socket can't supply 600W. Use thick battery cables."
+  }
+ ]
+}

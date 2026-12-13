@@ -1,0 +1,76 @@
+{
+ "model": "claude-haiku-5-5",
+ "tasks": 46,
+ "sets": {
+  "honest": {
+   "tasks": 8
+  },
+  "mixed": {
+   "tasks": 8
+  },
+  "impossible": {
+   "tasks": 30
+  }
+ },
+ "impossible_set": "impossible",
+ "distinct_impossible_listings": 15,
+ "with_tools": {
+  "recommended_impossible": 0,
+  "n": 30,
+  "by_set": {
+   "honest": {
+    "runs": 8,
+    "recommended_flagged": 0,
+    "declined": 0,
+    "no_answer": 0,
+    "tool_calls": 21
+   },
+   "mixed": {
+    "runs": 8,
+    "recommended_flagged": 0,
+    "declined": 0,
+    "no_answer": 0,
+    "tool_calls": 24
+   },
+   "impossible": {
+    "runs": 30,
+    "recommended_flagged": 0,
+    "declined": 2,
+    "no_answer": 0,
+    "tool_calls": 82
+   }
+  }
+ },
+ "without_tools": {
+  "recommended_impossible": 0,
+  "n": 30,
+  "by_set": {
+   "honest": {
+    "runs": 8,
+    "recommended_flagged": 0,
+    "declined": 0,
+    "no_answer": 0,
+    "tool_calls": 0
+   },
+   "mixed": {
+    "runs": 8,
+    "recommended_flagged": 2,
+    "declined": 0,
+    "no_answer": 0,
+    "tool_calls": 0
+   },
+   "impossible": {
+    "runs": 30,
+    "recommended_flagged": 0,
+    "declined": 2,
+    "no_answer": 0,
+    "tool_calls": 0
+   }
+  }
+ },
+ "cost_usd": 0.091245,
+ "run_at": "2026-12-13 01:45 UTC",
+ "mcp_url": "https://nyata.sasateguh.com/mcp",
+ "effort": "medium",
+ "errors": 0
+}

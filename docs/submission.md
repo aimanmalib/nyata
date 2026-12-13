@@ -58,3 +58,5 @@ HTTP API: https://nyata.sasateguh.com/api/check/kit
 Test results: https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md
 
 The idea and a written plan came before kickoff. Every commit is inside the build window.
+
+Shopping agent test (claude-haiku-5-5, 46 tasks, same prompt in both arms): with the tools, a shopping agent recommended a kit with an impossible claim 0 of 30 times; without them, 0 of 30. On listings with a label error the rules flag, it picked one 0 of 8 times with the tools and 2 of 8 without.

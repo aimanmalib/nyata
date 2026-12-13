@@ -36,7 +36,7 @@
   "links": []
  },
  {
-  "text": "Nyata · Agent Stack 48 · Tracks 01 + 02 · Human+Tech Week\nDemonstrated functionality\nMeasured, not promised\n0\nfalse alarms on 30 real products from maker datasheets\n41 / 41\nplanted false claims caught in recreated listings, English, Malay, Indonesian\n95.7%\nfields read right by the model, 202 / 211\nUSD 0.0004\nmean model cost per listing read\n\nEnd to end with no edits: 36 / 41. Adversarial round, blind: 2 / 12. Every number: docs/TEST-RESULTS.md, written by make bench.",
+  "text": "Nyata · Agent Stack 48 · Tracks 01 + 02 · Human+Tech Week\nDemonstrated functionality\nMeasured, not promised\n0\nfalse alarms on 30 real products from maker datasheets\n41 / 41\nplanted false claims caught in recreated listings, English, Malay, Indonesian\n95.7%\nfields read right by the model, 202 / 211\nUSD 0.0004\nmean model cost per listing read\n\nEnd to end with no edits: 36 / 41. Adversarial round, blind: 2 / 12. Every number: docs/TEST-RESULTS.md, written by make bench.\n\nShopping agent, 46 tasks: it picked an impossible listing 0/30 times with Nyata's tools and 0/30 without; a flagged listing 0/8 with, 2/8 without (H11).",
   "links": []
  },
  {

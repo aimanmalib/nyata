@@ -4,6 +4,15 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.4] - 2026-12-13
+
+### Changed
+- Slide 9 of the deck ("Who it helps and how it pays") now states the need with two sourced figures (IEA, Tracking
+  SDG 7 2026: 655 million people without electricity; the off-grid solar trade body's 2025 market report: more than
+  10 million solar kits sold by its affiliates), compares the existing way with Nyata, gives an example price for a
+  listing check next to the measured model cost of USD 0.0004 a read, and lists three next steps. Sources, access
+  date and the price arithmetic are in `docs/decisions/0022-market-figures.md`. README carries the same sourced line.
+
 ## [1.2.3] - 2026-12-12
 
 ### Fixed
@@ -106,6 +115,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Every version be
 ### Added
 - First deploy: health check and a placeholder page.
 
+[1.2.4]: https://github.com/aimanmalib/nyata/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/aimanmalib/nyata/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/aimanmalib/nyata/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/aimanmalib/nyata/compare/v1.2.0...v1.2.1

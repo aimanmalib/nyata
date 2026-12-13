@@ -4,6 +4,12 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.9] - 2026-12-13
+
+### Changed
+- The days-to-hours conversion now lives in its own module, `nyata/days.py`, so the rule engine reads no model
+  settings. Results are the same as 1.2.8.
+
 ## [1.2.8] - 2026-12-13
 
 ### Fixed

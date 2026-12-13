@@ -1,3 +1,3 @@
 """Nyata: physics checks for off-grid solar kit listings."""
 
-__version__ = "1.2.8"
+__version__ = "1.2.9"

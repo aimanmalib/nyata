@@ -4,6 +4,15 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.6] - 2026-12-13
+
+### Added
+- H11 in `docs/TEST-RESULTS.md`: a shopping agent (`claude-haiku-5-5`) with and without Nyata's MCP tools on 46
+  tasks (`bench/agent_tasks.py`, `bench/agent_eval.py`, ADR 0023). Impossible set: 0/30 with the tools, 0/30 without;
+  mixed set, a flagged listing recommended 0/8 with the tools, 2/8 without. Every call and choice is in
+  `bench/agent_eval_runs.json`.
+- The same result in the README, slide 6 of the deck and the submission text.
+
 ## [1.2.5] - 2026-12-13
 
 ### Fixed

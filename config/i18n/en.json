@@ -206,6 +206,7 @@
       "load": "Appliance",
       "load_w": "Appliance power",
       "hours": "Hours of use",
+      "days": "Days of use",
       "period": "Day or night"
     }
   },

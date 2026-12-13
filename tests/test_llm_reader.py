@@ -310,3 +310,64 @@ def test_grid_layout_note_lets_the_cell_count_keep_its_layout_quote(ledger):
     claims, dropped = llm.claims_from_raw(raw, text, [])
     assert dropped == [] and claims[0].value == 36
     assert claims[0].provenance.quote == "Konfigurasi sel 4 x 9"
+
+
+def _usage_values(text, ledger):
+    u = llm.parse_usage(text, ledger=ledger, model_client=ExplodingClient())
+    return u.source, {c.field: c.value for c in u.claims}
+
+
+@pytest.mark.parametrize("text", ["boleh jalan peti sejuk 2 hari tanpa matahari", "runs a fridge for 2 days"])
+def test_usage_in_days_is_a_count_not_a_period(ledger, text):
+    """'peti sejuk 2 hari' used to give no hours, so KT-03 never ran. Days stay days; code converts."""
+    source, got = _usage_values(text, ledger)
+    assert source == "rules" and got == {"load": "fridge_2door", "days": 2}
+    claims = llm.parse_usage(text, ledger=ledger, model_client=ExplodingClient()).claims
+    hpd = config.llm()["usage_parser"]["hours_per_day"]
+    p = engine.parts(claims)
+    assert p.usage.num("hours") == 2 * hpd and p.usage.used("hours").claim_id == "usage.days"
+    assert {f.rule_id for f in engine.check_parts(p)} >= {"KT-03"}
+
+
+@pytest.mark.parametrize(
+    ("text", "hours"), [("runs a fridge for 24 hours", 24), ("peti sejuk selama 30 jam", 30)]
+)
+def test_usage_in_hours_is_unchanged(ledger, text, hours):
+    _, got = _usage_values(text, ledger)
+    assert got.get("hours") == hours and "days" not in got
+
+
+def test_bare_day_stays_a_period(ledger):
+    _, got = _usage_values("runs a fridge 8 hours during the day", ledger)
+    assert got == {"load": "fridge_2door", "hours": 8, "period": "day"}
+
+
+def test_stated_hours_win_over_days():
+    days = Claim(
+        id="usage.days", component="usage", field="days", value=3, unit="day", provenance={"kind": "user"}
+    )
+    hours = days.model_copy(update={"id": "usage.hours", "field": "hours", "value": 5, "unit": "h"})
+    assert engine.hours_from_days([days, hours]) is None
+    assert engine.parts([days, hours]).usage.num("hours") == 5
+
+
+def test_reader_may_record_days_from_the_listing():
+    text = "Set solar 600W. Boleh jalan peti sejuk 2 hari tanpa matahari."
+    raw = {
+        "claims": [
+            {
+                "field": "usage.days",
+                "value_number": 2,
+                "value_text": None,
+                "quote": "2 hari",
+                "image_index": None,
+                "box_px": None,
+            }
+        ]
+    }
+    claims, dropped = llm.claims_from_raw(raw, text, [])
+    assert not dropped and [(c.id, c.value) for c in claims] == [("usage.days", 2)]
+    assert (
+        "usage.days"
+        in llm.reader_tool()["input_schema"]["properties"]["claims"]["items"]["properties"]["field"]["enum"]
+    )

@@ -64,6 +64,13 @@
       "hours",
       "jam"
     ],
+    "day_count_words": [
+      "day",
+      "days",
+      "hari"
+    ],
+    "hours_per_day": 24,
+    "_days_note": "A stated count of days ('2 hari', '2 days') is kept as usage.days; code turns it into hours as days x hours_per_day when no hours are stated (ADR 0024). A bare 'day' with no number stays a period word.",
     "night_words": [
       "night",
       "malam",

@@ -51,6 +51,7 @@
       "load": {"kind": "text", "unit": "", "options": ["aircond_1hp", "stand_fan_16in", "fridge_2door", "tv_32in", "led_bulb_9w", "water_pump_125w", "rice_cooker_1l", "laptop"]},
       "load_w": {"kind": "number", "unit": "W"},
       "hours": {"kind": "number", "unit": "h"},
+      "days": {"kind": "number", "unit": "day"},
       "period": {"kind": "text", "unit": "", "options": ["day", "night"]}
     }
   }

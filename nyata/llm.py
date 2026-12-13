@@ -428,6 +428,11 @@ def _usage_by_rules(text: str) -> dict[str, Any]:
     m = re.search(r"(\d+(?:[.,]\d+)?)\s*(?:w|watt|watts)(?!\w)", low)
     if m:
         out["load_w"] = float(m.group(1).replace(",", "."))
+    days = "|".join(re.escape(w) for w in cfg["day_count_words"])
+    m = re.search(rf"(\d+(?:[.,]\d+)?)\s*(?:{days})(?!\w)", low)
+    if m:
+        out["days"] = float(m.group(1).replace(",", "."))
+        low = low[: m.start()] + " " + low[m.end() :]  # '2 days' is a count, not the period 'day'
     for period in ("night", "day"):
         if any(re.search(rf"(?<!\w){re.escape(w)}(?!\w)", low) for w in cfg[f"{period}_words"]):
             out["period"] = period
@@ -473,22 +478,23 @@ def parse_usage(
     """'Runs a 1 HP aircond 8 hours at night' -> usage claims. Fixed word lists first; the model only
     when they find no load or no hours."""
     found = _usage_by_rules(text)
-    if ("load" in found or "load_w" in found) and "hours" in found:
+    if ("load" in found or "load_w" in found) and ("hours" in found or "days" in found):
         return UsageReading("rules", None, _usage_claims(found, text))
     cfg, ucfg = config.llm(), config.llm()["usage_parser"]
     loads = list(config.load("loads")["loads"])
     tool = {
         "name": ucfg["tool_name"],
-        "description": "Record the load, its watts, the hours and day or night stated in the sentence.",
+        "description": "Record the load, its watts, the hours or days, and day or night the sentence states.",
         "strict": True,
         "input_schema": {
             "type": "object",
             "additionalProperties": False,
-            "required": ["load", "load_w", "hours", "period"],
+            "required": ["load", "load_w", "hours", "days", "period"],
             "properties": {
                 "load": {"anyOf": [{"type": "string", "enum": loads}, {"type": "null"}]},
                 "load_w": {"type": ["number", "null"]},
                 "hours": {"type": ["number", "null"]},
+                "days": {"type": ["number", "null"]},
                 "period": {"anyOf": [{"type": "string", "enum": ["day", "night"]}, {"type": "null"}]},
             },
         },

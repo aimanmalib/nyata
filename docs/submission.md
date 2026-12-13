@@ -9,25 +9,25 @@ Nyata: physics checks for solar kit claims
 
 ## Short description
 
-Paste an off-grid solar kit listing. Nyata reads every claim, then code checks it against physics and the sunlight where you live. Each verdict shows its math. Other agents can call the same checks as tools.
+Paste an off-grid solar kit listing. A model reads each claim, then code checks it against physics and your local sunlight and shows the math. 41 of 41 planted false claims caught, 0 false alarms on 30 real products. Agents call the same checks over MCP.
 
 ## Long description
 
-I build the software for a small off-grid solar shop in Malaysia. Listings for off-grid solar kits often promise more than physics allows: a panel rated far above what its size can produce, a battery too light for its stated capacity, a kit that says it will run an air conditioner all night.
+I build the software for a small off-grid solar shop in Malaysia. Listings for off-grid solar kits often promise more than physics allows: a 300 W panel the size of a door mat, or a kit that says it will run an air conditioner all night. A buyer has no quick way to check before paying. A shopping agent that reads the same listing believes it.
 
-Nyata is an agent for that one job. You paste a listing as text or screenshots and pick where you live. A model reads the listing and pulls out each claim, with the exact words or image region it came from. You can correct anything it misread. Then the model stops deciding. A rule engine in plain code checks each claim against limits that do not depend on opinion: the best certified solar module efficiency, the energy a battery chemistry can hold per kilogram, the current a plug or cable can carry, and the sunlight at your location from two public datasets. Each claim comes back as possible, impossible, inconsistent, unsupported or unverifiable, with the formula and the numbers filled in. When something cannot be checked, Nyata drafts the question to send the seller.
+Nyata does that one check. You paste a listing as text or screenshots and pick your town. A model pulls out each claim and shows the exact words or image region it came from. You correct anything it misread. Then the model stops deciding. 17 rules in plain code test each claim against limits that carry a published source: the best certified module efficiency, the energy a battery chemistry can hold per kilogram, the current a plug or cable can carry, and the sunlight at your location from two public datasets. Every verdict shows the formula with your numbers in it. Drag the claimed watts down and the verdict flips at the exact limit.
 
-Measured during the 48 hours: 30 real products from manufacturer datasheets, 0 false alarms. 41 recreated listings with planted false claims, 41 caught from the answer-key values and 36 end to end from the model's own reading; every miss is listed in the repo. Reading accuracy on listing text and images: 95.7% of fields (202 of 211).
+The person stays in charge. They confirm what was read and see the math behind each verdict. When a number is missing, Nyata drafts the question and they send it to the seller themselves.
 
-The same checks are open to other agents as an MCP server and a plain HTTP API, so a shopping agent can test a product before it recommends it. The demo needs no account. The sliders work without any model: drag a claimed wattage up and the verdict flips at the physical limit.
+Measured during the 48 hours: 30 real products from maker datasheets, 0 false alarms. 41 recreated listings with planted false claims: 41 caught from the answer-key values, 36 end to end from the model's own reading. Reading accuracy is 95.7% of fields (202 of 211). Every miss is listed in the repo. One read costs about USD 0.0004.
 
-Honest limits: Nyata judges what a listing says, not what is inside the box. A listing that hides its size and weight gets "unverifiable", not a pass.
+Other agents get the same checks as an MCP server with three read-only tools and as a plain HTTP API, with no account and no key. A shop or marketplace can call one endpoint before a listing goes live. A shopping agent adds one MCP URL and tests a kit before it recommends it.
 
-Built during Agent Stack 48. The idea and a written plan were prepared before kickoff; all code, tests, data and design were made inside the window.
+Limits: Nyata judges what a listing says, not what is inside the box. A listing that hides its size and weight gets "unverifiable", not a pass.
 
 ## Event tracks
 
-Specialized AI Agents. Tools & Toolkits for AI Agents as well, if the form takes more than one track.
+Specialized AI Agents; Tools & Toolkits for AI Agents; Human+Tech Week
 
 ## Technologies used
 
@@ -46,12 +46,15 @@ Sustainability / Energy, E-commerce, Agents
 
 ## Additional information
 
-A model reads the listing into claims, each with its evidence, and the buyer confirms them. Then 17 physics rules in plain code check the claims against limits that each carry a source link, plus the sunlight at the buyer's location from two public datasets, one from the European Commission and one from NASA. The model never decides a verdict; if its explanation has a number the rules did not produce, a fixed template replaces it.
+Tracks: Specialized AI Agents, Tools & Toolkits for AI Agents, Human+Tech Week (Human+AI Collaboration & Trust).
+
+How it works: a model reads the listing into claims, each with its evidence, and the buyer confirms them. Then 17 physics rules in plain code check the claims against limits that each carry a source link, plus the sunlight at the buyer's location from two public datasets, one from the European Commission and one from NASA. The model never decides a verdict; if its explanation has a number the rules did not produce, a fixed template replaces it.
+
+Human+Tech Week: the need is a buyer who cannot test a kit's numbers before paying. The buyer keeps every decision. They confirm the reading and see the formula. Any question to the seller is theirs to send. Against the answer key, the checks caught 41 of 41 planted false claims, with 0 false alarms on 30 real products. Use takes one HTTP call for a shop or one MCP URL for an agent.
 
 Video (191 s): https://youtu.be/1hT4I4uyTtA
-
 MCP server (streamable HTTP, tools check_panel, check_battery, check_kit): https://nyata.sasateguh.com/mcp
-
 HTTP API: https://nyata.sasateguh.com/api/check/kit
-
 Test results: https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md
+
+The idea and a written plan came before kickoff. Every commit is inside the build window.

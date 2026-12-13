@@ -1,7 +1,7 @@
 {
   "tajuk": "Nyata: real watts only",
   "bahasa": "en",
-  "label": "Nyata · Agent Stack 48 · Track 01, Specialized AI Agents",
+  "label": "Nyata · Agent Stack 48 · Tracks 01 + 02 · Human+Tech Week",
   "sumber": [
     "docs/TEST-RESULTS.md",
     "config/bounds.json",
@@ -17,7 +17,7 @@
       "tajuk": "Nyata",
       "lead": "Real watts only: a physics check for solar kit listings.",
       "kaki": [
-        "Agent Stack 48: AI Agents & Tools Hackathon, lablab.build, 11 to 13 December 2026. Track 01, Specialized AI Agents.",
+        "Agent Stack 48: AI Agents & Tools Hackathon, lablab.build, 11 to 13 December 2026. Tracks 01 + 02 · Human+Tech Week.",
         "Aiman Malib, Malaysia. Live demo, no sign-up: https://nyata.sasateguh.com"
       ],
       "gambar": "img/devices.png",

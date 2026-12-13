@@ -2,7 +2,7 @@
 
 <h1 align="center">Nyata</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/nyata/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/nyata/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"> <img src="https://img.shields.io/badge/MCP-3%20tools-ff2f00" alt="MCP: 3 tools"> <img src="https://img.shields.io/badge/Agent%20Stack%2048-Track%2001-181818" alt="Agent Stack 48, track 01"></p>
+<p align="center"><a href="https://github.com/aimanmalib/nyata/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/nyata/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/licence-MIT-181818" alt="Licence: MIT"> <img src="https://img.shields.io/badge/MCP-3%20tools-ff2f00" alt="MCP: 3 tools"> <img src="https://img.shields.io/badge/Agent%20Stack%2048-Tracks%2001%20%2B%2002%20%C2%B7%20Human%2BTech%20Week-181818" alt="Agent Stack 48, Tracks 01 + 02 · Human+Tech Week"></p>
 
 <p align="center"><b>Real watts only: a physics check for solar kit listings.</b> · <i>Hanya watt yang nyata: semakan fizik untuk iklan set solar.</i><br>
 <a href="https://nyata.sasateguh.com"><b>live demo</b></a> · <a href="https://youtu.be/1hT4I4uyTtA">▶︎ demo video, 191 s</a> · <a href="docs/deck.pdf">slides (PDF, 12)</a> · <a href="#judges-in-2-minutes">judges in 2 minutes</a> · <a href="#run-it">run it</a> · <a href="#for-agents-mcp-and-http">MCP tools</a> · <a href="docs/TEST-RESULTS.md">test results</a> · <a href="#documentation">documentation</a> · <a href="CHANGELOG.md">changelog</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
@@ -24,7 +24,7 @@ access date, and against the sunlight where the buyer lives. Every verdict shows
 and the source of the limit. A model reads and explains; it never decides. The same checks are open to other agents as
 three MCP tools and an HTTP API.
 
-Built during **Agent Stack 48: AI Agents & Tools Hackathon** (lablab.build, 11 to 13 December 2026) for track 01, Specialized AI Agents. Every
+Built during **Agent Stack 48: AI Agents & Tools Hackathon** (lablab.build, 11 to 13 December 2026) for Tracks 01 + 02 · Human+Tech Week (Specialized AI Agents; Tools & Toolkits for AI Agents; Human+Tech Week). Every
 commit is inside the official build window.
 
 ## Judges in 2 minutes
@@ -36,6 +36,14 @@ commit is inside the official build window.
    and 172 W for that panel), with no model call and no new request.
 4. Open **Show the math**: formula, numbers, limit and a link to its source.
 5. Optional: call the same check from an agent with `uv run python examples/agent.py` (see [For agents](#for-agents-mcp-and-http)).
+
+## Human+Tech Week
+
+- **Need:** a buyer cannot test a kit's numbers before paying, and a shopping agent believes the listing it reads.
+- **Functional agent:** a model reads the listing into claims with their evidence; code checks them; three MCP tools serve other agents.
+- **Human agency:** the buyer confirms every value read, sees the formula behind each verdict, and sends any question to the seller themselves.
+- **Improvement:** calculators assume a listing's numbers are true; Nyata tests them: 41 of 41 planted false claims caught, 0 false alarms on 30 real products.
+- **Adoption:** a shop calls one HTTP endpoint before a listing goes live; an agent adds one MCP URL. One read costs about USD 0.0004.
 
 ## Screenshots
 
@@ -230,6 +238,8 @@ sumber hadnya. Model tidak pernah memutuskan lulus atau gagal.
 - **Untuk ejen:** alat MCP di `https://nyata.sasateguh.com/mcp` (`check_panel`, `check_battery`, `check_kit`).
 - **Angka:** 0 amaran palsu atas 30 produk sebenar; 41 daripada 41 dakwaan palsu yang ditanam ditangkap; pusingan lawan
   buta 2 daripada 12 ([keputusan ujian](docs/TEST-RESULTS.md)).
+- **Trek:** Tracks 01 + 02 · Human+Tech Week. Pembeli kekal membuat keputusan: dia mengesahkan setiap nilai, melihat formula, dan
+  menghantar sendiri soalan kepada penjual.
 - **Had:** Nyata menilai apa yang iklan kata, bukan perkakasan. Iklan contoh semuanya rekaan dengan jenama rekaan.
 
 ## Licence

@@ -119,6 +119,10 @@ curl -s -X POST https://nyata.sasateguh.com/api/check/panel \
 The answer has `summary` (count per verdict) and `findings`, each with `rule_id`, `status`, `formula`, `substitution`,
 the limit used (`bound`, with its `source_url`), and a message. Both the API and `/mcp` allow 30 calls a minute per visitor.
 
+For discovery, an agent card in the A2A 1.0.0 format is at
+[`/.well-known/agent-card.json`](https://nyata.sasateguh.com/.well-known/agent-card.json). It lists the three tools as skills
+and names the MCP server as the only interface. Nyata serves no A2A endpoint.
+
 ## Rules and limits
 
 Every limit is in [`config/bounds.json`](config/bounds.json) with a value, a unit, a source link, an access date and a
@@ -163,7 +167,7 @@ it needs no key and does not call the model.
 
 | What | Result |
 |---|---|
-| Physics rules with tests | **17** rules; **806** tests (`pytest --collect-only -m 'not browser'`) |
+| Physics rules with tests | **17** rules; **813** tests (`pytest --collect-only -m 'not browser'`) |
 | Real products from maker datasheets | **30** (15 panels, 8 batteries, 4 inverters, 3 controllers): **0** false alarms over 74 findings |
 | Recreated listings with planted false claims (English, Malay, Indonesian) | **41 / 41** planted claims caught from the answer-key values; 6 / 6 honest values left alone; 0 extra alarms |
 | Model reading accuracy on the same listings | **95.7%** of fields (202 / 211); text 95.9%, image only 95.3% |
@@ -238,7 +242,7 @@ sumber hadnya. Model tidak pernah memutuskan lulus atau gagal.
 - **Cuba:** <https://nyata.sasateguh.com> (tanpa daftar; tukar bahasa ke BM di atas halaman). Tekan **Baca iklan ini** pada
   iklan contoh pertama, kemudian geser gelangsar pada kad **Mustahil**.
 - **Jalankan sendiri:** `./demo/run.sh` (Docker sahaja, tanpa kunci).
-- **Untuk ejen:** alat MCP di `https://nyata.sasateguh.com/mcp` (`check_panel`, `check_battery`, `check_kit`).
+- **Untuk ejen:** alat MCP di `https://nyata.sasateguh.com/mcp` (`check_panel`, `check_battery`, `check_kit`). Kad ejen format A2A di `/.well-known/agent-card.json` menamakan pelayan MCP sebagai satu-satunya antara muka; tiada titik hujung A2A.
 - **Angka:** 0 amaran palsu atas 30 produk sebenar; 41 daripada 41 dakwaan palsu yang ditanam ditangkap; pusingan lawan
   buta 2 daripada 12; ejen membeli dengan alat Nyata memilih iklan mustahil 0/30 kali, tanpa alat 0/30, dan iklan bercanggah
   0/8 lawan 2/8 ([keputusan ujian](docs/TEST-RESULTS.md)).

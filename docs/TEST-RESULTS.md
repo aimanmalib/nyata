@@ -6,7 +6,7 @@ Every number in the README, deck and video comes from this file.
 ## H1 · Physics rules with unit tests
 
 - Rules implemented: **17** (distinct rule ids in `nyata/rules/`).
-- Tests collected without the browser suite: **806**
+- Tests collected without the browser suite: **813**
   (`pytest --collect-only -m 'not browser'`).
 
 ## H2 · Honest controls: real products from maker datasheets
@@ -99,7 +99,7 @@ Horizontal peak sun hours (kWh/m²/day, yearly mean) from `PVGIS` and `NASA POWE
 
 ## H8 · Cost and latency
 
-- Rule engine per listing: p50 0.14 ms, p95 1.05 ms (this machine).
+- Rule engine per listing: p50 0.10 ms, p95 3.65 ms (this machine).
 - Model read per listing: mean **USD 0.0004**, max USD 0.0006 (41 reads, total USD 0.0168).
 - Model read latency: p50 2.3 s, p95 2.9 s.
 

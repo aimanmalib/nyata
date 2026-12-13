@@ -4,6 +4,13 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.11] - 2026-12-13
+
+### Added
+- An agent card at `/.well-known/agent-card.json` in the A2A 1.0.0 format, built from config: the three MCP tools as
+  skills and the MCP server as the only interface. Nyata serves no A2A endpoint, and the card says so (ADR 0026).
+- `/.well-known/wellknown-verify.txt` serves one line from a host folder outside the repo, or 404 when there is none.
+
 ## [1.2.10] - 2026-12-13
 
 ### Fixed

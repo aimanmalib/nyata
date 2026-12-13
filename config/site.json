@@ -36,7 +36,8 @@
   "deck": {
     "_note": "The judges' slide deck served at /deck.pdf; the same file as docs/deck.pdf in the repo (PRD 9.2 D5).",
     "route": "/deck.pdf",
-    "file": "docs/deck.pdf"
+    "file": "docs/deck.pdf",
+    "cache_control": "no-cache"
   },
   "robots": {
     "_note": "Served as /robots.txt. Pages stay open so search and link-preview bots (WhatsApp, Facebook, Slack, X) can read them; API and MCP routes are for programs, not crawlers.",

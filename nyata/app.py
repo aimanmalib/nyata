@@ -58,7 +58,12 @@ def deck_pdf() -> FileResponse:
     if not path.is_file():
         return JSONResponse({"error": "not_found"}, status_code=404)
     return FileResponse(
-        path, media_type="application/pdf", filename=path.name, content_disposition_type="inline"
+        path,
+        media_type="application/pdf",
+        filename=path.name,
+        content_disposition_type="inline",
+        # Edge caches must ask again: a re-rendered deck reaches judges at once (CHANGELOG 1.2.5).
+        headers={"Cache-Control": _deck["cache_control"]},
     )
 
 

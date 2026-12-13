@@ -75,6 +75,16 @@ def test_deck_pdf_is_the_repo_file():
     assert hashlib.sha256(r.content).hexdigest() == hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def test_deck_pdf_is_not_held_by_edge_caches():
+    """An edge-cached old deck outlived a re-render by hours (1.2.4); the route sends a revalidate header."""
+    from nyata import config
+
+    deck = config.site()["deck"]
+    r = TestClient(app).get(deck["route"])
+    assert r.headers["cache-control"] == deck["cache_control"]
+    assert "no-cache" in deck["cache_control"] or "no-store" in deck["cache_control"]
+
+
 def test_deck_record_matches_pdf():
     """deck/JANA.json is written with the PDF by the deck engine; a hand-edited PDF breaks the pair."""
     import hashlib

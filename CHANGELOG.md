@@ -4,6 +4,13 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.10] - 2026-12-13
+
+### Fixed
+- A card for a use stated in days now shows days everywhere the listing's number appears: the slider reads
+  "Days of use 2 days" / "Hari guna 2 hari" (it read "2 h"), and sliding it keeps the "Values used" cell in days
+  while the substitution shows the hours (ADR 0025).
+
 ## [1.2.9] - 2026-12-13
 
 ### Changed

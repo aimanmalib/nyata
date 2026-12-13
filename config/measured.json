@@ -1,0 +1,32 @@
+{
+ "_note": "Written by `make bench` (bench/run.py) with docs/TEST-RESULTS.md; do not edit by hand.",
+ "rules": 17,
+ "controls": 30,
+ "false_alarms": 0,
+ "seeded_listings": 41,
+ "seeded_caught": 41,
+ "seeded_planted": 41,
+ "read_usd_mean": "0.0004",
+ "agent": {
+  "impossible": {
+   "with_tools": {
+    "flagged": 0,
+    "n": 30
+   },
+   "without_tools": {
+    "flagged": 0,
+    "n": 30
+   }
+  },
+  "mixed": {
+   "with_tools": {
+    "flagged": 0,
+    "n": 8
+   },
+   "without_tools": {
+    "flagged": 2,
+    "n": 8
+   }
+  }
+ }
+}

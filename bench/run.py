@@ -41,6 +41,7 @@ ADV_AFTER = ADVERSARIAL / "readings-after-fixes.json"  # read with the ADR 0016 
 ADV_AFTER_NOTES = ADVERSARIAL / "after-notes.json"  # reviewer caveats per listing, shown in the table
 RULE_PREFIX = {"panel": "PV", "battery": "BT", "inverter": "IN", "controller": "CC", "kit": "KT"}
 OUT = config.ROOT / "docs" / "TEST-RESULTS.md"
+MEASURED = config.CONFIG_DIR / "measured.json"  # the figures the home page shows, from this same run
 FLAGS = {Status.IMPOSSIBLE, Status.INCONSISTENT}
 SUN_PLACES = 24  # first N places in config/places.json, in file order
 ENGINE_REPEATS = 20
@@ -509,6 +510,32 @@ def h10_after_section(blind: dict | None, after: dict | None) -> list[str]:
     ]
 
 
+def measured(ctl: dict, seed: dict, reads: dict | None, rules: int, agent: dict | None) -> dict:
+    """The few figures the home page's Measured section shows, taken from the same run as the report."""
+    out: dict = {
+        "_note": "Written by `make bench` (bench/run.py) with docs/TEST-RESULTS.md; do not edit by hand.",
+        "rules": rules,
+        "controls": ctl["count"],
+        "false_alarms": len(ctl["alarms"]),
+        "seeded_listings": seed["count"],
+        "seeded_caught": seed["caught"],
+        "seeded_planted": seed["planted"],
+        "read_usd_mean": f"{statistics.mean(reads['usd']):.4f}" if reads and reads["usd"] else None,
+        "agent": None,
+    }
+    if agent:
+        out["agent"] = {
+            name: {
+                arm: {"flagged": row["recommended_flagged"], "n": row["runs"]}
+                for arm in ("with_tools", "without_tools")
+                for row in [agent[arm]["by_set"][name]]
+            }
+            for name in (agent["impossible_set"], "mixed")
+            if name in agent["with_tools"]["by_set"]
+        }
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--read", action="store_true", help="read every seeded listing with the model again")
@@ -532,8 +559,11 @@ def main() -> int:
         read_adversarial(ADV_AFTER)
     ctl, seed = run_controls(), run_seeded()
     sun = json.loads(SUNLIGHT.read_text(encoding="utf-8")) if SUNLIGHT.exists() else None
-    OUT.write_text(report(ctl, seed, score_readings(), sun, h1_counts()), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(config.ROOT)}")
+    reads, h1 = score_readings(), h1_counts()
+    OUT.write_text(report(ctl, seed, reads, sun, h1), encoding="utf-8")
+    page = measured(ctl, seed, reads, h1[0], agent_eval.load_result())
+    MEASURED.write_text(json.dumps(page, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote {OUT.relative_to(config.ROOT)} and {MEASURED.name}")
     return 0
 
 

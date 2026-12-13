@@ -96,3 +96,38 @@ def test_after_fixes_notes_name_real_listings_and_wrong_reason_catches_are_caugh
         assert listing in after, listing
         if note.startswith("Caught for the wrong reason"):
             assert after[listing]["caught"], listing
+
+
+def test_home_page_figures_are_the_ones_make_bench_writes_and_match_the_report():
+    run = _module("run")
+    agent = run.agent_eval.load_result()
+    committed = json.loads(run.MEASURED.read_text(encoding="utf-8"))
+    # The rule count is pinned against the report below (counting tests here would nest pytest).
+    reads = run.score_readings()
+    built = run.measured(run.run_controls(), run.run_seeded(), reads, committed["rules"], agent)
+    assert committed == built, "config/measured.json is stale: run make bench"
+    report = run.OUT.read_text(encoding="utf-8")
+    m = committed
+    assert f"Rules implemented: **{m['rules']}**" in report
+    assert f"Products: **{m['controls']}**" in report
+    assert f"(a real product called Impossible or Inconsistent): **{m['false_alarms']}**" in report
+    assert f"answer-key claims: **{m['seeded_caught']} / {m['seeded_planted']}" in report
+    assert f"Listings: **{m['seeded_listings']}**" in report
+    assert f"mean **USD {m['read_usd_mean']}**" in report
+    imp, mixed = m["agent"][agent["impossible_set"]], m["agent"]["mixed"]
+    assert (
+        f"impossible set {imp['with_tools']['flagged']}/{imp['with_tools']['n']} times;"
+        f" without them, {imp['without_tools']['flagged']}/{imp['without_tools']['n']}." in report
+    )
+    assert (
+        f"{mixed['with_tools']['flagged']}/{mixed['with_tools']['n']} times with the tools,"
+        f" {mixed['without_tools']['flagged']}/{mixed['without_tools']['n']} without" in report
+    )
+
+
+def test_measured_figures_skip_what_was_not_run():
+    run = _module("run")
+    ctl = {"count": 2, "alarms": []}
+    seed = {"count": 3, "caught": 3, "planted": 3}
+    out = run.measured(ctl, seed, None, 5, None)
+    assert out["read_usd_mean"] is None and out["agent"] is None and out["rules"] == 5

@@ -12,7 +12,7 @@ and KT-03 (can the set run the promised use) never ran on the claim that mattere
 
 - `config/fields.json` gains `usage.days` (number, unit `day`). The reader's tool schema is built from that file, so
   the model can now record "2 hari" as `usage.days = 2` with its quote. It still converts nothing.
-- Code converts: when a listing states days and no hours, `engine.parts` sets hours = days x `hours_per_day`
+- Code converts: when a listing states days and no hours, `nyata/days.py` (called by `engine.parts`) sets hours = days x `hours_per_day`
   (`config/llm.json`, `usage_parser`). The derived hours cite the `usage.days` claim as their input, so the card shows
   where the number came from. Stated hours always win over days.
 - The usage sentence parser reads a number followed by a word in `day_count_words` ("day", "days", "hari") as days.

@@ -9,6 +9,7 @@ import pytest
 from llm_fakes import ExplodingClient, FakeClient
 
 from nyata import config, engine, images, llm, replay
+from nyata import days as days_mod
 from nyata.schema import Claim
 
 SEED = config.ROOT / "bench" / "seeded"
@@ -347,7 +348,7 @@ def test_stated_hours_win_over_days():
         id="usage.days", component="usage", field="days", value=3, unit="day", provenance={"kind": "user"}
     )
     hours = days.model_copy(update={"id": "usage.hours", "field": "hours", "value": 5, "unit": "h"})
-    assert engine.hours_from_days([days, hours]) is None
+    assert days_mod.hours_from_days([days, hours]) is None
     assert engine.parts([days, hours]).usage.num("hours") == 5
 
 

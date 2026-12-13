@@ -5,7 +5,8 @@
   "sumber": [
     "docs/TEST-RESULTS.md",
     "config/bounds.json",
-    "README.md"
+    "README.md",
+    "docs/decisions/0022-market-figures.md"
   ],
   "tema": [
     "nyata/static/site.css",
@@ -131,10 +132,14 @@
       "tajuk": "Who it helps and how it pays",
       "kriteria": "Practical utility",
       "poin": [
-        "Buyers of off-grid kits: a check before paying, and questions to send the seller in English, Malay or Indonesian.",
-        "Shops and marketplaces: a listing-check API that catches impossible numbers before a listing goes live.",
-        "A \"checked against physics\" badge for listings that pass, linking to the card.",
-        "Shopping agents: the MCP tools, so a recommendation is checked before a person sees it."
+        "Need: 655 million people still live without electricity, and the off-grid solar trade body's affiliates alone sold more than 10 million solar kits in 2025.",
+        "Existing way: calculators that assume the listing is true. Nyata: checks the listing's numbers against sourced limits before anyone pays.",
+        "Buyers and shopping agents: free, on the web page and through the MCP tools.",
+        "Shops and marketplaces: a check before a listing goes live. Example price USD 0.01 a check; a model read costs USD 0.0004.",
+        "Next: a pilot with one shop, more load profiles, sourced limits for the three Unverifiable rules."
+      ],
+      "kaki": [
+        "Sources, accessed 13 Dec 2026: IEA, Tracking SDG 7 2026, https://www.iea.org/news/655-million-people-still-living-without-electricity-underscore-urgent-need-to-deliver-on-universal-energy-access-target · Global Off-Grid Lighting Association, 2025 Global Off-Grid Solar Market Report, https://gogla.org/reports/semi-annual-solar-market-report/2025-global-off-grid-solar-market-report/ · Example price, no customers yet."
       ]
     },
     {

@@ -1,21 +1,22 @@
 {
   "enjin": "pakej-juri",
   "versi": "c404d4477c8e",
-  "masa": "2026-12-12T01:23:33Z",
+  "masa": "2026-12-13T00:39:26Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "69e4bab549da76293d3479e93a1479a1e3101f92822d7bf4a5ccdbcbdf1814ea",
-  "bait_pdf": 522241,
+  "sha256_pdf": "67298b810e49afa0d4e920000e007a6d406fdf7c5f9ca517777a38ecbad0d3d9",
+  "bait_pdf": 527284,
   "html": "deck/index.html",
   "slaid": 12,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "b73b8182e5336b4cc65b391e82108db23ada8b7fb7c0d943a83ad82a7dacbbfe"
+    "sha256": "7a7cab1678bdbb32c39bf9029b96d749e4a1f23a20ed2dd999dd5e3b4042455b"
   },
   "sumber": [
     "docs/TEST-RESULTS.md",
     "config/bounds.json",
-    "README.md"
+    "README.md",
+    "docs/decisions/0022-market-figures.md"
   ],
   "tema": {
     "fail": [

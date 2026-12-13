@@ -39,7 +39,7 @@ commit is inside the official build window.
 
 ## Human+Tech Week
 
-- **Need:** a buyer cannot test a kit's numbers before paying, and a shopping agent believes the listing it reads.
+- **Need:** 655 million people still live without electricity ([IEA, Tracking SDG 7 2026](https://www.iea.org/news/655-million-people-still-living-without-electricity-underscore-urgent-need-to-deliver-on-universal-energy-access-target)), and the off-grid solar trade body's affiliates alone sold more than 10 million solar kits in 2025 ([Global Off-Grid Lighting Association](https://gogla.org/reports/semi-annual-solar-market-report/2025-global-off-grid-solar-market-report/); both accessed 13 Dec 2026). A buyer cannot test a kit's numbers before paying, and a shopping agent believes the listing it reads.
 - **Functional agent:** a model reads the listing into claims with their evidence; code checks them; three MCP tools serve other agents.
 - **Human agency:** the buyer confirms every value read, sees the formula behind each verdict, and sends any question to the seller themselves.
 - **Improvement:** calculators assume a listing's numbers are true; Nyata tests them: 41 of 41 planted false claims caught, 0 false alarms on 30 real products.

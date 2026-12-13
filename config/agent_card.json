@@ -1,0 +1,22 @@
+{
+  "_note": "Served at /.well-known/agent-card.json (ADR 0026). Field names follow the A2A specification 1.0.0 (https://a2a-protocol.org/latest/specification/, read 2026-12-13). Nyata serves no A2A JSON-RPC, gRPC or HTTP+JSON endpoint: its one interface is the MCP server, named with the open-form binding \"MCP\" so A2A clients that speak only the official bindings skip it. The name and URL come from config/site.json, the MCP path from config/mcp.json, the version from the package, and one skill per MCP tool from config/mcp.json.",
+  "route": "/.well-known/agent-card.json",
+  "cache_control": "public, max-age=3600",
+  "description": "Checks the numbers in an off-grid solar kit listing against physical limits and sourced industry limits, and shows the formula and the source of each limit. Plain code decides every verdict; no model call sits behind the tools. Reached over MCP (Streamable HTTP) at the interface URL; no A2A endpoint is served.",
+  "interface": {
+    "protocolBinding": "MCP",
+    "protocolVersion": "1.0"
+  },
+  "documentation_path": "#for-agents-mcp-and-http",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skill_tags": {
+    "check_panel": ["solar", "panel", "claim-check", "physics"],
+    "check_battery": ["solar", "battery", "claim-check", "physics"],
+    "check_kit": ["solar", "off-grid", "kit", "claim-check", "sunlight"]
+  }
+}

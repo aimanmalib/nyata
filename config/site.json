@@ -71,5 +71,12 @@
       }
     },
     "copy_feedback_ms": 2000
+  },
+  "verify_file": {
+    "_note": "Served at route when the host puts a one-line file named file in dir (a read-only folder mounted into the container, outside git); no file = 404. NYATA_VERIFY_DIR overrides dir for local runs and tests (ADR 0026).",
+    "route": "/.well-known/wellknown-verify.txt",
+    "dir": "/app/wellknown",
+    "file": "wellknown-verify.txt",
+    "max_bytes": 512
   }
 }

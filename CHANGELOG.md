@@ -4,6 +4,13 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.5] - 2026-12-13
+
+### Fixed
+- `/deck.pdf` now sends `Cache-Control: no-cache` (value in `config/site.json`), so a cache in front of the site
+  checks with the server before handing out the deck. After 1.2.4 the public link kept serving the previous deck for
+  hours from such a cache.
+
 ## [1.2.4] - 2026-12-13
 
 ### Changed
@@ -115,6 +122,7 @@ and versions follow [Semantic Versioning](https://semver.org/). Every version be
 ### Added
 - First deploy: health check and a placeholder page.
 
+[1.2.5]: https://github.com/aimanmalib/nyata/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/aimanmalib/nyata/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/aimanmalib/nyata/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/aimanmalib/nyata/compare/v1.2.1...v1.2.2

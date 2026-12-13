@@ -53,8 +53,8 @@ How it works: a model reads the listing into claims, each with its evidence, and
 Human+Tech Week: the need is a buyer who cannot test a kit's numbers before paying. The buyer keeps every decision. They confirm the reading and see the formula. Any question to the seller is theirs to send. Against the answer key, the checks caught 41 of 41 planted false claims, with 0 false alarms on 30 real products. Use takes one HTTP call for a shop or one MCP URL for an agent.
 
 Video (191 s): https://youtu.be/1hT4I4uyTtA
-MCP server (streamable HTTP, tools check_panel, check_battery, check_kit): https://nyata.sasateguh.com/mcp
-HTTP API: https://nyata.sasateguh.com/api/check/kit
+MCP server for MCP clients (streamable HTTP; tools check_panel, check_battery, check_kit; setup command: https://nyata.sasateguh.com/#agents): https://nyata.sasateguh.com/mcp
+HTTP API (POST JSON; curl example): https://nyata.sasateguh.com/#agents
 Test results: https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md
 
 The idea and a written plan came before kickoff. Every commit is inside the build window.

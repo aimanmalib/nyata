@@ -29,8 +29,8 @@
       "kind": "limit",
       "value": 1.4,
       "unit": "m2",
-      "source_url": "https://www.nrel.gov/pv/module-efficiency.html",
-      "accessed": "2026-12-11",
+      "source_url": "https://www.nlr.gov/pv/module-efficiency",
+      "accessed": "2026-12-13",
       "note": "NREL champion module chart groups modules above 14,000 cm2 as large modules. Smaller panels are compared with eta_certified_max instead."
     },
     "eta_certified_max": {

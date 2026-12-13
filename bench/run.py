@@ -25,6 +25,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from nyata import bench, config, engine, sunlight  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agent_eval  # noqa: E402
+
 from nyata.schema import Status  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -465,6 +469,7 @@ def report(ctl: dict, seed: dict, reads: dict | None, sun: dict | None, h1: tupl
         ]
     L += h10_section(score_adversarial())
     L += h10_after_section(score_adversarial(), score_adversarial(ADV_AFTER))
+    L += agent_eval.h11_section(agent_eval.load_result())
     return "\n".join(L) + "\n"
 
 

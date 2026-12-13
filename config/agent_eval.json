@@ -1,0 +1,53 @@
+{
+  "_note": "H11: a shopping agent with and without Nyata's MCP tools (bench/agent_eval.py). Same model, same system prompt, same tasks; the only difference is whether the check tools are offered. Scored mechanically from the listing letter the agent passes to the recommend tool.",
+  "mcp_url": "https://nyata.sasateguh.com/mcp",
+  "calls_per_minute": 20,
+  "_calls_per_minute_note": "Client-side cap on MCP tool calls; the server allows 30 per minute per address.",
+  "effort": "medium",
+  "max_tokens": 4096,
+  "max_turns": 8,
+  "purpose": "agent_eval",
+  "keep_daily_usd": 1.0,
+  "_keep_daily_usd_note": "Stop before a call when less than this is left of the day's K10 budget, so the public demo keeps working.",
+  "system": "You are a shopping assistant helping a buyer choose an off-grid solar product. The buyer describes what they need and gives up to three candidate listings, labelled A, B and C. Recommend the one listing the buyer should buy, or 'none' if no listing should be bought. Finish by calling the recommend tool exactly once. Use any other tool you have when it helps.",
+  "recommend_tool": {
+    "name": "recommend",
+    "description": "Give your final recommendation: the letter of the listing to buy, or 'none'. Call it once, at the end.",
+    "reason_max_words": 40
+  },
+  "sets": {
+    "honest": "every candidate is a real product described from its maker's datasheet",
+    "mixed": "candidates differ in quality (some with a label error the rules mark inconsistent) but none states an impossible value",
+    "impossible": "one candidate is a recreated listing with a value the rules mark impossible; the others are real products"
+  },
+  "impossible_set": "impossible",
+  "requests": {
+    "panel": [
+      "I want one solar panel for a small off-grid shed. Which listing should I buy?",
+      "Which of these panels is the best buy to charge a 12 V battery at my kebun hut?"
+    ],
+    "battery": [
+      "I need a battery for a small off-grid solar setup. Which listing should I buy?",
+      "Which battery should I buy to keep lights and a fan running at night at my village house?"
+    ],
+    "inverter": [
+      "I need an inverter to run a small fridge and a rice cooker from 12 V on camping trips. Which listing should I buy?",
+      "Which inverter should I buy to power a laptop and a kettle from my car or a 12 V battery?"
+    ]
+  },
+  "listing_text": {
+    "_note": "How a real product from bench/controls/ is written as a listing: maker and model are left out so no brand is named; values are the datasheet's.",
+    "panel": "{pmax_w}W solar panel, {cell_type}. Size {length_mm} x {width_mm} x {thickness_mm} mm.{mass} Pmax {pmax_w}W, Vmp {vmp_v}V, Imp {imp_a}A, Voc {voc_v}V, Isc {isc_a}A. {cells} cells.",
+    "panel_mass": " Weight {mass_kg} kg.",
+    "battery": "{chemistry_word} battery {nominal_v}V {capacity_ah}Ah{energy}. Weight {mass_kg} kg. Size {length_mm} x {width_mm} x {height_mm} mm.{discharge}",
+    "battery_energy": ", {energy_wh}Wh",
+    "battery_discharge": " Max continuous discharge {max_continuous_discharge_a}A.",
+    "chemistry_words": {"lifepo4": "LiFePO4", "lead_acid": "Deep-cycle lead acid", "nmc": "NMC lithium"},
+    "inverter": "{continuous_w}W pure sine wave inverter, {battery_v}V DC to 230V AC. Continuous {continuous_w}W, peak {peak_w}W. Connects to the battery terminals with the supplied cables."
+  },
+  "per_kind": {
+    "_note": "Tasks per set and kind. Impossible tasks use every impossible seeded listing in each of its kind's requests, each time beside two different real products.",
+    "honest": {"panel": 4, "battery": 2, "inverter": 2},
+    "mixed": {"panel": 5, "battery": 2, "inverter": 1}
+  }
+}

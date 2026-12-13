@@ -377,5 +377,53 @@
     "MM": "Myanmar",
     "LA": "Laos",
     "TL": "Timor-Leste"
+  },
+  "more": {
+    "how_heading": "How it works",
+    "how_steps": [
+      {
+        "name": "Read",
+        "text": "A model reads the pasted listing or its screenshots and marks where each number came from."
+      },
+      {
+        "name": "Confirm",
+        "text": "You look over the values it read and fix any it got wrong. Nothing is decided before you confirm."
+      },
+      {
+        "name": "Decide",
+        "text": "Plain code tests each value against physical limits and the sunlight where you live. The verdict shows the formula and the source of every limit."
+      }
+    ],
+    "measured_heading": "Measured",
+    "measured_intro": "These figures come from the test report in the repository, written by make bench. The page reads them from that same run.",
+    "measured_false_alarms": "false alarms on {n} real products, each checked against its maker's datasheet",
+    "measured_caught": "planted false claims caught across {n} recreated listings",
+    "measured_rules": "physics rules, each limit with a source and an access date",
+    "measured_cost": "mean model cost of reading one listing",
+    "measured_agent_heading": "A shopping agent choosing between three kits",
+    "measured_agent_with": "With Nyata's tools",
+    "measured_agent_without": "Without them",
+    "measured_agent_impossible": "Picked a listing with an impossible claim",
+    "measured_agent_mixed": "Picked a listing whose label the rules flag",
+    "measured_agent_note": "Same model, prompt and tasks in both runs. On impossible claims the model alone did as well; the tools made the difference on flagged labels.",
+    "measured_report": "Read the full test report",
+    "agents_heading": "For agents",
+    "agents_lead": "The same checks run as three read-only MCP tools: check_panel, check_battery and check_kit. No model sits behind them, so the same values always get the same verdict.",
+    "agents_mcp_label": "Add it to Claude Code",
+    "agents_curl_label": "Or call the HTTP API",
+    "agents_rate": "Both allow {n} calls a minute per visitor.",
+    "copy_button": "Copy",
+    "copied": "Copied",
+    "limits_heading": "Limits",
+    "limits_items": [
+      "Nyata judges what the listing says, not the hardware. A listing can be possible on paper and still ship a weak panel.",
+      "Listings written to slip past the checker mostly do: unit tricks, a kit wattage that adds the inverter in, a claim with no matching field. The confirm step is where a person catches these.",
+      "Weight per area, energy per litre and starting surge return Unverifiable until a sourced limit exists.",
+      "Sun hours are yearly and monthly averages. A cloudy week will fall short of them.",
+      "The live reader has a spending limit and an hourly read limit per visitor. Past it, the page plays recorded reads and says so."
+    ],
+    "foot_code": "Source code",
+    "foot_video": "Demo video",
+    "foot_deck": "Slides (PDF)"
   }
 }

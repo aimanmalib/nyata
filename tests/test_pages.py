@@ -117,3 +117,29 @@ def test_page_shows_words_not_python_reprs():
         msgs = config.messages(lang)
         assert msgs["home"]["clear_all"] in html
         assert msgs["share"]["copy_link"] in html
+
+
+def test_sections_under_the_tool_show_agent_setup_links_and_measured_figures():
+    site, client = config.site(), TestClient(app)
+    mcp_url = site["public_url"] + config.load("mcp")["path"]
+    measured = config.load("measured")
+    for lang in site["locales"]:
+        html = client.get(f"/?lang={lang}").text
+        more = config.messages(lang)["more"]
+        for key in ("how_heading", "measured_heading", "agents_heading", "limits_heading"):
+            assert more[key] in html, key
+        assert f"claude mcp add --transport http {site['agents']['mcp_name']} {mcp_url}</code>" in html
+        assert site["public_url"] + site["agents"]["curl_path"] in html
+        for key in ("github", "video", "test_results"):
+            assert f'href="{site["links"][key]}"' in html, key
+        assert f'href="{site["deck"]["route"]}"' in html
+        assert f"<dt>{measured['seeded_caught']}/{measured['seeded_planted']}</dt>" in html
+        assert f"<dt>USD {measured['read_usd_mean']}</dt>" in html
+        for row in measured["agent"].values():
+            assert f"<td>{row['without_tools']['flagged']}/{row['without_tools']['n']}</td>" in html
+        assert html.count('class="btn btn-line copy"') == 2
+
+
+def test_measured_section_is_left_out_when_bench_has_not_written_it(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "CONFIG_DIR", tmp_path)
+    assert pages.lower_sections()["measured"] is None

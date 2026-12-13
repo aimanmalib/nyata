@@ -52,5 +52,24 @@
     "line": "Check the claim before you pay.",
     "sub": "Physics checks for solar kit claims, with the math shown.",
     "out": "assets/cover.jpg"
+  },
+  "links": {
+    "_note": "Links in the home page's lower sections and footer.",
+    "github": "https://github.com/aimanmalib/nyata",
+    "video": "https://youtu.be/1hT4I4uyTtA",
+    "test_results": "https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md"
+  },
+  "agents": {
+    "_note": "The For agents section: the name a client registers the MCP server under, and the HTTP example. The MCP path is config/mcp.json path.",
+    "mcp_name": "nyata",
+    "curl_path": "/api/check/panel",
+    "curl_body": {
+      "panel": {
+        "pmax_w": 300,
+        "length_mm": 1000,
+        "width_mm": 500
+      }
+    },
+    "copy_feedback_ms": 2000
   }
 }

@@ -377,5 +377,53 @@
     "MM": "Myanmar",
     "LA": "Laos",
     "TL": "Timor-Leste"
+  },
+  "more": {
+    "how_heading": "Cara ia berfungsi",
+    "how_steps": [
+      {
+        "name": "Baca",
+        "text": "Model membaca iklan yang ditampal atau tangkapan skrinnya, dan menanda dari mana setiap nombor datang."
+      },
+      {
+        "name": "Sahkan",
+        "text": "Anda semak nilai yang dibaca dan betulkan yang salah. Tiada keputusan dibuat sebelum anda sahkan."
+      },
+      {
+        "name": "Putuskan",
+        "text": "Kod biasa menguji setiap nilai dengan had fizik dan cahaya matahari di tempat anda. Keputusan menunjukkan formula dan sumber setiap had."
+      }
+    ],
+    "measured_heading": "Diukur",
+    "measured_intro": "Angka ini datang dari laporan ujian dalam repositori, ditulis oleh make bench. Halaman ini membacanya dari larian yang sama.",
+    "measured_false_alarms": "amaran palsu pada {n} produk sebenar, setiap satu disemak dengan lembaran data pengeluarnya",
+    "measured_caught": "dakwaan palsu yang ditanam dikesan dalam {n} iklan cipta semula",
+    "measured_rules": "peraturan fizik, setiap had dengan sumber dan tarikh akses",
+    "measured_cost": "purata kos model untuk membaca satu iklan",
+    "measured_agent_heading": "Ejen membeli-belah memilih antara tiga set",
+    "measured_agent_with": "Dengan alat Nyata",
+    "measured_agent_without": "Tanpanya",
+    "measured_agent_impossible": "Memilih iklan dengan dakwaan mustahil",
+    "measured_agent_mixed": "Memilih iklan yang labelnya ditanda oleh peraturan",
+    "measured_agent_note": "Model, gesaan dan tugas yang sama dalam kedua-dua larian. Untuk dakwaan mustahil, model sahaja sudah sama baik; alat membuat perbezaan pada label yang ditanda.",
+    "measured_report": "Baca laporan ujian penuh",
+    "agents_heading": "Untuk ejen",
+    "agents_lead": "Semakan yang sama berjalan sebagai tiga alat MCP baca-sahaja: check_panel, check_battery dan check_kit. Tiada model di belakangnya, jadi nilai yang sama sentiasa mendapat keputusan yang sama.",
+    "agents_mcp_label": "Tambah ke Claude Code",
+    "agents_curl_label": "Atau panggil API HTTP",
+    "agents_rate": "Kedua-duanya membenarkan {n} panggilan seminit bagi setiap pelawat.",
+    "copy_button": "Salin",
+    "copied": "Disalin",
+    "limits_heading": "Had",
+    "limits_items": [
+      "Nyata menilai apa yang iklan katakan, bukan perkakasannya. Iklan boleh munasabah di atas kertas tetapi tetap menghantar panel yang lemah.",
+      "Iklan yang ditulis untuk melepasi penyemak kebanyakannya berjaya: helah unit, watt set yang ditambah watt inverter, dakwaan tanpa medan yang sepadan. Langkah sahkan ialah tempat manusia menangkapnya.",
+      "Berat setiap luas, tenaga setiap liter dan lonjakan permulaan memberi Tak dapat disahkan sehingga had bersumber wujud.",
+      "Jam matahari ialah purata tahunan dan bulanan. Minggu yang mendung akan kurang daripadanya.",
+      "Pembaca langsung ada had belanja dan had bacaan sejam bagi setiap pelawat. Selepas had, halaman memainkan bacaan rakaman dan memberitahunya."
+    ],
+    "foot_code": "Kod sumber",
+    "foot_video": "Video demo",
+    "foot_deck": "Slaid (PDF)"
   }
 }

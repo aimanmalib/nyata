@@ -23,6 +23,7 @@
 <link rel="preload" href="{{ url_for('static', path='fonts/figtree-latin.woff2').path }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}?v={{ version }}">
 <script type="module" src="{{ url_for('static', path='app.js').path }}?v={{ version }}"></script>
+<script type="module" src="{{ url_for('static', path='copy.js').path }}?v={{ version }}"></script>
 </head>
 <body>
 <header class="top">
@@ -224,9 +225,75 @@
       {% endfor %}
     </ul>
   </section>
+  {% set m = t.more %}
+  <section class="plate more" aria-labelledby="how-h">
+    <h2 id="how-h">{{ m.how_heading }}</h2>
+    <ol class="flow">
+      {% for step in m.how_steps %}
+      <li><span class="flow-name">{{ step.name }}</span><p>{{ step.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% if measured %}
+  <section class="plate more" aria-labelledby="measured-h" id="measured">
+    <h2 id="measured-h">{{ m.measured_heading }}</h2>
+    <div class="more-body">
+      <p class="more-lead">{{ m.measured_intro }}</p>
+      <dl class="readings">
+        <div><dt>{{ measured.false_alarms }}</dt><dd>{{ m.measured_false_alarms | replace('{n}', measured.controls) }}</dd></div>
+        <div><dt>{{ measured.seeded_caught }}/{{ measured.seeded_planted }}</dt><dd>{{ m.measured_caught | replace('{n}', measured.seeded_listings) }}</dd></div>
+        <div><dt>{{ measured.rules }}</dt><dd>{{ m.measured_rules }}</dd></div>
+        {% if measured.read_usd_mean %}<div><dt>USD {{ measured.read_usd_mean }}</dt><dd>{{ m.measured_cost }}</dd></div>{% endif %}
+      </dl>
+      {% if measured.agent %}
+      <h3>{{ m.measured_agent_heading }}</h3>
+      <div class="table-wrap">
+        <table class="agent-table">
+          <thead><tr><td></td><th scope="col">{{ m.measured_agent_with }}</th><th scope="col">{{ m.measured_agent_without }}</th></tr></thead>
+          <tbody>
+            {% for name, row in measured.agent.items() %}
+            <tr><th scope="row">{{ m['measured_agent_' ~ name] }}</th>
+              <td>{{ row.with_tools.flagged }}/{{ row.with_tools.n }}</td><td>{{ row.without_tools.flagged }}/{{ row.without_tools.n }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">{{ m.measured_agent_note }}</p>
+      {% endif %}
+      <p class="more-link"><a href="{{ links.test_results }}" rel="noopener">{{ m.measured_report }}</a></p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="plate more" aria-labelledby="agents-h" id="agents">
+    <h2 id="agents-h">{{ m.agents_heading }}</h2>
+    <div class="more-body">
+      <p class="more-lead">{{ m.agents_lead }}</p>
+      <p class="field-name" id="mcp-label">{{ m.agents_mcp_label }}</p>
+      <div class="snippet">
+        <pre aria-labelledby="mcp-label"><code id="mcp-cmd">claude mcp add --transport http {{ mcp_name }} {{ mcp_url }}</code></pre>
+        <button type="button" class="btn btn-line copy" data-copy="mcp-cmd" data-done="{{ m.copied }}" data-hold="{{ site.agents.copy_feedback_ms }}">{{ m.copy_button }}</button>
+      </div>
+      <p class="field-name" id="curl-label">{{ m.agents_curl_label }}</p>
+      <div class="snippet">
+        <pre aria-labelledby="curl-label"><code id="curl-cmd">{{ curl }}</code></pre>
+        <button type="button" class="btn btn-line copy" data-copy="curl-cmd" data-done="{{ m.copied }}" data-hold="{{ site.agents.copy_feedback_ms }}">{{ m.copy_button }}</button>
+      </div>
+      <p class="hint">{{ m.agents_rate | replace('{n}', rate) }}</p>
+    </div>
+  </section>
+
+  <section class="plate more" aria-labelledby="limits-h">
+    <h2 id="limits-h">{{ m.limits_heading }}</h2>
+    <ul class="limits">{% for item in m.limits_items %}<li>{{ item }}</li>{% endfor %}</ul>
+  </section>
 </main>
 
 <footer class="foot">
+  <p class="foot-links"><a href="{{ links.github }}" rel="noopener">{{ t.more.foot_code }}</a>
+    <a href="{{ links.video }}" rel="noopener">{{ t.more.foot_video }}</a>
+    <a href="{{ site.deck.route }}">{{ t.more.foot_deck }}</a></p>
   <p>{{ t.home.made_during }}</p>
   <p><a href="{{ places_credit_url }}" rel="noopener">{{ t.site.credit }}</a></p>
 </footer>

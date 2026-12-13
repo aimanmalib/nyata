@@ -103,6 +103,26 @@ def place_groups(t: dict[str, Any]) -> list[dict[str, Any]]:
     return [{"name": t["country"][c], "places": ps} for c, ps in groups.items()]
 
 
+def lower_sections() -> dict[str, Any]:
+    """Values for the sections under the tool: figures from `make bench`, agent snippets, links."""
+    site, api = config.site(), config.load("api")
+    agents = site["agents"]
+    mcp_url = site["public_url"] + config.load("mcp")["path"]
+    path = config.CONFIG_DIR / "measured.json"
+    body = json.dumps(agents["curl_body"], separators=(",", ":"))
+    return {
+        "measured": config.load("measured") if path.is_file() else None,
+        "mcp_url": mcp_url,
+        "mcp_name": agents["mcp_name"],
+        "curl": (
+            f"curl -s -X POST {site['public_url']}{agents['curl_path']} \\\n"
+            f"  -H 'content-type: application/json' \\\n  -d '{body}'"
+        ),
+        "rate": api["rate_limit"]["requests"],
+        "links": site["links"],
+    }
+
+
 def render(request: Request, share_id: str | None = None, share_found: bool = False) -> HTMLResponse:
     assert templates is not None
     locale = pick_locale(request)
@@ -122,6 +142,7 @@ def render(request: Request, share_id: str | None = None, share_found: bool = Fa
         "place_groups": place_groups(t),
         "default_place": config.load("places")["default_place"],
         "places_credit_url": config.load("places")["attribution"]["url"],
+        **lower_sections(),
     }
     status = 404 if share_id and not share_found else 200
     headers = page_headers()

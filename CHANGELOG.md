@@ -4,6 +4,15 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.7] - 2026-12-13
+
+### Added
+- Four sections under the tool on the home page: How it works, Measured, For agents and Limits, in English and
+  Malay. Measured reads `config/measured.json`, which `make bench` now writes from the same run as
+  `docs/TEST-RESULTS.md` (a test keeps the two in step). For agents shows the `claude mcp add` command for
+  `https://nyata.sasateguh.com/mcp` and a `curl` example, each with a copy button.
+- Footer links to the source code, the demo video and the slides.
+
 ## [1.2.6] - 2026-12-13
 
 ### Added

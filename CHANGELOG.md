@@ -4,6 +4,12 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.12] - 2026-12-13
+
+### Changed
+- The demo video link on the site footer, in the README and in the submission text now points at the 204 s cut
+  with the who-pays scene (ADR 0027); the earlier 191 s cut is no longer linked.
+
 ## [1.2.11] - 2026-12-13
 
 ### Added

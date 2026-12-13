@@ -4,6 +4,13 @@ All notable changes to Nyata are listed here. The format follows [Keep a Changel
 and versions follow [Semantic Versioning](https://semver.org/). Every version below was built during Agent Stack 48
 (11 to 13 December 2026); times are UTC.
 
+## [1.2.8] - 2026-12-13
+
+### Fixed
+- A use stated in days ("2 hari", "2 days") is now read as `usage.days`, and code turns it into hours (days x 24,
+  from `config/llm.json`) when no hours are stated, so KT-03 checks it. A bare "day" is still the daytime period
+  (ADR 0024).
+
 ## [1.2.7] - 2026-12-13
 
 ### Added

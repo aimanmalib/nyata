@@ -76,6 +76,8 @@ commit is inside the official build window.
 **Hosted:** <https://nyata.sasateguh.com> (the reader uses a live model within a daily spending limit; when the limit is
 reached the page says so and plays recorded reads).
 
+**Live preview on BoxLite Cloud:** <https://8000-d-5064374c786735624d384a57.proxy.boxlite.ai> (the same app in a BoxLite box, replay mode: recorded reads, no model calls; MCP and the HTTP API are on nyata.sasateguh.com).
+
 **One command, Docker only, no key:**
 
 ```sh
@@ -241,6 +243,7 @@ sumber hadnya. Model tidak pernah memutuskan lulus atau gagal.
 
 - **Cuba:** <https://nyata.sasateguh.com> (tanpa daftar; tukar bahasa ke BM di atas halaman). Tekan **Baca iklan ini** pada
   iklan contoh pertama, kemudian geser gelangsar pada kad **Mustahil**.
+- **Pratonton BoxLite Cloud:** <https://8000-d-5064374c786735624d384a57.proxy.boxlite.ai> (aplikasi sama dalam kotak BoxLite, bacaan rakaman sahaja, tiada panggilan model; MCP dan API HTTP di nyata.sasateguh.com).
 - **Jalankan sendiri:** `./demo/run.sh` (Docker sahaja, tanpa kunci).
 - **Untuk ejen:** alat MCP di `https://nyata.sasateguh.com/mcp` (`check_panel`, `check_battery`, `check_kit`). Kad ejen format A2A di `/.well-known/agent-card.json` menamakan pelayan MCP sebagai satu-satunya antara muka; tiada titik hujung A2A.
 - **Angka:** 0 amaran palsu atas 30 produk sebenar; 41 daripada 41 dakwaan palsu yang ditanam ditangkap; pusingan lawan

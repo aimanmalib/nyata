@@ -31,7 +31,7 @@ Specialized AI Agents; Tools & Toolkits for AI Agents; Human+Tech Week
 
 ## Technologies used
 
-Claude, Model Context Protocol, FastAPI, Python
+Claude, BoxLite, Model Context Protocol, FastAPI, Python
 
 ## Categories
 
@@ -55,6 +55,7 @@ Human+Tech Week: the need is a buyer who cannot test a kit's numbers before payi
 Video (191 s): https://youtu.be/1hT4I4uyTtA
 MCP server for MCP clients (streamable HTTP; tools check_panel, check_battery, check_kit; setup command: https://nyata.sasateguh.com/#agents): https://nyata.sasateguh.com/mcp
 HTTP API (POST JSON; curl example): https://nyata.sasateguh.com/#agents
+Live preview on BoxLite Cloud: https://8000-d-5064374c786735624d384a57.proxy.boxlite.ai
 Test results: https://github.com/aimanmalib/nyata/blob/main/docs/TEST-RESULTS.md
 
 The idea and a written plan came before kickoff. Every commit is inside the build window.

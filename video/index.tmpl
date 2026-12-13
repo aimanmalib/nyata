@@ -74,6 +74,19 @@
       .terminal .gugur { color: #ff8a6b; }
       .terminal .cadang { color: var(--gelap-teks); font-weight: 700; }
 
+      .n-bayar { display: block; font: 900 220px/0.9 var(--fon-paparan); letter-spacing: -0.045em; }
+      .k-bayar { font: 700 58px/1.15 var(--fon-paparan); margin-top: 22px; max-width: 1500px; }
+      .k-bayar.kuat { margin-top: 48px; }
+      .sumber-bayar { position: absolute; left: 120px; top: 900px; font: 500 24px/1.3 var(--fon-mono); color: var(--lembut); }
+      .banding { display: grid; grid-template-columns: 820px 400px 400px; margin-top: 56px; border-top: 3px solid var(--dakwat); }
+      .banding > div { padding: 26px 24px; border-bottom: 2px solid var(--garis); }
+      .banding .kepala { font: 600 30px/1.2 var(--fon-mono); color: var(--lembut); }
+      .banding .label { font: 700 44px/1.15 var(--fon-paparan); padding-left: 0; }
+      .banding .sel { font: 900 96px/1 var(--fon-paparan); letter-spacing: -0.03em; }
+      .banding .sel span { font: 500 30px/1.2 var(--fon-teks); color: var(--lembut); letter-spacing: 0; margin-left: 12px; }
+      .banding .gabung { grid-column: span 2; }
+      .terminal-kecil { margin-top: 64px; background: var(--gelap); color: var(--gelap-teks); border-radius: 18px; padding: 36px 44px; font: 400 34px/1.4 var(--fon-mono); }
+      .terminal-kecil .lembut { color: #9aa3a3; }
       .senarai { list-style: none; }
       .senarai li { font: 800 58px/1.12 var(--fon-paparan); letter-spacing: -0.02em; margin-bottom: 34px; }
       .senarai li span { display: block; font: 500 32px/1.3 var(--fon-teks); color: var(--lembut); letter-spacing: 0; margin-top: 8px; }
@@ -258,22 +271,32 @@
 <span class="t cadang" data-src="mcp">Recommendation: [B] TeraVolt 400W Panel Kit with 100Ah battery (recreated listing)</span></div>
       </div>
 
-      <!-- 14 · who it is for -->
-      <div id="s-siapa" class="clip scene" data-start="150.5" data-duration="8.7" data-track-index="1">
+      <!-- 14 · who pays: need (IEA, README Need), agent with and without the tools (H11), cost per read (H8) -->
+      <div id="s-bayar" class="clip scene" data-start="150.5" data-duration="21.42" data-track-index="1">
         <div class="jenama"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>Nyata</div>
-        <div class="kiri" style="width:900px">
-          <ul class="senarai">
-            <li id="si-1">Buyers<span>before they pay</span></li>
-            <li id="si-2">Small solar shops<span>answering "will it run my aircond?"</span></li>
-            <li id="si-3">Marketplaces<span>as a listing-check API</span></li>
-          </ul>
+        <div class="kiri" style="width:1600px;top:170px" id="by-1" data-line="bayar">
+          <div class="baris"><span class="sederhana" id="by-1a">Who pays?</span></div>
+          <div class="baris" style="margin-top:28px"><span class="n-bayar" id="by-1b">655 million</span></div>
+          <p class="k-bayar" id="by-1c">people still lack electricity.</p>
+          <p class="k-bayar kuat" id="by-1d" style="opacity:0">Shops and marketplaces would pay per check.</p>
         </div>
-        <div class="telefon" style="left:1150px;top:120px"><img src="work/ui/p-dark-home.png" alt="" /></div>
-        <div class="telefon" style="left:1460px;top:170px;opacity:0" id="si-t"><img src="work/ui/p-light-home.png" alt="" /></div>
+        <p class="sumber-bayar" id="by-1s">Source: IEA, Tracking SDG 7: The Energy Progress Report 2026, accessed 13 Dec 2026</p>
+        <div class="kiri" style="width:1680px;top:170px;opacity:0" id="by-2" data-line="bayar">
+          <div class="baris"><span class="sederhana" id="by-2a">A shopping agent choosing between listings</span></div>
+          <div class="banding">
+            <div class="kepala"></div><div class="kepala">with Nyata's tools</div><div class="kepala">alone</div>
+            <div class="label" id="by-2b">Picked the kit with an impossible claim</div><div class="sel gabung" id="by-2c">0/30 <span>either way</span></div>
+            <div class="label" id="by-2d">Picked a listing the rules flag, in a subtler set</div><div class="sel ok" id="by-2e">0/8</div><div class="sel" id="by-2f">2/8</div>
+          </div>
+        </div>
+        <div class="kiri" style="width:1680px;top:200px;opacity:0" id="by-3" data-line="bayar">
+          <div class="baris"><span class="sederhana" id="by-3a">USD 0.0004 a read. One HTTP call, or one MCP URL.</span></div>
+          <div class="terminal-kecil" id="by-3b"><span class="lembut">$ </span>claude mcp add --transport http nyata https://nyata.sasateguh.com/mcp</div>
+        </div>
       </div>
 
       <!-- 15 · honest limits -->
-      <div id="s-had" class="clip scene" data-start="159.2" data-duration="14.5" data-track-index="1">
+      <div id="s-had" class="clip scene" data-start="171.92" data-duration="14.5" data-track-index="1">
         <div class="kiri" style="width:1500px;top:170px" data-line="had">
           <div class="baris"><span class="sederhana" id="ha-1">It judges what the listing says, not the hardware.</span></div>
           <div class="nombor" style="position:static;margin-top:40px;opacity:0" id="ha-2"><div class="n" style="font-size:300px">2<small> of 12</small></div><p class="k">listings written to slip past it were caught blind.</p></div>
@@ -282,7 +305,7 @@
       </div>
 
       <!-- 16 · next -->
-      <div id="s-seterus" class="clip scene" data-start="173.7" data-duration="9.6" data-track-index="1">
+      <div id="s-seterus" class="clip scene" data-start="186.42" data-duration="9.6" data-track-index="1">
         <div class="kiri" style="width:1500px">
           <div class="baris"><span class="besar" id="se-0">Next</span></div>
           <ul class="senarai" style="margin-top:56px">
@@ -294,7 +317,7 @@
       </div>
 
       <!-- 17 · end card -->
-      <div id="s-tutup" class="clip scene akhir" data-start="183.3" data-duration="7.99" data-track-index="1">
+      <div id="s-tutup" class="clip scene akhir" data-start="196.02" data-duration="7.99" data-track-index="1">
         <div class="tajuk" id="tu-1"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#fffcf6"/><rect x="2.5" y="2.5" width="27" height="27" rx="3" fill="none" stroke="#181818" stroke-width="2"/><path d="M7 21a9 9 0 0 1 18 0" fill="none" stroke="#e39b00" stroke-width="2.5" stroke-linecap="round"/><path d="M16 25V9M12.5 25h7" stroke="#181818" stroke-width="2" stroke-linecap="round"/></svg>{{tajuk}}</div>
         <div class="slogan" id="tu-2">{{slogan}}</div>
         <div class="url" id="tu-3"><b></b>{{url}}</div>
@@ -380,18 +403,21 @@
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, at);
       });
 
-      // 14 · who: buyers 151.6, shops 153.6, marketplaces 156.1
-      masuk("#si-1", 151.4); masuk("#si-2", 153.5); masuk("#si-3", 156.0); muncul("#si-t", 156.0, 0.5);
+      // 14 · who pays: Six 151.9, shops 155.9, Impossible 158.4, zero 161.0, Subtler 163.9, tools cut 165.1, A read 168.8
+      masuk("#by-1a", 150.7); masuk("#by-1b", 151.8, 0.6); muncul("#by-1c", 152.4); muncul("#by-1s", 152.8); muncul("#by-1d", 155.8, 0.4);
+      hilang("#by-1", 158.0); hilang("#by-1s", 158.0); muncul("#by-2", 158.2, 0.3); masuk("#by-2a", 158.2);
+      muncul("#by-2b", 158.6); cop("#by-2c", 160.9); muncul("#by-2d", 163.8); cop("#by-2e", 165.0); cop("#by-2f", 166.8);
+      hilang("#by-2", 168.4); muncul("#by-3", 168.6, 0.3); masuk("#by-3a", 168.6); muncul("#by-3b", 169.6, 0.4);
 
-      // 15 · limits: only 167.6, why 170.2
-      masuk("#ha-1", 159.5, 0.6); muncul("#ha-2", 166.8, 0.4); masuk("#ha-2 .n", 166.8, 0.6); muncul("#ha-3", 170.1);
+      // 15 · limits: only 180.3, why 182.9
+      masuk("#ha-1", 172.2, 0.6); muncul("#ha-2", 179.5, 0.4); masuk("#ha-2 .n", 179.5, 0.6); muncul("#ha-3", 182.8);
 
-      // 16 · next: sources 174.8, appliance 178.4, reader 179.9
-      masuk("#se-0", 173.9); masuk("#se-1", 174.7); masuk("#se-2", 178.3); masuk("#se-3", 179.8);
+      // 16 · next: sources 187.5, appliance 191.1, reader 192.6
+      masuk("#se-0", 186.6); masuk("#se-1", 187.4); masuk("#se-2", 191.0); masuk("#se-3", 192.5);
 
       // 17 · end card
-      tl.fromTo("#tu-1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 183.4);
-      muncul("#tu-2", 184.0); muncul("#tu-3", 184.6); muncul("#tu-4", 185.2);
+      tl.fromTo("#tu-1", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 196.1);
+      muncul("#tu-2", 196.7); muncul("#tu-3", 197.3); muncul("#tu-4", 197.9);
 
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;

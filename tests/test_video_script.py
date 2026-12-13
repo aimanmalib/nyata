@@ -107,7 +107,13 @@ def _expected() -> tuple[dict[str, list[float]], dict[str, list[tuple[str, bool]
     run = (ROOT / "docs" / "mcp-run.md").read_text(encoding="utf-8")
     calls, drops = run.count("  call check_kit("), run.count("  -> drop")
     sun = [k for k, v in config.load("sunlight").items() if isinstance(v, dict) and "url" in v]
-    event = _find(r"Agent Stack (\d+)", (ROOT / "README.md").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    event = _find(r"Agent Stack (\d+)", readme)
+    (no_power,) = _find(r"\*\*Need:\*\* (\d+) million people", readme)
+    h11 = _line("H11", "**With Nyata's tools")
+    impossible = _find(r"impossible set (\d+)/(\d+) times; without them, (\d+)/(\d+)", h11)
+    mixed = _find(r"(\d+)/(\d+) times with the tools, (\d+)/(\d+) without", _line("H11", "Mixed set"))
+    (mean_cost,) = _find(r"mean \*\*USD ([\d.]+)\*\*", _line("H8", "Model read per listing"))
     nums = {
         "buka": [kit["headline_w"], kit["hours"]],
         "kad": [kit["headline_w"], panels_w],
@@ -120,11 +126,14 @@ def _expected() -> tuple[dict[str, list[float]], dict[str, list[tuple[str, bool]
         "mcp": [calls, drops],
         "had": list(h10),
         "tutup": event,
+        # equal arms are said once ("with the tools or without"); the subtler set gives both arms
+        "bayar": [no_power, *impossible[:2], *mixed, mean_cost],
     }
     phrases = {
         "kad": [("less than half", supply < need / 2)],
         "model": [("under a tenth of a US cent", max_cost < 0.001)],
         "mcp": [("keeps the one", calls - drops == 1)],
+        "bayar": [("with the tools or without", impossible[:2] == impossible[2:])],
     }
     return {k: sorted(round(float(n), 1) for n in v) for k, v in nums.items()}, phrases
 
@@ -162,6 +171,9 @@ def test_every_caption_number_matches_its_labelled_source():
         ("model", "95.7%", "96.7%"),
         ("penyongsang", "139 A", "140 A"),
         ("mcp", "Two fail", "Three fail"),
+        ("bayar", "655 million", "656 million"),
+        ("bayar", "from 2 of 8", "from 3 of 8"),
+        ("bayar", "picked 0 of 30", "picked 1 of 30"),
     ],
 )
 def test_a_changed_caption_number_fails(line, old, new):

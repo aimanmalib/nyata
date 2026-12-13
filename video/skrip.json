@@ -67,9 +67,9 @@
    "baca": "Agents can use the same checks. Here, a plain M C P client asks Nyah-tah about three kits before it recommends one. Two fail their own numbers. It keeps the one that holds."
   },
   {
-   "id": "siapa",
-   "sari": "It is for buyers before they pay, for small solar shops answering will it run my aircond, and for marketplaces as a listing-check API.",
-   "baca": "It is for buyers before they pay, for small solar shops answering, will it run my aircond, and for marketplaces, as a listing-check A P I."
+   "id": "bayar",
+   "sari": "Who pays? 655 million people still lack electricity; shops and marketplaces would pay per check. Impossible kits: a shopping agent picked 0 of 30, with the tools or without. Subtler listings: the tools cut flagged picks from 2 of 8 to 0 of 8. A read costs USD 0.0004.",
+   "baca": "Who pays? Six hundred and fifty-five million people still lack electricity; shops and marketplaces would pay per check. Impossible kits: a shopping agent picked zero of thirty, with the tools or without. Subtler listings: the tools cut flagged picks from two of eight, to zero of eight. A read costs four hundredths of a cent."
   },
   {
    "id": "had",

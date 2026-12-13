@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start times = previous line end + 1.2 s gap + a visual hold after the read trace, the verdict cards, the slider and the MCP run; 3 s end card. Rebuild: python3 -P -E ~/hackathon/pakej video bina <repo>",
- "tempoh": 191.29,
+ "tempoh": 204.01,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -61,20 +61,20 @@
    "mula": 137.33
   },
   {
-   "id": "siapa",
+   "id": "bayar",
    "mula": 151.09
   },
   {
    "id": "had",
-   "mula": 159.84
+   "mula": 172.56
   },
   {
    "id": "seterus",
-   "mula": 174.29
+   "mula": 187.01
   },
   {
    "id": "tutup",
-   "mula": 183.84
+   "mula": 196.56
   }
  ],
  "teks": {
